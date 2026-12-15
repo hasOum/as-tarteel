@@ -606,7 +606,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reviewCycle(int x, int d) {
-    return '$x صفحة يوميًّا · مراجعة كاملة كل $d أيام';
+    String _temp0 = intl.Intl.pluralLogic(
+      d,
+      locale: localeName,
+      other: 'كل $d يومًا',
+      few: 'كل $d أيام',
+      two: 'كل يومين',
+      one: 'كل يوم',
+    );
+    return '$x صفحة يوميًّا · مراجعة كاملة $_temp0';
   }
 
   @override
@@ -692,4 +700,257 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get riwayahChangeHint =>
       'تحتفظ خطتك بأرقام الصفحات، وتُحفظ الألوان والملاحظات منفصلة لكل رواية.';
+
+  @override
+  String get unitSurah => 'سورة';
+
+  @override
+  String get unitJuz => 'جزء';
+
+  @override
+  String get unitHizb => 'حزب';
+
+  @override
+  String get unitPages => 'صفحات';
+
+  @override
+  String hizbN(int n) {
+    return 'الحزب $n';
+  }
+
+  @override
+  String get nothingChosen => 'لم تختر شيئًا بعد';
+
+  @override
+  String get fromPage => 'من صفحة';
+
+  @override
+  String get toPage => 'إلى صفحة';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String pagesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n صفحة',
+      few: '$n صفحات',
+      two: 'صفحتان',
+      one: 'صفحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get halfJuz => 'نصف جزء (10 صفحات)';
+
+  @override
+  String get oneJuz => 'جزء (20 صفحة)';
+
+  @override
+  String get twoJuz => 'جزءان (40 صفحة)';
+
+  @override
+  String get threeJuz => '3 أجزاء (60 صفحة)';
+
+  @override
+  String get oneHizb => 'حزب (10 صفحات)';
+
+  @override
+  String get twoHizb => 'حزبان (20 صفحة)';
+
+  @override
+  String get fourHizb => '4 أحزاب (40 صفحة)';
+
+  @override
+  String get introTitle => 'مرحبًا بك في الترتيل';
+
+  @override
+  String get introBody =>
+      'يساعدك هذا التطبيق على حفظ القرآن وتثبيت محفوظك، قليلًا كل يوم. تعدّه مرة واحدة، ثم يخبرك كل يوم بما تفعل:';
+
+  @override
+  String get introReview =>
+      'المراجعة: ما تحفظه من قبل، تراجعه بالتناوب حتى لا تنساه.';
+
+  @override
+  String get introHifz => 'الحفظ: ما تريد حفظه، صفحات قليلة كل أسبوع.';
+
+  @override
+  String get introToday =>
+      'اليوم: ما عليك فعله اليوم بالضبط، وتؤشّر عليه حين تتمّه.';
+
+  @override
+  String get introSchedule =>
+      'الجدول: كل أيام خطتك، بما أتممت وما فاتك وما هو قادم.';
+
+  @override
+  String get introPages =>
+      'الصفحات: لوّن كل صفحة بالأخضر أو الأصفر أو الأحمر لترى المتين منها والضعيف.';
+
+  @override
+  String get introMushaf => 'المصحف: اقرأ واستمع، مع ألوان التجويد لرواية حفص.';
+
+  @override
+  String get letsStart => 'لنبدأ';
+
+  @override
+  String get planInWords => 'خطتك بكلمات بسيطة';
+
+  @override
+  String get wordsTestWeek =>
+      'في الأسبوع الأول تسمّع محفوظك غيبًا وتلوّن كل صفحة بالأخضر أو الأصفر أو الأحمر.';
+
+  @override
+  String wordsHifz(int n, String portion, String order) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n صفحة جديدة',
+      few: '$n صفحات جديدة',
+      two: 'صفحتين جديدتين',
+      one: 'صفحة جديدة',
+    );
+    return 'في أيام الحفظ تحفظ $_temp0 من $portion، $order.';
+  }
+
+  @override
+  String get orderStartShort => 'بترتيب المصحف';
+
+  @override
+  String get orderEndShort => 'بدءًا من الآخر';
+
+  @override
+  String get words930 =>
+      'لكل صفحة جديدة: 3 استماعات، و3 قراءات، و3 تسميعات غيبًا، ثم 7 تكرارات بعد الظهر والعصر والمغرب: 30 في المجموع.';
+
+  @override
+  String get wordsMinor =>
+      'وكل يوم تراجع آخر 20 صفحة حفظتها (المراجعة الصغرى).';
+
+  @override
+  String wordsMajor(int n, String portion, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n صفحة',
+      few: '$n صفحات',
+      two: 'صفحتين',
+      one: 'صفحة واحدة',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'كل $days يومًا',
+      few: 'كل $days أيام',
+      two: 'كل يومين',
+      one: 'كل يوم',
+    );
+    return 'وكل يوم تراجع $_temp0 من محفوظك ($portion) (المراجعة الكبرى): فتمرّ عليه كله $_temp1.';
+  }
+
+  @override
+  String wordsWeekly(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n أيام في الأسبوع',
+      two: 'يومان في الأسبوع',
+      one: 'يوم واحد في الأسبوع',
+    );
+    return '$_temp0 بلا حفظ جديد: تسمّع فيه صفحات الأسبوع غيبًا.';
+  }
+
+  @override
+  String wordsFinish(String date) {
+    return 'تُتمّ الحفظ يوم $date.';
+  }
+
+  @override
+  String get wordsTrack =>
+      'أشّر كل يوم على ما أتممت. يُظهر الجدول الأيام المكتملة والفائتة والقادمة.';
+
+  @override
+  String get myReview => 'مراجعتي';
+
+  @override
+  String get myHifz => 'حفظي';
+
+  @override
+  String get noReviewYet => 'لم تحدّد ما تراجعه بعد.';
+
+  @override
+  String get noHifzYet => 'لم تحدّد ما تحفظه بعد.';
+
+  @override
+  String get howItWorks => 'كيف يعمل التطبيق';
+
+  @override
+  String get helpIntro =>
+      'ينظّم لك الترتيل أمرين: المراجعة (تثبيت ما تحفظه) والحفظ (حفظ صفحات جديدة). تختارهما مرة واحدة، ثم يُريك التطبيق كل يوم ما تفعل، وتؤشّر عليه حين تتمّه.';
+
+  @override
+  String get help1Title => '1. خطتك';
+
+  @override
+  String get help1Body =>
+      'اختر روايتك (حفص أو ورش)، وما تحفظه من قبل (المراجعة)، وما تريد حفظه (الحفظ). يمكنك الاختيار بالسورة أو الجزء أو الحزب أو بنطاق الصفحات، ثم اختر إيقاعك. تغيّرها متى شئت بأزرار التعديل في صفحة اليوم.';
+
+  @override
+  String get help2Title => '2. اليوم';
+
+  @override
+  String get help2Body =>
+      'تُظهر صفحة اليوم مهام يومك: الصفحة الجديدة للحفظ، والمراجعة الصغرى، والمراجعة الكبرى. أشّر على كل مهمة حين تتمّها. الشريط في الأعلى يُظهر ما أتممت من يومك.';
+
+  @override
+  String get help3Title => '3. طريقة 9 ثم 30';
+
+  @override
+  String get help3Body =>
+      'للصفحة الجديدة: استمع 3 مرات، واقرأها 3 مرات من المصحف، وسمّعها 3 مرات غيبًا (هذه 9). ثم كرّرها 7 مرات بعد الظهر و7 بعد العصر و7 بعد المغرب (30 في المجموع)، ومرة في الوتر. اضغط على الدوائر وأزرار + كلما تقدّمت.';
+
+  @override
+  String get help4Title => '4. المراجعة الصغرى والكبرى';
+
+  @override
+  String get help4Body =>
+      'المراجعة الصغرى: آخر 20 صفحة حفظتها، كل يوم، حتى يثبت الحفظ الجديد. المراجعة الكبرى: باقي محفوظك، قدر ثابت كل يوم بالتناوب، حتى لا يُنسى شيء.';
+
+  @override
+  String get help5Title => '5. الجدول';
+
+  @override
+  String get help5Body =>
+      'كل أيام خطتك بمهامها: الأخضر = تمّ، الأصفر = تمّ جزئيًّا، الأحمر = فات. اضغط على يوم مضى لتؤشّر ما أتممته متأخرًا. وإن فاتتك أيام، فزر «أعد الجدولة من اليوم» يعطي الصفحات الباقية جدولًا جديدًا.';
+
+  @override
+  String get help6Title => '6. ألوان الصفحات';
+
+  @override
+  String get help6Body =>
+      'لوّن كل صفحة: أخضر إن قرأتها بطلاقة، وأصفر إن تردّدت، وأحمر إن نسيت أكثرها. واكتب أخطاءك والمتشابهات في ملاحظاتها. تظهر الصفحات الصفراء والحمراء في صفحة اليوم لتثبيتها.';
+
+  @override
+  String get help7Title => '7. المصحف';
+
+  @override
+  String get help7Body =>
+      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش: تُشغَّل السورة كاملة.';
+
+  @override
+  String get help8Title => '8. التذكيرات';
+
+  @override
+  String get help8Body =>
+      'في تطبيق أندرويد تصلك التذكيرات بعد كل صلاة في الأوقات التي تحدّدها في الإعدادات. على الآيفون (نسخة الويب): ادخل الإعدادات وأضف كل تذكير إلى تقويم الآيفون.';
+
+  @override
+  String get calendarTitle => 'أضف التذكيرات إلى تقويم الآيفون';
+
+  @override
+  String get calendarHint =>
+      'على الآيفون لا تستطيع صفحات الويب إرسال الإشعارات. اضغط على تذكير بالأسفل ثم «إضافة الكل»: يصير تنبيهًا يوميًّا في تقويمك. تُقرَّب الأوقات إلى 5 دقائق.';
 }

@@ -1,0 +1,53 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/gen/app_localizations.dart';
+import '../theme.dart';
+
+/// "How the app works": the whole app explained in plain words.
+class HelpScreen extends StatelessWidget {
+  const HelpScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final sections = [
+      (Icons.flag_outlined, t.help1Title, t.help1Body),
+      (Icons.today, t.help2Title, t.help2Body),
+      (Icons.repeat, t.help3Title, t.help3Body),
+      (Icons.autorenew, t.help4Title, t.help4Body),
+      (Icons.calendar_month, t.help5Title, t.help5Body),
+      (Icons.grid_view, t.help6Title, t.help6Body),
+      (Icons.menu_book, t.help7Title, t.help7Body),
+      (Icons.notifications_outlined, t.help8Title, t.help8Body),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: Text(t.howItWorks)),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        Card(
+          color: AppColors.deep,
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Text(t.helpIntro, style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.6)),
+          ),
+        ),
+        for (final (icon, title, body) in sections)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                CircleAvatar(backgroundColor: AppColors.deep, foregroundColor: AppColors.gold, child: Icon(icon)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 4),
+                    Text(body, style: const TextStyle(height: 1.6)),
+                  ]),
+                ),
+              ]),
+            ),
+          ),
+      ]),
+    );
+  }
+}

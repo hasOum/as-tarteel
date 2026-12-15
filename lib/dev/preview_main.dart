@@ -55,7 +55,7 @@ void main() {
   const riwayah = bool.fromEnvironment('WARSH') ? Riwayah.warsh : Riwayah.hafs;
   final known = Quran.pagesOfSurahs(riwayah, [for (var s = 78; s <= 114; s++) s]);
   final fresh = Quran.orderedPages(riwayah, [for (var s = 67; s <= 77; s++) s], fromEnd: true, exclude: known.toSet());
-  final plan = Plan(riwayah: riwayah, start: DateTime(now.year, now.month, now.day - 9), reviewPages: known, newPages: fresh);
+  final plan = Plan(riwayah: riwayah, start: DateTime(now.year, now.month, now.day - 9), reviewPages: known, newPages: fresh, reviewUnit: Unit.juz, newUnit: Unit.juz, fromEnd: true);
   final pages = <int, PageState>{for (final p in known) p: const PageState(color: PageColor.green)};
   for (final p in [590, 591]) {
     pages[p] = const PageState(color: PageColor.yellow);

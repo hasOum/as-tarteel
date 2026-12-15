@@ -82,4 +82,14 @@ void main() {
     expect(p.testWeek, isTrue);
     expect(p.riwayah, Riwayah.hafs);
   });
+
+  test('juz and hizb portions', () {
+    expect(Quran.pagesOfHizb(60).first, 591);
+    expect(Quran.pagesOfHizb(60).last, 604);
+    expect(Quran.pagesOfHizb(1), [for (var p = 1; p <= 10; p++) p]);
+    expect(Quran.pagesOfJuz(h, 30).first, 582);
+    final order = Quran.orderByGroups(h, Unit.juz, {...Quran.pagesOfJuz(h, 29), ...Quran.pagesOfJuz(h, 30)}, fromEnd: true);
+    expect(order.first, 582); // juz 30 first, its pages in reading order
+    expect(order.last, 581);
+  });
 }

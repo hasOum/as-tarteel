@@ -9,7 +9,6 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import 'onboarding_screen.dart';
 
 const _headerH = 44.0;
 const _rowH = 78.0;
@@ -95,22 +94,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                     label: Text(t.restart),
                   ),
                 ],
-                const SizedBox(height: 6),
-                if (plan.newPages.isNotEmpty)
-                  Text(
-                    '${t.hifzInfo(plan.newPages.length, plan.newPerDay, plan.daysPerWeek)}\n'
-                    '${t.finishDate(intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(sched.lastNewDay))}',
-                    style: const TextStyle(color: Colors.white70),
-                  ),
-                const SizedBox(height: 6),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: AppColors.deep),
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => ChangeNotifierProvider.value(value: s, child: OnboardingScreen(initial: plan, mode: SetupMode.hifz)),
-                  )),
-                  icon: const Icon(Icons.edit_outlined),
-                  label: Text(t.editHifz),
-                ),
+
               ]),
             ),
           ),

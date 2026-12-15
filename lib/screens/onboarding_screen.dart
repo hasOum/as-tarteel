@@ -10,12 +10,15 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/language_switch.dart';
+import '../widgets/plan_words.dart';
+import '../widgets/portion.dart';
 
 enum SetupMode { all, review, hifz }
 
-/// Four steps: riwayah, what you know (review), what to memorize, your pace.
-/// Also used to edit an existing plan (pass [initial]): the whole plan, the review part
-/// or the memorization part ([mode]).
+enum _Step { intro, riwayah, review, hifz, pace }
+
+/// The setup: intro, riwayah, what you review, what you memorize, your pace.
+/// Also edits an existing plan ([initial]): all of it, only the review part, or only the hifz part.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, this.initial, this.mode = SetupMode.all});
   final Plan? initial;
@@ -26,17 +29,20 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  int _step = 0;
-  late final List<int> _steps = switch (widget.mode) {
-    SetupMode.all => [0, 1, 2, 3],
-    SetupMode.review => [1, 3],
-    SetupMode.hifz => [2, 3],
+  int _i = 0;
+  late final List<_Step> _steps = switch (widget.mode) {
+    SetupMode.all => [if (widget.initial == null) _Step.intro, _Step.riwayah, _Step.review, _Step.hifz, _Step.pace],
+    SetupMode.review => [_Step.review, _Step.pace],
+    SetupMode.hifz => [_Step.hifz, _Step.pace],
   };
   bool get _showReview => widget.mode != SetupMode.hifz;
   bool get _showHifz => widget.mode != SetupMode.review;
+
   Riwayah _riwayah = Riwayah.hafs;
-  Set<int> _known = {};
-  Set<int> _next = {};
+  Set<int> _review = {};
+  Set<int> _new = {};
+  Unit _reviewUnit = Unit.surah;
+  Unit _newUnit = Unit.surah;
   bool _fromEnd = false;
   late DateTime _start;
   int _newPerDay = 1;
@@ -44,12 +50,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _daysPerWeek = 6;
   bool _testWeek = false;
 
-  static final _presets = <(String, List<int>)>[
-    ('presetJuz30', [for (var s = 78; s <= 114; s++) s]),
-    ('presetJuz29', [for (var s = 67; s <= 77; s++) s]),
-    ('presetJuz28', [for (var s = 58; s <= 66; s++) s]),
-    ('presetBaqarah', [2]),
-    ('presetAll', [for (var s = 1; s <= 114; s++) s]),
+  static final _presets = <(String, Unit, List<int>)>[
+    ('presetJuz30', Unit.juz, [30]),
+    ('presetJuz29', Unit.juz, [29]),
+    ('presetJuz28', Unit.juz, [28]),
+    ('presetBaqarah', Unit.surah, [2]),
+    ('presetAll', Unit.juz, [for (var j = 1; j <= 30; j++) j]),
   ];
 
   @override
@@ -60,17 +66,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final p = widget.initial;
     if (p != null) {
       _riwayah = p.riwayah;
-      final review = p.reviewPages.toSet();
-      final fresh = p.newPages.toSet();
-      _known = {
-        for (var s = 1; s <= 114; s++)
-          if (Quran.pagesOfSurahs(_riwayah, [s]).every(review.contains)) s,
-      };
-      _next = {
-        for (var s = 1; s <= 114; s++)
-          if (!_known.contains(s) && Quran.pagesOfSurahs(_riwayah, [s]).any(fresh.contains)) s,
-      };
-      _fromEnd = p.newPages.length > 1 && p.newPages.first > p.newPages.last;
+      _review = p.reviewPages.toSet();
+      _new = p.newPages.toSet();
+      _reviewUnit = p.reviewUnit;
+      _newUnit = p.newUnit;
+      _fromEnd = p.fromEnd || (p.newPages.length > 1 && p.newPages.first > p.newPages.last);
       _start = p.start;
       _newPerDay = p.newPerDay;
       _reviewPerDay = p.reviewPerDay;
@@ -87,9 +87,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _ => t.presetAll,
       };
 
-  List<int> get _reviewPages => Quran.pagesOfSurahs(_riwayah, _known);
-  List<int> get _newPages =>
-      Quran.orderedPages(_riwayah, _next.difference(_known), fromEnd: _fromEnd, exclude: _reviewPages.toSet());
+  List<int> _presetPages(Unit u, List<int> ids) => {
+        for (final (n, ps) in Quran.groups(_riwayah, u))
+          if (ids.contains(n)) ...ps,
+      }.toList();
+
+  List<int> get _reviewPages => _review.toList()..sort();
+  List<int> get _newPages => Quran.orderByGroups(_riwayah, _newUnit, _new.difference(_review), fromEnd: _fromEnd);
+
+  List<(int, String)> _reviewChoices(AppLocalizations t) => switch (_reviewUnit) {
+        Unit.juz => [(10, t.halfJuz), (20, t.oneJuz), (40, t.twoJuz), (60, t.threeJuz)],
+        Unit.hizb => [(10, t.oneHizb), (20, t.twoHizb), (40, t.fourHizb)],
+        _ => [(10, t.pagesN(10)), (20, t.pagesN(20)), (40, t.pagesN(40)), (60, t.pagesN(60))],
+      };
 
   Plan get _plan => Plan(
         riwayah: _riwayah,
@@ -99,7 +109,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         newPerDay: _newPerDay,
         reviewPerDay: _reviewPerDay,
         daysPerWeek: _daysPerWeek,
-        testWeek: _testWeek && _known.isNotEmpty,
+        testWeek: _testWeek && _review.isNotEmpty,
+        reviewUnit: _reviewUnit,
+        newUnit: _newUnit,
+        fromEnd: _fromEnd,
       );
 
   Future<void> _finish() async {
@@ -112,11 +125,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final ar = isArabic(context);
-    final titles = [t.stepRiwayah, t.stepReview, t.stepNew, t.stepPace];
-    final hints = ['', t.stepReviewHint, t.stepNewHint, ''];
-    final cur = _steps[_step];
-    final last = _step == _steps.length - 1;
-    final canFinish = _known.isNotEmpty || _next.isNotEmpty;
+    final step = _steps[_i];
+    final last = _i == _steps.length - 1;
+    final canFinish = _review.isNotEmpty || _new.isNotEmpty;
+    final (title, hint) = switch (step) {
+      _Step.intro => (t.introTitle, ''),
+      _Step.riwayah => (t.stepRiwayah, ''),
+      _Step.review => (t.stepReview, t.stepReviewHint),
+      _Step.hifz => (t.stepNew, t.stepNewHint),
+      _Step.pace => (t.stepPace, ''),
+    };
     return Scaffold(
       appBar: AppBar(
         title: Text(switch (widget.mode) {
@@ -127,59 +145,71 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         actions: const [Padding(padding: EdgeInsetsDirectional.only(end: 12), child: LanguageSwitch(onDark: true))],
       ),
       body: Column(children: [
-        LinearProgressIndicator(value: (_step + 1) / _steps.length, color: AppColors.gold, minHeight: 4),
+        LinearProgressIndicator(value: (_i + 1) / _steps.length, color: AppColors.gold, minHeight: 4),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(titles[cur], style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-            if (hints[cur].isNotEmpty) Text(hints[cur], style: TextStyle(color: Theme.of(context).hintColor)),
+            Text(title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            if (hint.isNotEmpty) Text(hint, style: TextStyle(color: Theme.of(context).hintColor)),
           ]),
         ),
         Expanded(
-          child: switch (cur) {
-            0 => _riwayahStep(t),
-            1 => Column(children: [
-                _presetRow(t, (s) => setState(() {
-                      _known = {..._known, ...s};
-                      _next = _next.difference(_known);
-                    }), () => setState(() => _known = {})),
+          child: switch (step) {
+            _Step.intro => _intro(t),
+            _Step.riwayah => _riwayahStep(t),
+            _Step.review => Column(children: [
+                _presetRow(t, (u, ps) => setState(() {
+                      _reviewUnit = u;
+                      _review = {..._review, ...ps};
+                      _new = _new.difference(_review);
+                    }), () => setState(() => _review = {})),
                 Expanded(
-                  child: SurahPicker(
+                  child: PortionPicker(
                     riwayah: _riwayah,
-                    selected: _known,
-                    arabic: ar,
-                    onChanged: (s) => setState(() {
-                      _known = s;
-                      _next = _next.difference(s);
+                    unit: _reviewUnit,
+                    pages: _review,
+                    onChanged: (u, ps) => setState(() {
+                      _reviewUnit = u;
+                      _review = ps;
+                      _new = _new.difference(ps);
                     }),
                   ),
                 ),
               ]),
-            2 => Column(children: [
-                _presetRow(t, (s) => setState(() => _next = {..._next, ...s}.difference(_known)),
-                    () => setState(() => _next = {})),
+            _Step.hifz => Column(children: [
+                _presetRow(t, (u, ps) => setState(() {
+                      _newUnit = u;
+                      _new = {..._new, ...ps}.difference(_review);
+                    }), () => setState(() => _new = {})),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: SegmentedButton<bool>(
-                    segments: [
-                      ButtonSegment(value: false, label: Text(t.orderStart)),
-                      ButtonSegment(value: true, label: Text(t.orderEnd)),
-                    ],
-                    selected: {_fromEnd},
-                    onSelectionChanged: (v) => setState(() => _fromEnd = v.first),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<bool>(
+                      segments: [
+                        ButtonSegment(value: false, label: Text(t.orderStart)),
+                        ButtonSegment(value: true, label: Text(t.orderEnd)),
+                      ],
+                      selected: {_fromEnd},
+                      onSelectionChanged: (v) => setState(() => _fromEnd = v.first),
+                    ),
                   ),
                 ),
+                const SizedBox(height: 4),
                 Expanded(
-                  child: SurahPicker(
+                  child: PortionPicker(
                     riwayah: _riwayah,
-                    selected: _next,
-                    disabled: _known,
-                    arabic: ar,
-                    onChanged: (s) => setState(() => _next = s),
+                    unit: _newUnit,
+                    pages: _new,
+                    disabled: _review,
+                    onChanged: (u, ps) => setState(() {
+                      _newUnit = u;
+                      _new = ps;
+                    }),
                   ),
                 ),
               ]),
-            _ => _paceStep(t, ar),
+            _Step.pace => _paceStep(t, ar),
           },
         ),
         SafeArea(
@@ -187,18 +217,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: Row(children: [
-              if (_step > 0) ...[
-                Expanded(child: OutlinedButton(onPressed: () => setState(() => _step--), child: Text(t.back))),
+              if (_i > 0) ...[
+                Expanded(child: OutlinedButton(onPressed: () => setState(() => _i--), child: Text(t.back))),
                 const SizedBox(width: 12),
               ],
               Expanded(
                 flex: 2,
                 child: FilledButton(
-                  onPressed: !last ? () => setState(() => _step++) : (canFinish ? _finish : null),
-                  child: Text(switch (cur) {
+                  onPressed: !last ? _next : (canFinish ? _finish : null),
+                  child: Text(switch (step) {
                     _ when last => widget.initial == null ? t.startPlan : t.save,
-                    1 => '${t.next} · ${t.selectedPages(_reviewPages.length)}',
-                    2 => '${t.next} · ${t.selectedPages(_newPages.length)}',
+                    _Step.intro => t.letsStart,
+                    _Step.review => '${t.next} · ${t.selectedPages(_review.length)}',
+                    _Step.hifz => '${t.next} · ${t.selectedPages(_newPages.length)}',
                     _ => t.next,
                   }),
                 ),
@@ -208,6 +239,38 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ]),
     );
+  }
+
+  void _next() {
+    final t = AppLocalizations.of(context);
+    setState(() {
+      _i++;
+      // Keep the daily review amount among the choices of the chosen unit.
+      final choices = _reviewChoices(t);
+      if (!choices.any((c) => c.$1 == _reviewPerDay)) _reviewPerDay = choices[1].$1;
+    });
+  }
+
+  Widget _intro(AppLocalizations t) {
+    final items = [
+      (Icons.autorenew, t.introReview),
+      (Icons.add_task, t.introHifz),
+      (Icons.today, t.introToday),
+      (Icons.calendar_month, t.introSchedule),
+      (Icons.grid_view, t.introPages),
+      (Icons.menu_book, t.introMushaf),
+    ];
+    return ListView(padding: const EdgeInsets.all(16), children: [
+      Text(t.introBody, style: const TextStyle(fontSize: 16)),
+      const SizedBox(height: 12),
+      for (final (icon, text) in items)
+        Card(
+          child: ListTile(
+            leading: CircleAvatar(backgroundColor: AppColors.deep, foregroundColor: AppColors.gold, child: Icon(icon)),
+            title: Text(text),
+          ),
+        ),
+    ]);
   }
 
   Widget _riwayahStep(AppLocalizations t) {
@@ -220,11 +283,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
-          onTap: () => setState(() {
-            if (_riwayah != r) {
-              _riwayah = r;
-            }
-          }),
+          onTap: () => setState(() => _riwayah = r),
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Row(children: [
@@ -254,16 +313,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ]);
   }
 
-  Widget _presetRow(AppLocalizations t, ValueChanged<List<int>> add, VoidCallback clear) => SizedBox(
+  Widget _presetRow(AppLocalizations t, void Function(Unit, List<int>) add, VoidCallback clear) => SizedBox(
         height: 52,
         child: ListView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           children: [
-            for (final (key, surahs) in _presets)
+            for (final (key, unit, ids) in _presets)
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
-                child: ActionChip(label: Text(_presetLabel(t, key)), onPressed: () => add(surahs)),
+                child: ActionChip(label: Text(_presetLabel(t, key)), onPressed: () => add(unit, _presetPages(unit, ids))),
               ),
             ActionChip(avatar: const Icon(Icons.clear, size: 18), label: Text(t.clearAll), onPressed: clear),
           ],
@@ -272,45 +331,46 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _paceStep(AppLocalizations t, bool ar) {
     final fmt = intl.DateFormat.yMMMMEEEEd(ar ? 'ar' : 'en');
-    final short = intl.DateFormat.yMMMd(ar ? 'ar' : 'en');
-    final sched = _known.isEmpty && _next.isEmpty ? null : Schedule.build(_plan);
-    Widget choice<T>(String label, String? hint, List<T> values, T value, ValueChanged<T> on, String Function(T) text) =>
-        Padding(
+    final canBuild = _review.isNotEmpty || _new.isNotEmpty;
+    final plan = _plan;
+    final sched = canBuild ? Schedule.build(plan) : null;
+    Widget choice<T>(String label, String? hint, List<(T, String)> values, T value, ValueChanged<T> on) => Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
             if (hint != null) Text(hint, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 13)),
             const SizedBox(height: 6),
-            Wrap(spacing: 8, children: [
-              for (final v in values) ChoiceChip(label: Text(text(v)), selected: v == value, onSelected: (_) => on(v)),
+            Wrap(spacing: 8, runSpacing: 6, children: [
+              for (final (v, l) in values) ChoiceChip(label: Text(l), selected: v == value, onSelected: (_) => on(v)),
             ]),
           ]),
         );
     return ListView(padding: const EdgeInsets.all(16), children: [
       if (_showHifz)
-      Card(
-        child: ListTile(
-          leading: const Icon(Icons.event),
-          title: Text(t.startDate),
-          subtitle: Text(fmt.format(_start)),
-          onTap: () async {
-            final d = await showDatePicker(context: context, initialDate: _start, firstDate: DateTime(2024), lastDate: DateTime(2035));
-            if (d != null) setState(() => _start = d);
-          },
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.event),
+            title: Text(t.startDate),
+            subtitle: Text(fmt.format(_start)),
+            onTap: () async {
+              final d = await showDatePicker(context: context, initialDate: _start, firstDate: DateTime(2024), lastDate: DateTime(2035));
+              if (d != null) setState(() => _start = d);
+            },
+          ),
         ),
-      ),
       Card(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(children: [
             if (_showHifz && _newPages.isNotEmpty) ...[
-              choice<int>(t.newPerDay, null, const [1, 2, 3, 4, 5], _newPerDay, (v) => setState(() => _newPerDay = v), (v) => '$v'),
-              choice<int>(t.daysPerWeek, t.daysPerWeekHint, const [5, 6, 7], _daysPerWeek, (v) => setState(() => _daysPerWeek = v), (v) => '$v'),
+              choice<int>(t.newPerDay, null, [for (final n in [1, 2, 3, 4, 5]) (n, t.pagesN(n))], _newPerDay,
+                  (v) => setState(() => _newPerDay = v)),
+              choice<int>(t.daysPerWeek, t.daysPerWeekHint, [for (final n in [5, 6, 7]) (n, '$n')], _daysPerWeek,
+                  (v) => setState(() => _daysPerWeek = v)),
             ],
-            if (_showReview)
-              choice<int>(t.reviewPerDay, t.reviewPerDayHint, const [10, 20, 40, 60], _reviewPerDay,
-                  (v) => setState(() => _reviewPerDay = v), (v) => '$v'),
-            if (_showReview && _known.isNotEmpty)
+            if (_showReview && _review.isNotEmpty)
+              choice<int>(t.reviewPerDay, t.reviewPerDayHint, _reviewChoices(t), _reviewPerDay, (v) => setState(() => _reviewPerDay = v)),
+            if (_showReview && _review.isNotEmpty)
               SwitchListTile(
                 value: _testWeek,
                 onChanged: (v) => setState(() => _testWeek = v),
@@ -321,91 +381,41 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ),
       if (sched != null)
-        Card(
-          color: AppColors.deep,
-          child: ListTile(
-            leading: const Icon(Icons.flag_outlined, color: AppColors.gold),
-            title: Text(
-              _newPages.isEmpty ? t.reviewOnly : t.finishOn(sched.days.where((d) => d.kind != DayKind.review).length, short.format(sched.lastNewDay)),
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
-            ),
-            subtitle: Text('${t.selectedPages(_reviewPages.length)} · ${t.selectedPages(_newPages.length)}',
-                style: const TextStyle(color: Colors.white70)),
-          ),
-        )
+        PlanWordsCard(plan: plan, schedule: sched)
       else
         Padding(padding: const EdgeInsets.all(8), child: Text(t.needSomething, style: TextStyle(color: Theme.of(context).colorScheme.error))),
     ]);
   }
 }
 
-/// Searchable list of the 114 surahs with checkboxes.
-class SurahPicker extends StatefulWidget {
-  const SurahPicker({
-    super.key,
-    required this.riwayah,
-    required this.selected,
-    required this.onChanged,
-    required this.arabic,
-    this.disabled = const {},
-  });
-  final Riwayah riwayah;
-  final Set<int> selected;
-  final Set<int> disabled;
-  final bool arabic;
-  final ValueChanged<Set<int>> onChanged;
-
-  @override
-  State<SurahPicker> createState() => _SurahPickerState();
-}
-
-class _SurahPickerState extends State<SurahPicker> {
-  String _q = '';
+/// "Your plan in words": the plan as plain sentences on a deep green card.
+class PlanWordsCard extends StatelessWidget {
+  const PlanWordsCard({super.key, required this.plan, required this.schedule, this.footer});
+  final Plan plan;
+  final Schedule schedule;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final items = [
-      for (var s = 1; s <= 114; s++)
-        if (_q.isEmpty ||
-            Quran.surahName(s, arabic: true).contains(_q) ||
-            Quran.surahName(s, arabic: false).toLowerCase().contains(_q.toLowerCase()) ||
-            '$s' == _q)
-          s,
-    ];
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-        child: TextField(
-          decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: t.searchSurah, isDense: true),
-          onChanged: (v) => setState(() => _q = v.trim()),
-        ),
+    return Card(
+      color: AppColors.deep,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(t.planInWords, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 16)),
+          const SizedBox(height: 6),
+          for (final line in planInWords(t, plan, schedule, arabic: isArabic(context)))
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Text('•  ', style: TextStyle(color: AppColors.gold)),
+                Expanded(child: Text(line, style: const TextStyle(color: Colors.white, height: 1.5))),
+              ]),
+            ),
+          if (footer != null) ...[const SizedBox(height: 6), footer!],
+        ]),
       ),
-      Expanded(
-        child: ListView.builder(
-          itemCount: items.length,
-          itemBuilder: (_, i) {
-            final s = items[i];
-            final off = widget.disabled.contains(s);
-            final on = widget.selected.contains(s) || off;
-            final sp = Quran.startPage(widget.riwayah, s);
-            return CheckboxListTile(
-              value: on,
-              onChanged: off
-                  ? null
-                  : (v) {
-                      final n = {...widget.selected};
-                      v == true ? n.add(s) : n.remove(s);
-                      widget.onChanged(n);
-                    },
-              title: Text('$s. ${Quran.surahName(s, arabic: widget.arabic)}'),
-              subtitle: Text('${t.juzN(Quran.juzOfPage(widget.riwayah, sp))} · ${t.pageN(sp)}', style: const TextStyle(fontSize: 13)),
-              controlAffinity: ListTileControlAffinity.leading,
-              dense: true,
-            );
-          },
-        ),
-      ),
-    ]);
+    );
   }
 }

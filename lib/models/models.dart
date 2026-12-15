@@ -140,6 +140,9 @@ class Plan {
   final int reviewPerDay; // pages of major review per day
   final int daysPerWeek; // hifz days per week; the other days are weekly review
   final bool testWeek; // start with a week of testing and colouring the review pages
+  final Unit reviewUnit; // how the user chose the review portion (for display)
+  final Unit newUnit; // how the user chose the memorization portion
+  final bool fromEnd; // memorize from the end (last surah / juz / hizb first)
 
   const Plan({
     this.riwayah = Riwayah.hafs,
@@ -150,6 +153,9 @@ class Plan {
     this.reviewPerDay = 20,
     this.daysPerWeek = 6,
     this.testWeek = false,
+    this.reviewUnit = Unit.surah,
+    this.newUnit = Unit.surah,
+    this.fromEnd = false,
   });
 
   Plan copyWith({
@@ -161,6 +167,9 @@ class Plan {
     int? reviewPerDay,
     int? daysPerWeek,
     bool? testWeek,
+    Unit? reviewUnit,
+    Unit? newUnit,
+    bool? fromEnd,
   }) =>
       Plan(
         riwayah: riwayah ?? this.riwayah,
@@ -171,6 +180,9 @@ class Plan {
         reviewPerDay: reviewPerDay ?? this.reviewPerDay,
         daysPerWeek: daysPerWeek ?? this.daysPerWeek,
         testWeek: testWeek ?? this.testWeek,
+        reviewUnit: reviewUnit ?? this.reviewUnit,
+        newUnit: newUnit ?? this.newUnit,
+        fromEnd: fromEnd ?? this.fromEnd,
       );
 
   Map<String, dynamic> toMap() => {
@@ -183,6 +195,9 @@ class Plan {
         'reviewPerDay': reviewPerDay,
         'daysPerWeek': daysPerWeek,
         'testWeek': testWeek,
+        'reviewUnit': reviewUnit.name,
+        'newUnit': newUnit.name,
+        'fromEnd': fromEnd,
       };
 
   static List<int> _ints(Object? v) => v is List ? v.map((e) => (e as num).toInt()).toList() : <int>[];
@@ -198,6 +213,9 @@ class Plan {
       reviewPerDay: (m['reviewPerDay'] as num?)?.toInt() ?? 20,
       daysPerWeek: (m['daysPerWeek'] as num?)?.toInt() ?? 6,
       testWeek: (m['testWeek'] as bool?) ?? legacy,
+      reviewUnit: unitFromCode(m['reviewUnit'] as String?),
+      newUnit: unitFromCode(m['newUnit'] as String?),
+      fromEnd: (m['fromEnd'] as bool?) ?? false,
     );
   }
 }

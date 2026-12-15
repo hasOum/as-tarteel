@@ -610,7 +610,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reviewCycle(int x, int d) {
-    return '$x pages a day · full review every $d days';
+    String _temp0 = intl.Intl.pluralLogic(
+      d,
+      locale: localeName,
+      other: '$d days',
+      one: 'day',
+    );
+    return '$x pages a day · full review every $_temp0';
   }
 
   @override
@@ -696,4 +702,250 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get riwayahChangeHint =>
       'Your pages and plan keep their page numbers; colours and notes are kept separately for each riwayah.';
+
+  @override
+  String get unitSurah => 'Surah';
+
+  @override
+  String get unitJuz => 'Juz';
+
+  @override
+  String get unitHizb => 'Hizb';
+
+  @override
+  String get unitPages => 'Pages';
+
+  @override
+  String hizbN(int n) {
+    return 'Hizb $n';
+  }
+
+  @override
+  String get nothingChosen => 'Nothing chosen yet';
+
+  @override
+  String get fromPage => 'From page';
+
+  @override
+  String get toPage => 'To page';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String pagesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get halfJuz => '½ juz (10 pages)';
+
+  @override
+  String get oneJuz => '1 juz (20 pages)';
+
+  @override
+  String get twoJuz => '2 juz (40 pages)';
+
+  @override
+  String get threeJuz => '3 juz (60 pages)';
+
+  @override
+  String get oneHizb => '1 hizb (10 pages)';
+
+  @override
+  String get twoHizb => '2 hizb (20 pages)';
+
+  @override
+  String get fourHizb => '4 hizb (40 pages)';
+
+  @override
+  String get introTitle => 'Welcome to As Tarteel';
+
+  @override
+  String get introBody =>
+      'This app helps you memorize the Quran and keep what you know, a little every day. You set it up once, then the app tells you what to do each day:';
+
+  @override
+  String get introReview =>
+      'Muraja\'ah: what you already know, reviewed in rotation so you don\'t forget it.';
+
+  @override
+  String get introHifz =>
+      'Hifz: what you want to memorize, a few pages a week.';
+
+  @override
+  String get introToday =>
+      'Today: exactly what to do today, and you tick it off.';
+
+  @override
+  String get introSchedule =>
+      'Schedule: every day of your plan, with what you did, what you missed and what\'s next.';
+
+  @override
+  String get introPages =>
+      'Pages: colour each page green, yellow or red to see what is solid and what needs work.';
+
+  @override
+  String get introMushaf =>
+      'Mushaf: read and listen, with tajweed colours for Hafs.';
+
+  @override
+  String get letsStart => 'Let\'s start';
+
+  @override
+  String get planInWords => 'Your plan in words';
+
+  @override
+  String get wordsTestWeek =>
+      'The first week, you recite what you know from memory and colour each page green, yellow or red.';
+
+  @override
+  String wordsHifz(int n, String portion, String order) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new pages',
+      one: '1 new page',
+    );
+    return 'On memorization days you learn $_temp0 of $portion, $order.';
+  }
+
+  @override
+  String get orderStartShort => 'in mushaf order';
+
+  @override
+  String get orderEndShort => 'starting from the end';
+
+  @override
+  String get words930 =>
+      'For each new page: 3 listens, 3 readings, 3 recitations from memory, then 7 repetitions after Dhuhr, Asr and Maghrib: 30 in total.';
+
+  @override
+  String get wordsMinor =>
+      'Every day you also review your last 20 memorized pages (minor review).';
+
+  @override
+  String wordsMajor(int n, String portion, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pages',
+      one: '1 page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Every day you review $_temp0 of what you know ($portion) (major review): you go through all of it every $_temp1.';
+  }
+
+  @override
+  String wordsWeekly(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days a week have',
+      one: '1 day a week has',
+    );
+    return '$_temp0 no new page: you recite the week\'s pages from memory instead.';
+  }
+
+  @override
+  String wordsFinish(String date) {
+    return 'You\'ll finish memorizing on $date.';
+  }
+
+  @override
+  String get wordsTrack =>
+      'Each day, tick what you did. The Schedule tab shows done, missed and upcoming days.';
+
+  @override
+  String get myReview => 'My muraja\'ah';
+
+  @override
+  String get myHifz => 'My hifz';
+
+  @override
+  String get noReviewYet => 'No review portion yet.';
+
+  @override
+  String get noHifzYet => 'Nothing to memorize yet.';
+
+  @override
+  String get howItWorks => 'How the app works';
+
+  @override
+  String get helpIntro =>
+      'As Tarteel organizes two things for you: muraja\'ah (keeping what you already know) and hifz (memorizing new pages). You choose them once; every day the app shows what to do, and you tick it off.';
+
+  @override
+  String get help1Title => '1. Your plan';
+
+  @override
+  String get help1Body =>
+      'Choose your riwayah (Hafs or Warsh), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace. Change it any time with the edit buttons on the Today page.';
+
+  @override
+  String get help2Title => '2. Today';
+
+  @override
+  String get help2Body =>
+      'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done.';
+
+  @override
+  String get help3Title => '3. The 9-then-30 method';
+
+  @override
+  String get help3Body =>
+      'For a new page: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that\'s 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go.';
+
+  @override
+  String get help4Title => '4. Minor and major review';
+
+  @override
+  String get help4Body =>
+      'Minor review: your last 20 memorized pages, every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.';
+
+  @override
+  String get help5Title => '5. Schedule';
+
+  @override
+  String get help5Body =>
+      'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule.';
+
+  @override
+  String get help6Title => '6. Page colours';
+
+  @override
+  String get help6Body =>
+      'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Write your mistakes and similar verses in its notes. Yellow and red pages appear on the Today page to strengthen.';
+
+  @override
+  String get help7Title => '7. Mushaf';
+
+  @override
+  String get help7Body =>
+      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh: the whole surah plays.';
+
+  @override
+  String get help8Title => '8. Reminders';
+
+  @override
+  String get help8Body =>
+      'In the Android app, reminders arrive after each prayer at the times you set in Settings. On iPhone (web version), go to Settings and add each reminder to your iPhone Calendar.';
+
+  @override
+  String get calendarTitle => 'Add reminders to your iPhone Calendar';
+
+  @override
+  String get calendarHint =>
+      'On iPhone, web pages can\'t send notifications. Tap a reminder below, then \"Add All\": it becomes a daily alert in your Calendar. Times are rounded to 5 minutes.';
 }

@@ -1190,7 +1190,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewCycle.
   ///
   /// In en, this message translates to:
-  /// **'{x} pages a day · full review every {d} days'**
+  /// **'{x} pages a day · full review every {d, plural, =1{day} other{{d} days}}'**
   String reviewCycle(int x, int d);
 
   /// No description provided for @next7.
@@ -1342,6 +1342,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your pages and plan keep their page numbers; colours and notes are kept separately for each riwayah.'**
   String get riwayahChangeHint;
+
+  /// No description provided for @unitSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah'**
+  String get unitSurah;
+
+  /// No description provided for @unitJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get unitJuz;
+
+  /// No description provided for @unitHizb.
+  ///
+  /// In en, this message translates to:
+  /// **'Hizb'**
+  String get unitHizb;
+
+  /// No description provided for @unitPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages'**
+  String get unitPages;
+
+  /// No description provided for @hizbN.
+  ///
+  /// In en, this message translates to:
+  /// **'Hizb {n}'**
+  String hizbN(int n);
+
+  /// No description provided for @nothingChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing chosen yet'**
+  String get nothingChosen;
+
+  /// No description provided for @fromPage.
+  ///
+  /// In en, this message translates to:
+  /// **'From page'**
+  String get fromPage;
+
+  /// No description provided for @toPage.
+  ///
+  /// In en, this message translates to:
+  /// **'To page'**
+  String get toPage;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @pagesN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 page} other{{n} pages}}'**
+  String pagesN(int n);
+
+  /// No description provided for @halfJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'½ juz (10 pages)'**
+  String get halfJuz;
+
+  /// No description provided for @oneJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'1 juz (20 pages)'**
+  String get oneJuz;
+
+  /// No description provided for @twoJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'2 juz (40 pages)'**
+  String get twoJuz;
+
+  /// No description provided for @threeJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'3 juz (60 pages)'**
+  String get threeJuz;
+
+  /// No description provided for @oneHizb.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hizb (10 pages)'**
+  String get oneHizb;
+
+  /// No description provided for @twoHizb.
+  ///
+  /// In en, this message translates to:
+  /// **'2 hizb (20 pages)'**
+  String get twoHizb;
+
+  /// No description provided for @fourHizb.
+  ///
+  /// In en, this message translates to:
+  /// **'4 hizb (40 pages)'**
+  String get fourHizb;
+
+  /// No description provided for @introTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to As Tarteel'**
+  String get introTitle;
+
+  /// No description provided for @introBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app helps you memorize the Quran and keep what you know, a little every day. You set it up once, then the app tells you what to do each day:'**
+  String get introBody;
+
+  /// No description provided for @introReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Muraja\'ah: what you already know, reviewed in rotation so you don\'t forget it.'**
+  String get introReview;
+
+  /// No description provided for @introHifz.
+  ///
+  /// In en, this message translates to:
+  /// **'Hifz: what you want to memorize, a few pages a week.'**
+  String get introHifz;
+
+  /// No description provided for @introToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: exactly what to do today, and you tick it off.'**
+  String get introToday;
+
+  /// No description provided for @introSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule: every day of your plan, with what you did, what you missed and what\'s next.'**
+  String get introSchedule;
+
+  /// No description provided for @introPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages: colour each page green, yellow or red to see what is solid and what needs work.'**
+  String get introPages;
+
+  /// No description provided for @introMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf: read and listen, with tajweed colours for Hafs.'**
+  String get introMushaf;
+
+  /// No description provided for @letsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start'**
+  String get letsStart;
+
+  /// No description provided for @planInWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan in words'**
+  String get planInWords;
+
+  /// No description provided for @wordsTestWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'The first week, you recite what you know from memory and colour each page green, yellow or red.'**
+  String get wordsTestWeek;
+
+  /// No description provided for @wordsHifz.
+  ///
+  /// In en, this message translates to:
+  /// **'On memorization days you learn {n, plural, =1{1 new page} other{{n} new pages}} of {portion}, {order}.'**
+  String wordsHifz(int n, String portion, String order);
+
+  /// No description provided for @orderStartShort.
+  ///
+  /// In en, this message translates to:
+  /// **'in mushaf order'**
+  String get orderStartShort;
+
+  /// No description provided for @orderEndShort.
+  ///
+  /// In en, this message translates to:
+  /// **'starting from the end'**
+  String get orderEndShort;
+
+  /// No description provided for @words930.
+  ///
+  /// In en, this message translates to:
+  /// **'For each new page: 3 listens, 3 readings, 3 recitations from memory, then 7 repetitions after Dhuhr, Asr and Maghrib: 30 in total.'**
+  String get words930;
+
+  /// No description provided for @wordsMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you also review your last 20 memorized pages (minor review).'**
+  String get wordsMinor;
+
+  /// No description provided for @wordsMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you review {n, plural, =1{1 page} other{{n} pages}} of what you know ({portion}) (major review): you go through all of it every {days, plural, =1{day} other{{days} days}}.'**
+  String wordsMajor(int n, String portion, int days);
+
+  /// No description provided for @wordsWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day a week has} other{{n} days a week have}} no new page: you recite the week\'s pages from memory instead.'**
+  String wordsWeekly(int n);
+
+  /// No description provided for @wordsFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll finish memorizing on {date}.'**
+  String wordsFinish(String date);
+
+  /// No description provided for @wordsTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day, tick what you did. The Schedule tab shows done, missed and upcoming days.'**
+  String get wordsTrack;
+
+  /// No description provided for @myReview.
+  ///
+  /// In en, this message translates to:
+  /// **'My muraja\'ah'**
+  String get myReview;
+
+  /// No description provided for @myHifz.
+  ///
+  /// In en, this message translates to:
+  /// **'My hifz'**
+  String get myHifz;
+
+  /// No description provided for @noReviewYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No review portion yet.'**
+  String get noReviewYet;
+
+  /// No description provided for @noHifzYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to memorize yet.'**
+  String get noHifzYet;
+
+  /// No description provided for @howItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How the app works'**
+  String get howItWorks;
+
+  /// No description provided for @helpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'As Tarteel organizes two things for you: muraja\'ah (keeping what you already know) and hifz (memorizing new pages). You choose them once; every day the app shows what to do, and you tick it off.'**
+  String get helpIntro;
+
+  /// No description provided for @help1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Your plan'**
+  String get help1Title;
+
+  /// No description provided for @help1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your riwayah (Hafs or Warsh), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace. Change it any time with the edit buttons on the Today page.'**
+  String get help1Body;
+
+  /// No description provided for @help2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Today'**
+  String get help2Title;
+
+  /// No description provided for @help2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done.'**
+  String get help2Body;
+
+  /// No description provided for @help3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'3. The 9-then-30 method'**
+  String get help3Title;
+
+  /// No description provided for @help3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'For a new page: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that\'s 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go.'**
+  String get help3Body;
+
+  /// No description provided for @help4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Minor and major review'**
+  String get help4Title;
+
+  /// No description provided for @help4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor review: your last 20 memorized pages, every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.'**
+  String get help4Body;
+
+  /// No description provided for @help5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Schedule'**
+  String get help5Title;
+
+  /// No description provided for @help5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule.'**
+  String get help5Body;
+
+  /// No description provided for @help6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'6. Page colours'**
+  String get help6Title;
+
+  /// No description provided for @help6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Write your mistakes and similar verses in its notes. Yellow and red pages appear on the Today page to strengthen.'**
+  String get help6Body;
+
+  /// No description provided for @help7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'7. Mushaf'**
+  String get help7Title;
+
+  /// No description provided for @help7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh: the whole surah plays.'**
+  String get help7Body;
+
+  /// No description provided for @help8Title.
+  ///
+  /// In en, this message translates to:
+  /// **'8. Reminders'**
+  String get help8Title;
+
+  /// No description provided for @help8Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Android app, reminders arrive after each prayer at the times you set in Settings. On iPhone (web version), go to Settings and add each reminder to your iPhone Calendar.'**
+  String get help8Body;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminders to your iPhone Calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone, web pages can\'t send notifications. Tap a reminder below, then \"Add All\": it becomes a daily alert in your Calendar. Times are rounded to 5 minutes.'**
+  String get calendarHint;
 }
 
 class _AppLocalizationsDelegate

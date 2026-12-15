@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../data/quran.dart';
 import '../services/notifications.dart';
 import '../services/reminder_sync.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../state/app_state.dart';
 import '../widgets/language_switch.dart';
 
@@ -134,22 +135,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   final time = TimeOfDay(hour: r.hour, minute: r.minute);
                   return SwitchListTile(
                     value: r.enabled,
-                    onChanged: Notifications.supported
-                        ? (v) {
-                            final list = [...s.reminders]..[i] = r.copyWith(enabled: v);
-                            _apply(context, s, list);
-                          }
-                        : null,
+                    onChanged: (v) {
+                      final list = [...s.reminders]..[i] = r.copyWith(enabled: v);
+                      _apply(context, s, list);
+                    },
                     title: Text(titles[r.id] ?? r.id),
                     subtitle: InkWell(
-                      onTap: Notifications.supported
-                          ? () async {
-                              final picked = await showTimePicker(context: context, initialTime: time);
-                              if (picked == null || !context.mounted) return;
-                              final list = [...s.reminders]..[i] = r.copyWith(hour: picked.hour, minute: picked.minute, enabled: true);
-                              await _apply(context, s, list);
-                            }
-                          : null,
+                      onTap: () async {
+                        final picked = await showTimePicker(context: context, initialTime: time);
+                        if (picked == null || !context.mounted) return;
+                        final list = [...s.reminders]..[i] = r.copyWith(hour: picked.hour, minute: picked.minute, enabled: true);
+                        await _apply(context, s, list);
+                      },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         child: Text(time.format(context),
@@ -158,6 +155,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   );
                 }),
+              if (!Notifications.supported) ...[
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.event_available_outlined),
+                  title: Text(t.calendarTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(t.calendarHint),
+                ),
+                for (final r in s.reminders)
+                  Builder(builder: (_) {
+                    final m = (r.hour * 60 + r.minute + 2) ~/ 5 * 5 % (24 * 60);
+                    final hhmm = '${(m ~/ 60).toString().padLeft(2, '0')}${(m % 60).toString().padLeft(2, '0')}';
+                    final lang = Localizations.localeOf(context).languageCode == 'ar' ? 'ar' : 'en';
+                    return ListTile(
+                      leading: const Icon(Icons.add_alert_outlined),
+                      title: Text(titles[r.id] ?? r.id),
+                      subtitle: Text(TimeOfDay(hour: m ~/ 60, minute: m % 60).format(context)),
+                      trailing: const Icon(Icons.open_in_new),
+                      onTap: () => launchUrl(Uri.base.resolve('cal/$lang/${r.id}-$hhmm.ics'), webOnlyWindowName: '_self'),
+                    );
+                  }),
+              ],
               if (Notifications.supported) ...[
                 const Divider(),
                 ListTile(

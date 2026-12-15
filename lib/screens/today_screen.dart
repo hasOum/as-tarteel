@@ -9,7 +9,10 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'help_screen.dart';
 import 'home_shell.dart';
+import 'onboarding_screen.dart';
+import '../widgets/portion.dart';
 
 class TodayScreen extends StatefulWidget {
   const TodayScreen({super.key});
@@ -204,7 +207,76 @@ class _TodayScreenState extends State<TodayScreen> {
 
       // ---------- streak ----------
       _streak(context, t, s, ar),
+
+      // ---------- my muraja'ah and my hifz ----------
+      _box(
+        context,
+        icon: Icons.autorenew,
+        title: t.myReview,
+        lines: [
+          s.plan!.reviewPages.isEmpty
+              ? t.noReviewYet
+              : describePortion(t, s.riwayah, s.plan!.reviewUnit, s.plan!.reviewPages, arabic: ar),
+          if (s.plan!.reviewPages.isNotEmpty)
+            t.reviewCycle(s.plan!.reviewPerDay, (s.plan!.reviewPages.length + s.plan!.reviewPerDay - 1) ~/ s.plan!.reviewPerDay),
+        ],
+        button: t.editReview,
+        mode: SetupMode.review,
+      ),
+      _box(
+        context,
+        icon: Icons.add_task,
+        title: t.myHifz,
+        lines: [
+          s.plan!.newPages.isEmpty
+              ? t.noHifzYet
+              : describePortion(t, s.riwayah, s.plan!.newUnit, s.plan!.newPages, arabic: ar),
+          if (s.plan!.newPages.isNotEmpty) t.hifzInfo(s.plan!.newPages.length, s.plan!.newPerDay, s.plan!.daysPerWeek),
+          if (s.plan!.newPages.isNotEmpty)
+            t.finishDate(intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(s.schedule!.lastNewDay)),
+        ],
+        button: t.editHifz,
+        mode: SetupMode.hifz,
+      ),
+      PlanWordsCard(
+        plan: s.plan!,
+        schedule: s.schedule!,
+        footer: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white54)),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HelpScreen())),
+          icon: const Icon(Icons.help_outline),
+          label: Text(t.howItWorks),
+        ),
+      ),
     ]);
+  }
+
+  Widget _box(BuildContext context,
+      {required IconData icon, required String title, required List<String> lines, required String button, required SetupMode mode}) {
+    final s = context.read<AppState>();
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(icon, color: AppColors.gold),
+            const SizedBox(width: 8),
+            Expanded(child: Text(title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
+            TextButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => ChangeNotifierProvider.value(value: s, child: OnboardingScreen(initial: s.plan, mode: mode)),
+              )),
+              icon: const Icon(Icons.edit_outlined, size: 18),
+              label: Text(button),
+            ),
+          ]),
+          const SizedBox(height: 4),
+          for (final (i, l) in lines.indexed)
+            Text(l, style: i == 0 ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w500) : TextStyle(color: theme.hintColor)),
+        ]),
+      ),
+    );
   }
 
   Widget _streak(BuildContext context, AppLocalizations t, AppState s, bool ar) {

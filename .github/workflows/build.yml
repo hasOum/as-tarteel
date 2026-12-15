@@ -40,7 +40,9 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/as-tarteel.apk
 
       - name: Web version
-        run: flutter build web --release --base-href /${{ github.event.repository.name }}/
+        run: |
+          flutter build web --release --web-content-hash --base-href /${{ github.event.repository.name }}/
+          python3 tools/calendar/make_ics.py build/web https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
 
       - name: Publish the APK as a release (download it from your phone)
         uses: softprops/action-gh-release@v2

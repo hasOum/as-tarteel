@@ -2,6 +2,11 @@ import 'quran_meta.dart';
 
 enum Riwayah { hafs, warsh }
 
+/// How a portion of the Quran is chosen and described.
+enum Unit { surah, juz, hizb, pages }
+
+Unit unitFromCode(String? c) => Unit.values.firstWhere((u) => u.name == c, orElse: () => Unit.surah);
+
 Riwayah riwayahFromCode(String? c) => c == 'warsh' ? Riwayah.warsh : Riwayah.hafs;
 String riwayahCode(Riwayah r) => r == Riwayah.warsh ? 'warsh' : 'hafs';
 
@@ -37,6 +42,38 @@ class Quran {
       }
     }
     return set.toList()..sort();
+  }
+
+  static List<int> pagesOfJuz(Riwayah r, int juz) => [
+        for (var p = 1; p <= pageCount; p++)
+          if (juzOfPage(r, p) == juz) p,
+      ];
+
+  static List<int> pagesOfHizb(int hizb) {
+    final from = kHizbStartPages[hizb - 1];
+    final to = hizb == 60 ? pageCount : kHizbStartPages[hizb] - 1;
+    return [for (var p = from; p <= (to < from ? from : to); p++) p];
+  }
+
+  /// The groups (surahs, juz, hizb or single pages) of a unit, in mushaf order: (number, pages).
+  static List<(int, List<int>)> groups(Riwayah r, Unit u) => switch (u) {
+        Unit.surah => [for (var s = 1; s <= 114; s++) (s, pagesOfSurahs(r, [s]))],
+        Unit.juz => [for (var j = 1; j <= 30; j++) (j, pagesOfJuz(r, j))],
+        Unit.hizb => [for (var h = 1; h <= 60; h++) (h, pagesOfHizb(h))],
+        Unit.pages => [for (var p = 1; p <= pageCount; p++) (p, [p])],
+      };
+
+  /// Selected [pages] in memorization order, by groups of [u]: mushaf order, or the last group first
+  /// (pages in reading order within each group).
+  static List<int> orderByGroups(Riwayah r, Unit u, Set<int> pages, {required bool fromEnd}) {
+    final gs = groups(r, u).where((g) => g.$2.any(pages.contains)).toList();
+    final ordered = fromEnd ? gs.reversed : gs;
+    final seen = <int>{};
+    return [
+      for (final g in ordered)
+        for (final p in g.$2)
+          if (pages.contains(p) && seen.add(p)) p,
+    ];
   }
 
   /// Pages of [surahs] in memorization order: mushaf order, or starting from the last surah
