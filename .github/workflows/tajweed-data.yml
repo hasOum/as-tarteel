@@ -1,0 +1,32 @@
+name: Tajweed data
+
+# Builds assets/quran/hafs_tajweed.json from the open tajweed annotations
+# (github.com/cpfair/quran-tajweed, CC BY 4.0) and the Tanzil text they match.
+on:
+  push:
+    branches: [main]
+    paths: [tools/tajweed/**]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download sources
+        run: |
+          curl -fsSL -o /tmp/quran-uthmani.txt https://github.com/cpfair/quran-tajweed/files/7281388/quran-uthmani.txt
+          curl -fsSL -o /tmp/tajweed.json https://raw.githubusercontent.com/cpfair/quran-tajweed/master/output/tajweed.hafs.uthmani-pause-sajdah.json
+          head -c 300 /tmp/quran-uthmani.txt
+      - name: Build
+        run: python3 tools/tajweed/build.py /tmp/quran-uthmani.txt /tmp/tajweed.json assets/quran/hafs_tajweed.json
+      - name: Commit
+        run: |
+          git config user.name "As Tarteel bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/quran/hafs_tajweed.json
+          git diff --cached --quiet || git commit -m "Tajweed data (generated)"
+          git push
