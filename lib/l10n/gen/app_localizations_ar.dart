@@ -586,4 +586,110 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notConfiguredBody =>
       'الحسابات غير موصولة بعد. أضف إعدادات Firebase في lib/firebase_options.dart (انظر SETUP.md)، ثم أعد تشغيل التطبيق.';
+
+  @override
+  String get murajaah => 'المراجعة';
+
+  @override
+  String get hifzPlan => 'خطة الحفظ';
+
+  @override
+  String get editReview => 'تعديل مراجعتي';
+
+  @override
+  String get editHifz => 'تعديل ما أحفظ';
+
+  @override
+  String reviewCount(int n) {
+    return '$n صفحة في مراجعتك';
+  }
+
+  @override
+  String reviewCycle(int x, int d) {
+    return '$x صفحة يوميًّا · مراجعة كاملة كل $d أيام';
+  }
+
+  @override
+  String get next7 => 'الأيام السبعة القادمة';
+
+  @override
+  String hifzInfo(int n, int k, int d) {
+    return '$n صفحة للحفظ · $k في اليوم · $d أيام في الأسبوع';
+  }
+
+  @override
+  String finishDate(String date) {
+    return 'آخر صفحة جديدة: $date';
+  }
+
+  @override
+  String get tajweedMushaf => 'ألوان التجويد';
+
+  @override
+  String get tajweedLegend => 'ألوان التجويد';
+
+  @override
+  String get tajweedSource =>
+      'أحكام التجويد: quran-tajweed لـ cpfair (رخصة CC BY 4.0) على نص تنزيل العثماني. لرواية حفص فقط.';
+
+  @override
+  String get tjGhunnah => 'غنّة (حركتان)';
+
+  @override
+  String get tjIkhfa => 'إخفاء';
+
+  @override
+  String get tjIkhfaShafawi => 'إخفاء شفوي';
+
+  @override
+  String get tjIdghamGhunnah => 'إدغام بغنّة';
+
+  @override
+  String get tjIdghamNoGhunnah => 'إدغام بغير غنّة';
+
+  @override
+  String get tjIdghamShafawi => 'إدغام شفوي';
+
+  @override
+  String get tjIdghamOther => 'إدغام متجانسين / متقاربين';
+
+  @override
+  String get tjIqlab => 'إقلاب';
+
+  @override
+  String get tjQalqalah => 'قلقلة';
+
+  @override
+  String get tjMadd2 => 'مدّ طبيعي (2)';
+
+  @override
+  String get tjMadd246 => 'مدّ عارض / لين (2، 4، 6)';
+
+  @override
+  String get tjMadd45 => 'مدّ متصل / منفصل (4، 5)';
+
+  @override
+  String get tjMadd6 => 'مدّ لازم (6)';
+
+  @override
+  String get tjSilent => 'حروف لا تُنطق، همزة الوصل، اللام الشمسية';
+
+  @override
+  String get remindersTest => 'أرسل تذكيرًا تجريبيًّا الآن';
+
+  @override
+  String get remindersTestBody => 'التذكيرات تعمل على هذا الهاتف.';
+
+  @override
+  String remindersScheduled(int n) {
+    return '$n تذكيرات مجدولة على هذا الهاتف';
+  }
+
+  @override
+  String get remindersBattery =>
+      'على سامسونج: الإعدادات ← التطبيقات ← الترتيل ← البطارية ← غير مقيّد، حتى لا تُحجب التذكيرات.';
+
+  @override
+  String get riwayahChangeHint =>
+      'تحتفظ خطتك بأرقام الصفحات، وتُحفظ الألوان والملاحظات منفصلة لكل رواية.';
 }

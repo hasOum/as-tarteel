@@ -7,6 +7,11 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import 'home_shell.dart';
+import 'onboarding_screen.dart';
+import 'schedule_screen.dart' show showDaySheet;
+import '../logic/schedule.dart';
+import '../widgets/common.dart';
+import 'package:intl/intl.dart' as intl;
 
 enum _Filter { plan, all, review, fresh, yellow, red, none }
 
@@ -70,9 +75,76 @@ class _PagesScreenState extends State<PagesScreen> {
       (_Filter.all, t.filterAll),
     ];
 
+    final sched = s.schedule!;
+    final ar = isArabic(context);
+    final fmt = intl.DateFormat.MMMEd(ar ? 'ar' : 'en');
+    final cycle = plan.reviewPages.isEmpty ? 0 : (plan.reviewPages.length + plan.reviewPerDay - 1) ~/ plan.reviewPerDay;
+    final next7 = [for (var i = 0; i < 7; i++) sched.dayFor(addDays(s.now, i))];
+
     return CustomScrollView(slivers: [
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        sliver: SliverToBoxAdapter(
+          child: Card(
+            color: AppColors.deep,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t.murajaah, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Text(t.reviewCount(plan.reviewPages.length),
+                    style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
+                if (cycle > 0)
+                  Text(t.reviewCycle(plan.reviewPerDay, cycle), style: const TextStyle(color: Colors.white70)),
+                Text(t.methodReview, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: const Color(0xFF14231D)),
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => ChangeNotifierProvider.value(
+                      value: s,
+                      child: OnboardingScreen(initial: plan, mode: SetupMode.review),
+                    ),
+                  )),
+                  icon: const Icon(Icons.edit_outlined),
+                  label: Text(t.editReview),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+        sliver: SliverToBoxAdapter(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t.next7, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                for (final d in next7)
+                  Builder(builder: (_) {
+                    final st = d.index < 0 ? DayStatus.upcoming : d.status(s.days[d.key], s.now);
+                    final parts = [
+                      if (d.minor.isNotEmpty) '${t.minorShort} ${shortRange(t, d.minor)}',
+                      if (d.major.isNotEmpty) '${t.majorShort} ${shortRange(t, d.major)}',
+                    ];
+                    return ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      leading: Icon(statusIcon(st), color: statusColor(st, theme.colorScheme)),
+                      title: Text(fmt.format(d.date), style: const TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle: Text(parts.isEmpty ? '—' : parts.join(' · ')),
+                      onTap: d.index < 0 ? null : () => showDaySheet(context, d),
+                    );
+                  }),
+              ]),
+            ),
+          ),
+        ),
+      ),
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
         sliver: SliverToBoxAdapter(
           child: Card(
             child: Padding(

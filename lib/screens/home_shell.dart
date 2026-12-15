@@ -8,11 +8,13 @@ import 'pages_screen.dart';
 import 'schedule_screen.dart';
 import 'settings_screen.dart';
 import 'today_screen.dart';
+import '../services/reminder_sync.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
-  static const today = 0, schedule = 1, pages = 2, mushaf = 3;
+  static const today = 0, review = 1, schedule = 2, mushaf = 3;
+  static const pages = review;
 
   /// Lets any screen switch tab.
   static void goTo(BuildContext context, int tab) => context.findAncestorStateOfType<_HomeShellState>()?._go(tab);
@@ -37,9 +39,17 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) syncReminders(context, ask: true);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final titles = [t.today, t.schedule, t.pages, t.mushaf];
+    final titles = [t.today, t.murajaah, t.hifzPlan, t.mushaf];
     return Scaffold(
       appBar: AppBar(
         title: Text(titles[_tab], style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -55,8 +65,8 @@ class _HomeShellState extends State<HomeShell> {
       ),
       body: IndexedStack(index: _tab, children: [
         const TodayScreen(),
-        const ScheduleScreen(),
         const PagesScreen(),
+        const ScheduleScreen(),
         MushafScreen(key: _mushafKey),
       ]),
       bottomNavigationBar: NavigationBar(
@@ -64,8 +74,8 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: _go,
         destinations: [
           NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today), label: t.today),
-          NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month), label: t.schedule),
-          NavigationDestination(icon: const Icon(Icons.grid_view_outlined), selectedIcon: const Icon(Icons.grid_view), label: t.pages),
+          NavigationDestination(icon: const Icon(Icons.autorenew), selectedIcon: const Icon(Icons.autorenew), label: t.murajaah),
+          NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month), label: t.hifzPlan),
           NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: t.mushaf),
         ],
       ),

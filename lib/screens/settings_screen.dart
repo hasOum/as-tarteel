@@ -4,30 +4,64 @@ import 'package:provider/provider.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
+import '../data/quran.dart';
 import '../services/notifications.dart';
+import '../services/reminder_sync.dart';
 import '../state/app_state.dart';
 import '../widgets/language_switch.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
 
-  Map<String, String> _titles(AppLocalizations t) => {
-        'fajr': t.remFajr,
-        'dhuhr': t.remDhuhr,
-        'asr': t.remAsr,
-        'maghrib': t.remMaghrib,
-        'night': t.remNight,
-      };
+class _SettingsScreenState extends State<SettingsScreen> {
+  int? _scheduled;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshCount();
+  }
+
+  Future<void> _refreshCount() async {
+    final n = await Notifications.pendingCount();
+    if (mounted) setState(() => _scheduled = n);
+  }
 
   Future<void> _apply(BuildContext context, AppState s, List<Reminder> r) async {
     final t = AppLocalizations.of(context);
     await s.setReminders(r);
-    if (!Notifications.supported) return;
-    final ok = await Notifications.requestPermission();
-    await Notifications.schedule(r, _titles(t), t.remBody);
+    if (!context.mounted || !Notifications.supported) return;
+    final ok = await syncReminders(context, ask: true, reminders: r);
+    await _refreshCount();
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.notifPermission)));
     }
+  }
+
+  Future<void> _changeRiwayah(BuildContext context, AppState s) async {
+    final t = AppLocalizations.of(context);
+    final picked = await showDialog<Riwayah>(
+      context: context,
+      builder: (dctx) => SimpleDialog(
+        title: Text(t.riwayah),
+        children: [
+          for (final (r, name) in [(Riwayah.hafs, t.hafs), (Riwayah.warsh, t.warsh)])
+            ListTile(
+              leading: Icon(r == s.riwayah ? Icons.radio_button_checked : Icons.radio_button_unchecked),
+              title: Text(name),
+              onTap: () => Navigator.pop(dctx, r),
+            ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
+            child: Text(t.riwayahChangeHint, style: TextStyle(color: Theme.of(dctx).hintColor, fontSize: 13)),
+          ),
+        ],
+      ),
+    );
+    if (picked != null && picked != s.riwayah) await s.setPlan(s.plan!.copyWith(riwayah: picked));
   }
 
   Future<void> _deleteAccount(BuildContext context, AppState s) async {
@@ -66,16 +100,25 @@ class SettingsScreen extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final s = context.watch<AppState>();
     final theme = Theme.of(context);
-    final titles = _titles(t);
+    final titles = reminderTitles(t);
     return Scaffold(
       appBar: AppBar(title: Text(t.settings)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Card(
-          child: ListTile(
-            leading: const Icon(Icons.translate),
-            title: Text(t.language),
-            trailing: const LanguageSwitch(),
-          ),
+          child: Column(children: [
+            ListTile(
+              leading: const Icon(Icons.translate),
+              title: Text(t.language),
+              trailing: const LanguageSwitch(),
+            ),
+            ListTile(
+              leading: const Icon(Icons.menu_book_outlined),
+              title: Text(t.riwayah),
+              subtitle: Text(s.riwayah == Riwayah.warsh ? t.warsh : t.hafs),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _changeRiwayah(context, s),
+            ),
+          ]),
         ),
         Card(
           child: Padding(
@@ -115,6 +158,28 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   );
                 }),
+              if (Notifications.supported) ...[
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.notifications_active_outlined),
+                  title: Text(t.remindersTest),
+                  subtitle: Text(_scheduled == null ? '' : t.remindersScheduled(_scheduled!)),
+                  onTap: () async {
+                    final ok = await Notifications.requestPermission();
+                    await Notifications.showNow(t.appTitle, t.remindersTestBody);
+                    if (!context.mounted) return;
+                    await syncReminders(context);
+                    await _refreshCount();
+                    if (!ok && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.notifPermission)));
+                    }
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.battery_alert_outlined),
+                  subtitle: Text(t.remindersBattery),
+                ),
+              ],
             ]),
           ),
         ),

@@ -34,13 +34,11 @@
   "errorEmailInUse": "يوجد حساب بهذا البريد من قبل.",
   "errorCredentials": "البريد أو كلمة المرور غير صحيحة.",
   "errorInvalidEmail": "عنوان البريد غير صالح.",
-
   "riwayah": "الرواية",
   "hafs": "حفص عن عاصم",
   "hafsHint": "الرواية الأكثر انتشارًا في العالم.",
   "warsh": "ورش عن نافع",
   "warshHint": "يُقرأ بها في المغرب والمغرب العربي وغرب إفريقيا.",
-
   "setupTitle": "إعداد خطتك",
   "stepRiwayah": "بأي رواية تقرأ؟",
   "stepReview": "ماذا تحفظ من قبل؟",
@@ -71,7 +69,6 @@
   "reviewOnly": "مراجعة فقط: لا صفحات جديدة للحفظ.",
   "startPlan": "ابدأ خطتي",
   "needSomething": "اختر صفحات للمراجعة أو للحفظ.",
-
   "kindTest": "الاختبار والفرز",
   "kindRetest": "إعادة الاختبار",
   "kindHifz": "حفظ",
@@ -87,7 +84,6 @@
   "tasksDone": "{done} من {total} تمّت",
   "beforeStart": "تبدأ خطتك يوم {date}.",
   "allDone": "أتممت كل مهام اليوم، ما شاء الله.",
-
   "newToday": "حفظ اليوم",
   "testTask": "سمّع صفحات اليوم غيبًا ولوّن كل صفحة",
   "testPagesRange": "الصفحات {from}–{to}",
@@ -106,7 +102,6 @@
   "pageN": "صفحة {n}",
   "pagesRange": "الصفحات {from}–{to} ({count})",
   "juzN": "الجزء {n}",
-
   "counterTitle": "9 ثم 30",
   "listen": "استماع",
   "listenSub": "في الطريق أو أثناء العمل",
@@ -123,11 +118,9 @@
   "firstNine": "الحفظ الأول: {n} من 9",
   "remaining": "بقي {n} موزّعة على الصلوات",
   "complete": "اكتمل العدد 30، ما شاء الله",
-
   "streakTitle": "المداومة",
   "daysInARow": "يومًا متتاليًا",
   "streakHint": "يُحسب اليوم إذا أتممت كل مهامه.",
-
   "progressDays": "{done} من {total} يومًا تمّت",
   "missedDays": "فات {n} يومًا",
   "restart": "أعد الجدولة من اليوم بما بقي",
@@ -142,7 +135,6 @@
   "method": "الطريقة",
   "method9": "9 ثم 30: 3 استماعات، 3 قراءات، 3 تسميعات غيبًا، ثم 7 بعد الظهر والعصر والمغرب، ومرة في الوتر.",
   "methodReview": "المراجعة الصغرى: آخر 20 صفحة كل يوم. المراجعة الكبرى: باقي محفوظك بالتناوب.",
-
   "statusTitle": "صفحاتك",
   "green": "أخضر",
   "yellow": "أصفر",
@@ -164,7 +156,6 @@
   "clearColor": "مسح اللون",
   "openInMushaf": "افتحها في المصحف",
   "toMemorize": "للحفظ",
-
   "playPage": "تشغيل الصفحة",
   "playSurah": "تشغيل السورة",
   "stop": "إيقاف",
@@ -172,7 +163,6 @@
   "repeat": "تكرار",
   "warshAudioNote": "صوت رواية ورش يشغّل السورة كاملة.",
   "sourceNote": "النص والخطوط: مجمع الملك فهد لطباعة المصحف الشريف (حفص وورش). الصوت: islamic.network (حفص)، mp3quran.net (ورش).",
-
   "remindersTitle": "التذكيرات اليومية",
   "remindersHint": "تذكيرات لطيفة لكل خطوة من يومك.",
   "remindersWeb": "التذكيرات تعمل في تطبيق الهاتف (أندرويد وآيفون)، لا في نسخة الويب.",
@@ -183,9 +173,39 @@
   "remNight": "قبل النوم: المراجعة الصغرى والوتر",
   "remBody": "افتح الترتيل لتسجّلها.",
   "notifPermission": "اسمح بالإشعارات في إعدادات هاتفك لتصلك التذكيرات.",
-
   "aboutTitle": "حول التطبيق",
   "fontsNote": "خط الواجهة: IBM Plex Sans Arabic (رخصة SIL المفتوحة).",
   "notConfiguredTitle": "اقترب الجاهز",
-  "notConfiguredBody": "الحسابات غير موصولة بعد. أضف إعدادات Firebase في lib/firebase_options.dart (انظر SETUP.md)، ثم أعد تشغيل التطبيق."
+  "notConfiguredBody": "الحسابات غير موصولة بعد. أضف إعدادات Firebase في lib/firebase_options.dart (انظر SETUP.md)، ثم أعد تشغيل التطبيق.",
+  "murajaah": "المراجعة",
+  "hifzPlan": "خطة الحفظ",
+  "editReview": "تعديل مراجعتي",
+  "editHifz": "تعديل ما أحفظ",
+  "reviewCount": "{n} صفحة في مراجعتك",
+  "reviewCycle": "{x} صفحة يوميًّا · مراجعة كاملة كل {d} أيام",
+  "next7": "الأيام السبعة القادمة",
+  "hifzInfo": "{n} صفحة للحفظ · {k} في اليوم · {d} أيام في الأسبوع",
+  "finishDate": "آخر صفحة جديدة: {date}",
+  "tajweedMushaf": "ألوان التجويد",
+  "tajweedLegend": "ألوان التجويد",
+  "tajweedSource": "أحكام التجويد: quran-tajweed لـ cpfair (رخصة CC BY 4.0) على نص تنزيل العثماني. لرواية حفص فقط.",
+  "tjGhunnah": "غنّة (حركتان)",
+  "tjIkhfa": "إخفاء",
+  "tjIkhfaShafawi": "إخفاء شفوي",
+  "tjIdghamGhunnah": "إدغام بغنّة",
+  "tjIdghamNoGhunnah": "إدغام بغير غنّة",
+  "tjIdghamShafawi": "إدغام شفوي",
+  "tjIdghamOther": "إدغام متجانسين / متقاربين",
+  "tjIqlab": "إقلاب",
+  "tjQalqalah": "قلقلة",
+  "tjMadd2": "مدّ طبيعي (2)",
+  "tjMadd246": "مدّ عارض / لين (2، 4، 6)",
+  "tjMadd45": "مدّ متصل / منفصل (4، 5)",
+  "tjMadd6": "مدّ لازم (6)",
+  "tjSilent": "حروف لا تُنطق، همزة الوصل، اللام الشمسية",
+  "remindersTest": "أرسل تذكيرًا تجريبيًّا الآن",
+  "remindersTestBody": "التذكيرات تعمل على هذا الهاتف.",
+  "remindersScheduled": "{n} تذكيرات مجدولة على هذا الهاتف",
+  "remindersBattery": "على سامسونج: الإعدادات ← التطبيقات ← الترتيل ← البطارية ← غير مقيّد، حتى لا تُحجب التذكيرات.",
+  "riwayahChangeHint": "تحتفظ خطتك بأرقام الصفحات، وتُحفظ الألوان والملاحظات منفصلة لكل رواية."
 }

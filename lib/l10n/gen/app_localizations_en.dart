@@ -590,4 +590,110 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notConfiguredBody =>
       'Accounts aren\'t connected yet. Add your Firebase settings to lib/firebase_options.dart (see SETUP.md), then restart the app.';
+
+  @override
+  String get murajaah => 'Muraja\'ah';
+
+  @override
+  String get hifzPlan => 'Hifz plan';
+
+  @override
+  String get editReview => 'Edit my review';
+
+  @override
+  String get editHifz => 'Edit what I memorize';
+
+  @override
+  String reviewCount(int n) {
+    return '$n pages in your review';
+  }
+
+  @override
+  String reviewCycle(int x, int d) {
+    return '$x pages a day · full review every $d days';
+  }
+
+  @override
+  String get next7 => 'Next 7 days';
+
+  @override
+  String hifzInfo(int n, int k, int d) {
+    return '$n pages to memorize · $k a day · $d days a week';
+  }
+
+  @override
+  String finishDate(String date) {
+    return 'Last new page: $date';
+  }
+
+  @override
+  String get tajweedMushaf => 'Tajweed colours';
+
+  @override
+  String get tajweedLegend => 'Tajweed colours';
+
+  @override
+  String get tajweedSource =>
+      'Tajweed rules: quran-tajweed by cpfair (CC BY 4.0), on the Tanzil Uthmani text. Hafs only.';
+
+  @override
+  String get tjGhunnah => 'Ghunnah (2 counts)';
+
+  @override
+  String get tjIkhfa => 'Ikhfa\'';
+
+  @override
+  String get tjIkhfaShafawi => 'Ikhfa\' shafawi';
+
+  @override
+  String get tjIdghamGhunnah => 'Idgham with ghunnah';
+
+  @override
+  String get tjIdghamNoGhunnah => 'Idgham without ghunnah';
+
+  @override
+  String get tjIdghamShafawi => 'Idgham shafawi';
+
+  @override
+  String get tjIdghamOther => 'Idgham mutajanisayn / mutaqaribayn';
+
+  @override
+  String get tjIqlab => 'Iqlab';
+
+  @override
+  String get tjQalqalah => 'Qalqalah';
+
+  @override
+  String get tjMadd2 => 'Natural madd (2)';
+
+  @override
+  String get tjMadd246 => 'Madd \'arid / leen (2, 4, 6)';
+
+  @override
+  String get tjMadd45 => 'Madd muttasil / munfasil (4, 5)';
+
+  @override
+  String get tjMadd6 => 'Madd lazim (6)';
+
+  @override
+  String get tjSilent => 'Silent letters, hamzat al-wasl, lam shamsiyyah';
+
+  @override
+  String get remindersTest => 'Send a test reminder now';
+
+  @override
+  String get remindersTestBody => 'Reminders work on this phone.';
+
+  @override
+  String remindersScheduled(int n) {
+    return '$n reminders scheduled on this phone';
+  }
+
+  @override
+  String get remindersBattery =>
+      'On Samsung: Settings → Apps → As Tarteel → Battery → Unrestricted, so reminders aren\'t blocked.';
+
+  @override
+  String get riwayahChangeHint =>
+      'Your pages and plan keep their page numbers; colours and notes are kept separately for each riwayah.';
 }

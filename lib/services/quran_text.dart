@@ -21,8 +21,44 @@ class Reciter {
   const Reciter(this.id, this.nameEn, this.nameAr, this.url);
 }
 
-/// Quran text bundled with the app (King Fahd Complex data), for Hafs and Warsh.
+/// A verse of the Hafs text split into tajweed-coloured runs: (rule, text); rule '' is plain.
+class TajweedAyah {
+  final int id;
+  final int surah;
+  final int number;
+  final List<(String, String)> runs;
+  const TajweedAyah(this.id, this.surah, this.number, this.runs);
+}
+
+/// Quran text bundled with the app (King Fahd Complex data), for Hafs and Warsh,
+/// and the Hafs text with tajweed colours (Tanzil text + github.com/cpfair/quran-tajweed, CC BY 4.0).
 class QuranText {
+  static Map<int, List<TajweedAyah>>? _tajweed;
+
+  /// Tajweed-coloured verses of a Hafs page (same page layout as the KFGQPC Hafs text).
+  static Future<List<TajweedAyah>> tajweedPage(int page) async {
+    if (_tajweed == null) {
+      await QuranText.page(Riwayah.hafs, page); // loads the Hafs page index
+      final pageOf = <int, int>{};
+      for (final e in _byPage[Riwayah.hafs]!.entries) {
+        for (final a in e.value) {
+          pageOf[a.id] = e.key;
+        }
+      }
+      final raw = jsonDecode(await rootBundle.loadString('assets/quran/hafs_tajweed.json')) as Map<String, dynamic>;
+      final rules = (raw['rules'] as List).cast<String>();
+      final out = <int, List<TajweedAyah>>{};
+      final list = raw['ayahs'] as List;
+      for (var i = 0; i < list.length; i++) {
+        final a = list[i] as List;
+        final runs = [for (final r in a[2] as List) (rules[(r as List)[0] as int], r[1] as String)];
+        (out[pageOf[i + 1] ?? 1] ??= []).add(TajweedAyah(i + 1, a[0] as int, a[1] as int, runs));
+      }
+      _tajweed = out;
+    }
+    return _tajweed![page] ?? const [];
+  }
+
   static final Map<Riwayah, Map<int, List<Ayah>>> _byPage = {};
 
   static String fontFamily(Riwayah r) => r == Riwayah.warsh ? 'KFGQPCWarsh' : 'KFGQPCHafs';

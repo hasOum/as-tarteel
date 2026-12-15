@@ -1156,6 +1156,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accounts aren\'t connected yet. Add your Firebase settings to lib/firebase_options.dart (see SETUP.md), then restart the app.'**
   String get notConfiguredBody;
+
+  /// No description provided for @murajaah.
+  ///
+  /// In en, this message translates to:
+  /// **'Muraja\'ah'**
+  String get murajaah;
+
+  /// No description provided for @hifzPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Hifz plan'**
+  String get hifzPlan;
+
+  /// No description provided for @editReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my review'**
+  String get editReview;
+
+  /// No description provided for @editHifz.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit what I memorize'**
+  String get editHifz;
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pages in your review'**
+  String reviewCount(int n);
+
+  /// No description provided for @reviewCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'{x} pages a day · full review every {d} days'**
+  String reviewCycle(int x, int d);
+
+  /// No description provided for @next7.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 7 days'**
+  String get next7;
+
+  /// No description provided for @hifzInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pages to memorize · {k} a day · {d} days a week'**
+  String hifzInfo(int n, int k, int d);
+
+  /// No description provided for @finishDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last new page: {date}'**
+  String finishDate(String date);
+
+  /// No description provided for @tajweedMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colours'**
+  String get tajweedMushaf;
+
+  /// No description provided for @tajweedLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colours'**
+  String get tajweedLegend;
+
+  /// No description provided for @tajweedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed rules: quran-tajweed by cpfair (CC BY 4.0), on the Tanzil Uthmani text. Hafs only.'**
+  String get tajweedSource;
+
+  /// No description provided for @tjGhunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghunnah (2 counts)'**
+  String get tjGhunnah;
+
+  /// No description provided for @tjIkhfa.
+  ///
+  /// In en, this message translates to:
+  /// **'Ikhfa\''**
+  String get tjIkhfa;
+
+  /// No description provided for @tjIkhfaShafawi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ikhfa\' shafawi'**
+  String get tjIkhfaShafawi;
+
+  /// No description provided for @tjIdghamGhunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Idgham with ghunnah'**
+  String get tjIdghamGhunnah;
+
+  /// No description provided for @tjIdghamNoGhunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Idgham without ghunnah'**
+  String get tjIdghamNoGhunnah;
+
+  /// No description provided for @tjIdghamShafawi.
+  ///
+  /// In en, this message translates to:
+  /// **'Idgham shafawi'**
+  String get tjIdghamShafawi;
+
+  /// No description provided for @tjIdghamOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Idgham mutajanisayn / mutaqaribayn'**
+  String get tjIdghamOther;
+
+  /// No description provided for @tjIqlab.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqlab'**
+  String get tjIqlab;
+
+  /// No description provided for @tjQalqalah.
+  ///
+  /// In en, this message translates to:
+  /// **'Qalqalah'**
+  String get tjQalqalah;
+
+  /// No description provided for @tjMadd2.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural madd (2)'**
+  String get tjMadd2;
+
+  /// No description provided for @tjMadd246.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd \'arid / leen (2, 4, 6)'**
+  String get tjMadd246;
+
+  /// No description provided for @tjMadd45.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd muttasil / munfasil (4, 5)'**
+  String get tjMadd45;
+
+  /// No description provided for @tjMadd6.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd lazim (6)'**
+  String get tjMadd6;
+
+  /// No description provided for @tjSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent letters, hamzat al-wasl, lam shamsiyyah'**
+  String get tjSilent;
+
+  /// No description provided for @remindersTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test reminder now'**
+  String get remindersTest;
+
+  /// No description provided for @remindersTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders work on this phone.'**
+  String get remindersTestBody;
+
+  /// No description provided for @remindersScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} reminders scheduled on this phone'**
+  String remindersScheduled(int n);
+
+  /// No description provided for @remindersBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'On Samsung: Settings → Apps → As Tarteel → Battery → Unrestricted, so reminders aren\'t blocked.'**
+  String get remindersBattery;
+
+  /// No description provided for @riwayahChangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pages and plan keep their page numbers; colours and notes are kept separately for each riwayah.'**
+  String get riwayahChangeHint;
 }
 
 class _AppLocalizationsDelegate

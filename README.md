@@ -9,7 +9,8 @@ A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and t
 - **Today:** today's tasks with the 9-then-30 counter (3 listens, 3 readings, 3 recitations, then 7 after Dhuhr, Asr and Maghrib, once in Witr), an optional card to strengthen weak pages, and your streak.
 - **Pages:** every page coloured green, yellow or red, marked done, with notes on mistakes and similar verses.
 - **Mushaf:** the full text of both riwayat, bundled in the app (works offline). Hafs audio verse by verse (Alafasy, Al-Husary, Al-Minshawi); Warsh audio by surah (Al-Husary, Benkirane, El Kouchi, Al-Dosari, Al-Jazairi), with repeat ×1/×3/×5/×10.
-- **Reminders:** daily notifications at the times you choose (phone app only).
+- **Tabs:** Today · Muraja'ah (your review settings, the next 7 days of review, and every page coloured green/yellow/red) · Hifz plan (what you memorize, the pace, and the day-by-day schedule) · Mushaf (with optional tajweed colours for Hafs).
+- **Reminders:** daily notifications at the times you choose (phone app only), scheduled every time the app opens, with a test button in Settings.
 
 ## Get the app
 - **Android:** open the latest release on this repository's **Releases** page from your phone and install `as-tarteel.apk`.
@@ -28,4 +29,4 @@ Code: `lib/logic/schedule.dart` (the day-by-day plan), `lib/screens/` (UI), `lib
 Every push to `main` runs `.github/workflows/build.yml`: analyze, test, build the APK (published as a release) and the web version (published on GitHub Pages).
 
 ## Credits
-Quran text and fonts (Hafs v18, Warsh v10): King Fahd Glorious Quran Printing Complex (qurancomplex.gov.sa), via github.com/thetruetruth/quran-data-kfgqpc. Audio: cdn.islamic.network (Hafs), cdn.mp3quran.net (Warsh). Surah names: quran-meta (MIT). Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).
+Quran text and fonts (Hafs v18, Warsh v10): King Fahd Glorious Quran Printing Complex (qurancomplex.gov.sa), via github.com/thetruetruth/quran-data-kfgqpc. Tajweed colours (Hafs): github.com/cpfair/quran-tajweed (CC BY 4.0) on the Tanzil Uthmani text (tanzil.net), built by `.github/workflows/tajweed-data.yml`. Audio: cdn.islamic.network (Hafs), cdn.mp3quran.net (Warsh). Surah names: quran-meta (MIT). Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).

@@ -82,11 +82,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  '${t.startDate}: ${intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(plan.start)} · '
-                  '${t.selectedPages(plan.newPages.length)} ${t.toMemorize} · ${t.selectedPages(plan.reviewPages.length)} ${t.filterReview}',
-                  style: const TextStyle(color: Colors.white70),
-                ),
+                Text('${t.startDate}: ${intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(plan.start)}',
+                    style: const TextStyle(color: Colors.white70)),
                 if (missed > 0) ...[
                   const SizedBox(height: 10),
                   Text(t.missedDays(missed), style: const TextStyle(color: Color(0xFFFFB4AB), fontWeight: FontWeight.w700)),
@@ -99,13 +96,20 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                   ),
                 ],
                 const SizedBox(height: 6),
-                TextButton.icon(
-                  style: TextButton.styleFrom(foregroundColor: Colors.white),
+                if (plan.newPages.isNotEmpty)
+                  Text(
+                    '${t.hifzInfo(plan.newPages.length, plan.newPerDay, plan.daysPerWeek)}\n'
+                    '${t.finishDate(intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(sched.lastNewDay))}',
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                const SizedBox(height: 6),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: AppColors.deep),
                   onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => ChangeNotifierProvider.value(value: s, child: OnboardingScreen(initial: plan)),
+                    builder: (_) => ChangeNotifierProvider.value(value: s, child: OnboardingScreen(initial: plan, mode: SetupMode.hifz)),
                   )),
                   icon: const Icon(Icons.edit_outlined),
-                  label: Text(t.editPlan),
+                  label: Text(t.editHifz),
                 ),
               ]),
             ),

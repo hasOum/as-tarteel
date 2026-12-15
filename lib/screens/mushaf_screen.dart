@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/quran.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -11,6 +12,7 @@ import '../services/quran_text.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/tajweed.dart';
 
 const _arDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 String arNum(int n) => n.toString().split('').map((c) => _arDigits[int.parse(c)]).join();
@@ -37,6 +39,7 @@ class MushafScreenState extends State<MushafScreen> {
   int _repDone = 0;
   int? _playingId; // verse id (Hafs) or -surah (Warsh)
   bool _surahMode = false;
+  bool _tajweed = false;
 
   @override
   void initState() {
@@ -50,6 +53,15 @@ class MushafScreenState extends State<MushafScreen> {
     _sub = _player.playerStateStream.listen((st) {
       if (st.processingState == ProcessingState.completed) _advance();
     });
+    SharedPreferences.getInstance().then((p) {
+      if (mounted) setState(() => _tajweed = p.getBool('tajweed') ?? false);
+    });
+  }
+
+  Future<void> _setTajweed(bool v) async {
+    setState(() => _tajweed = v);
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('tajweed', v);
   }
 
   @override
@@ -146,9 +158,10 @@ class MushafScreenState extends State<MushafScreen> {
               setState(() => _page = i + 1);
             },
             itemBuilder: (_, i) => _PageView(
-              key: ValueKey('${riwayahCode(r)}-${i + 1}'),
+              key: ValueKey('${riwayahCode(r)}-${i + 1}-${_tajweed && !warsh}'),
               riwayah: r,
               page: i + 1,
+              tajweed: _tajweed && !warsh,
               playingId: _playingId,
               onTapAyah: warsh ? null : _playVerses,
             ),
@@ -161,6 +174,20 @@ class MushafScreenState extends State<MushafScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
+            if (!warsh)
+              Row(children: [
+                Expanded(
+                  child: SwitchListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    value: _tajweed,
+                    onChanged: _setTajweed,
+                    title: Text(t.tajweedMushaf, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  ),
+                ),
+                if (_tajweed)
+                  IconButton(tooltip: t.tajweedLegend, icon: const Icon(Icons.palette_outlined), onPressed: () => showTajweedLegend(context)),
+              ]),
             Row(children: [
               if (warsh && _playingId == null && surahsHere.length > 1)
                 PopupMenuButton<int>(
@@ -206,7 +233,7 @@ class MushafScreenState extends State<MushafScreen> {
                 ),
               ),
             ]),
-            if (warsh) Text(t.warshAudioNote, style: TextStyle(fontSize: 12, color: theme.hintColor)),
+            if (warsh) Text(t.warshAudioNote, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
           ]),
         ),
       ),
@@ -215,9 +242,17 @@ class MushafScreenState extends State<MushafScreen> {
 }
 
 class _PageView extends StatefulWidget {
-  const _PageView({super.key, required this.riwayah, required this.page, required this.playingId, required this.onTapAyah});
+  const _PageView({
+    super.key,
+    required this.riwayah,
+    required this.page,
+    required this.tajweed,
+    required this.playingId,
+    required this.onTapAyah,
+  });
   final Riwayah riwayah;
   final int page;
+  final bool tajweed;
   final int? playingId;
   final void Function(List<Ayah>, int)? onTapAyah;
 
@@ -227,6 +262,7 @@ class _PageView extends StatefulWidget {
 
 class _PageViewState extends State<_PageView> {
   late final Future<List<Ayah>> _future = QuranText.page(widget.riwayah, widget.page);
+  late final Future<List<TajweedAyah>>? _tajweedFuture = widget.tajweed ? QuranText.tajweedPage(widget.page) : null;
   final List<TapGestureRecognizer> _taps = [];
 
   @override
@@ -259,6 +295,7 @@ class _PageViewState extends State<_PageView> {
           builder: (context, snap) {
             if (!snap.hasData) return const Center(child: CircularProgressIndicator());
             final ayahs = snap.data!;
+            if (_tajweedFuture != null) return _tajweedBody(ayahs, ink);
             for (final x in _taps) {
               x.dispose();
             }
@@ -299,6 +336,60 @@ class _PageViewState extends State<_PageView> {
         ),
       ),
     ]);
+  }
+}
+
+extension on _PageViewState {
+  Widget _tajweedBody(List<Ayah> ayahs, Color ink) {
+    final b = Theme.of(context).brightness;
+    return FutureBuilder<List<TajweedAyah>>(
+      future: _tajweedFuture,
+      builder: (context, snap) {
+        if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+        final list = snap.data!;
+        for (final x in _taps) {
+          x.dispose();
+        }
+        _taps.clear();
+        final blocks = <Widget>[];
+        var spans = <InlineSpan>[];
+        void flush() {
+          if (spans.isEmpty) return;
+          blocks.add(Text.rich(
+            TextSpan(children: spans),
+            textAlign: TextAlign.justify,
+            style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 23, height: 2.15, color: ink),
+          ));
+          spans = [];
+        }
+
+        for (var i = 0; i < list.length; i++) {
+          final a = list[i];
+          if (a.number == 1) {
+            flush();
+            blocks.add(_SurahHeader(riwayah: Riwayah.hafs, surah: a.surah));
+          }
+          final idx = ayahs.indexWhere((x) => x.id == a.id);
+          TapGestureRecognizer? tap;
+          if (widget.onTapAyah != null && idx >= 0) {
+            tap = TapGestureRecognizer()..onTap = () => widget.onTapAyah!(ayahs, idx);
+            _taps.add(tap);
+          }
+          final playing = widget.playingId == a.id;
+          final bg = playing ? AppColors.gold.withValues(alpha: .25) : null;
+          for (final (rule, text) in a.runs) {
+            spans.add(TextSpan(
+              text: text,
+              recognizer: tap,
+              style: TextStyle(color: rule.isEmpty ? null : tajweedColor(rule, b), backgroundColor: bg),
+            ));
+          }
+          spans.add(TextSpan(text: ' ﴿${arNum(a.number)}﴾ ', recognizer: tap, style: TextStyle(color: Theme.of(context).colorScheme.primary)));
+        }
+        flush();
+        return ListView(padding: const EdgeInsets.fromLTRB(18, 6, 18, 18), children: blocks);
+      },
+    );
   }
 }
 

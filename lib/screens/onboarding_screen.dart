@@ -11,11 +11,15 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/language_switch.dart';
 
+enum SetupMode { all, review, hifz }
+
 /// Four steps: riwayah, what you know (review), what to memorize, your pace.
-/// Also used to edit an existing plan (pass [initial]).
+/// Also used to edit an existing plan (pass [initial]): the whole plan, the review part
+/// or the memorization part ([mode]).
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, this.initial});
+  const OnboardingScreen({super.key, this.initial, this.mode = SetupMode.all});
   final Plan? initial;
+  final SetupMode mode;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -23,6 +27,13 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   int _step = 0;
+  late final List<int> _steps = switch (widget.mode) {
+    SetupMode.all => [0, 1, 2, 3],
+    SetupMode.review => [1, 3],
+    SetupMode.hifz => [2, 3],
+  };
+  bool get _showReview => widget.mode != SetupMode.hifz;
+  bool get _showHifz => widget.mode != SetupMode.review;
   Riwayah _riwayah = Riwayah.hafs;
   Set<int> _known = {};
   Set<int> _next = {};
@@ -103,23 +114,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final ar = isArabic(context);
     final titles = [t.stepRiwayah, t.stepReview, t.stepNew, t.stepPace];
     final hints = ['', t.stepReviewHint, t.stepNewHint, ''];
+    final cur = _steps[_step];
+    final last = _step == _steps.length - 1;
     final canFinish = _known.isNotEmpty || _next.isNotEmpty;
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.setupTitle),
+        title: Text(switch (widget.mode) {
+          SetupMode.review => t.editReview,
+          SetupMode.hifz => t.editHifz,
+          _ => t.setupTitle,
+        }),
         actions: const [Padding(padding: EdgeInsetsDirectional.only(end: 12), child: LanguageSwitch(onDark: true))],
       ),
       body: Column(children: [
-        LinearProgressIndicator(value: (_step + 1) / 4, color: AppColors.gold, minHeight: 4),
+        LinearProgressIndicator(value: (_step + 1) / _steps.length, color: AppColors.gold, minHeight: 4),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(titles[_step], style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-            if (hints[_step].isNotEmpty) Text(hints[_step], style: TextStyle(color: Theme.of(context).hintColor)),
+            Text(titles[cur], style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            if (hints[cur].isNotEmpty) Text(hints[cur], style: TextStyle(color: Theme.of(context).hintColor)),
           ]),
         ),
         Expanded(
-          child: switch (_step) {
+          child: switch (cur) {
             0 => _riwayahStep(t),
             1 => Column(children: [
                 _presetRow(t, (s) => setState(() {
@@ -177,13 +194,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Expanded(
                 flex: 2,
                 child: FilledButton(
-                  onPressed: _step < 3
-                      ? () => setState(() => _step++)
-                      : (canFinish ? _finish : null),
-                  child: Text(switch (_step) {
+                  onPressed: !last ? () => setState(() => _step++) : (canFinish ? _finish : null),
+                  child: Text(switch (cur) {
+                    _ when last => widget.initial == null ? t.startPlan : t.save,
                     1 => '${t.next} · ${t.selectedPages(_reviewPages.length)}',
                     2 => '${t.next} · ${t.selectedPages(_newPages.length)}',
-                    3 => widget.initial == null ? t.startPlan : t.save,
                     _ => t.next,
                   }),
                 ),
@@ -272,6 +287,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ]),
         );
     return ListView(padding: const EdgeInsets.all(16), children: [
+      if (_showHifz)
       Card(
         child: ListTile(
           leading: const Icon(Icons.event),
@@ -287,13 +303,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(children: [
-            if (_newPages.isNotEmpty) ...[
+            if (_showHifz && _newPages.isNotEmpty) ...[
               choice<int>(t.newPerDay, null, const [1, 2, 3, 4, 5], _newPerDay, (v) => setState(() => _newPerDay = v), (v) => '$v'),
               choice<int>(t.daysPerWeek, t.daysPerWeekHint, const [5, 6, 7], _daysPerWeek, (v) => setState(() => _daysPerWeek = v), (v) => '$v'),
             ],
-            choice<int>(t.reviewPerDay, t.reviewPerDayHint, const [10, 20, 40, 60], _reviewPerDay, (v) => setState(() => _reviewPerDay = v),
-                (v) => '$v'),
-            if (_known.isNotEmpty)
+            if (_showReview)
+              choice<int>(t.reviewPerDay, t.reviewPerDayHint, const [10, 20, 40, 60], _reviewPerDay,
+                  (v) => setState(() => _reviewPerDay = v), (v) => '$v'),
+            if (_showReview && _known.isNotEmpty)
               SwitchListTile(
                 value: _testWeek,
                 onChanged: (v) => setState(() => _testWeek = v),

@@ -34,13 +34,11 @@
   "errorEmailInUse": "An account already exists with this email.",
   "errorCredentials": "Wrong email or password.",
   "errorInvalidEmail": "This email address isn't valid.",
-
   "riwayah": "Riwayah",
   "hafs": "Hafs 'an 'Asim",
   "hafsHint": "The most widespread recitation worldwide.",
   "warsh": "Warsh 'an Nafi'",
   "warshHint": "Read in Morocco, the Maghreb and West Africa.",
-
   "setupTitle": "Set up your plan",
   "stepRiwayah": "Which riwayah do you recite?",
   "stepReview": "What have you already memorized?",
@@ -59,7 +57,13 @@
   "clearAll": "Clear",
   "searchSurah": "Search surahs",
   "selectedPages": "{n} pages",
-  "@selectedPages": {"placeholders": {"n": {"type": "int"}}},
+  "@selectedPages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "startDate": "Start date",
   "newPerDay": "New pages a day",
   "reviewPerDay": "Review pages a day",
@@ -69,11 +73,19 @@
   "testWeekTitle": "Start with a test week",
   "testWeekHint": "Recite what you know from memory and colour each page green, yellow or red.",
   "finishOn": "{n} days · last new page on {date}",
-  "@finishOn": {"placeholders": {"n": {"type": "int"}, "date": {"type": "String"}}},
+  "@finishOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "reviewOnly": "Review only: no new pages to memorize.",
   "startPlan": "Start my plan",
   "needSomething": "Choose pages to review or to memorize.",
-
   "kindTest": "Test & sort",
   "kindRetest": "Re-test",
   "kindHifz": "Memorization",
@@ -85,19 +97,54 @@
   "statusToday": "Today",
   "statusUpcoming": "Upcoming",
   "weekN": "Week {n}",
-  "@weekN": {"placeholders": {"n": {"type": "int"}}},
+  "@weekN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "dayN": "Day {n}",
-  "@dayN": {"placeholders": {"n": {"type": "int"}}},
+  "@dayN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "tasksDone": "{done} of {total} done",
-  "@tasksDone": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@tasksDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "beforeStart": "Your plan starts on {date}.",
-  "@beforeStart": {"placeholders": {"date": {"type": "String"}}},
+  "@beforeStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "allDone": "Everything for today is done, masha'Allah.",
-
   "newToday": "Memorize today",
   "testTask": "Recite today's pages from memory and colour each one",
   "testPagesRange": "Pages {from}–{to}",
-  "@testPagesRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "@testPagesRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
   "retestTask": "Re-test the pages you weren't sure about and fix their colours",
   "weeklyTask": "Recite this week's new pages from memory, without the mushaf",
   "minorReview": "Minor review",
@@ -111,12 +158,35 @@
   "strengthenHint": "Optional: your yellow and red pages, with 9 then 30.",
   "otherPage": "Other page",
   "pageN": "Page {n}",
-  "@pageN": {"placeholders": {"n": {"type": "int"}}},
+  "@pageN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "pagesRange": "Pages {from}–{to} ({count})",
-  "@pagesRange": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}, "count": {"type": "int"}}},
+  "@pagesRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "juzN": "Juz {n}",
-  "@juzN": {"placeholders": {"n": {"type": "int"}}},
-
+  "@juzN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "counterTitle": "9 then 30",
   "listen": "Listen",
   "listenSub": "On the way, or while you work",
@@ -131,19 +201,44 @@
   "witrSub": "To seal it before sleep",
   "ofThirty": "of 30",
   "firstNine": "First memorization: {n} of 9",
-  "@firstNine": {"placeholders": {"n": {"type": "int"}}},
+  "@firstNine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "remaining": "{n} left, spread over the prayers",
-  "@remaining": {"placeholders": {"n": {"type": "int"}}},
+  "@remaining": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "complete": "30 complete, masha'Allah",
-
   "streakTitle": "Consistency",
   "daysInARow": "days in a row",
   "streakHint": "A day counts when all its tasks are done.",
-
   "progressDays": "{done} of {total} days done",
-  "@progressDays": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@progressDays": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "missedDays": "{n} days missed",
-  "@missedDays": {"placeholders": {"n": {"type": "int"}}},
+  "@missedDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "restart": "Restart from today with what's left",
   "restartConfirm": "Your finished pages move to review, and the remaining pages get a new schedule starting today.",
   "editPlan": "Edit plan",
@@ -151,14 +246,28 @@
   "minorShort": "Minor",
   "majorShort": "Major",
   "pageShort": "p. {n}",
-  "@pageShort": {"placeholders": {"n": {"type": "int"}}},
+  "@pageShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "pagesShort": "p. {from}–{to}",
-  "@pagesShort": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "@pagesShort": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
   "close": "Close",
   "method": "The method",
   "method9": "9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.",
   "methodReview": "Minor review: your last 20 pages, every day. Major review: everything else, in rotation.",
-
   "statusTitle": "Your pages",
   "green": "Green",
   "yellow": "Yellow",
@@ -180,7 +289,6 @@
   "clearColor": "Clear colour",
   "openInMushaf": "Open in mushaf",
   "toMemorize": "To memorize",
-
   "playPage": "Play page",
   "playSurah": "Play surah",
   "stop": "Stop",
@@ -188,7 +296,6 @@
   "repeat": "Repeat",
   "warshAudioNote": "Warsh audio plays the whole surah.",
   "sourceNote": "Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs and Warsh). Audio: islamic.network (Hafs), mp3quran.net (Warsh).",
-
   "remindersTitle": "Daily reminders",
   "remindersHint": "Gentle reminders for each step of your day.",
   "remindersWeb": "Reminders work in the phone app (Android and iPhone), not in the web version.",
@@ -199,9 +306,83 @@
   "remNight": "Before sleep: minor review and Witr",
   "remBody": "Open As Tarteel to log it.",
   "notifPermission": "Allow notifications in your phone settings to get reminders.",
-
   "aboutTitle": "About",
   "fontsNote": "Interface font: IBM Plex Sans Arabic (SIL Open Font License).",
   "notConfiguredTitle": "Almost ready",
-  "notConfiguredBody": "Accounts aren't connected yet. Add your Firebase settings to lib/firebase_options.dart (see SETUP.md), then restart the app."
+  "notConfiguredBody": "Accounts aren't connected yet. Add your Firebase settings to lib/firebase_options.dart (see SETUP.md), then restart the app.",
+  "murajaah": "Muraja'ah",
+  "hifzPlan": "Hifz plan",
+  "editReview": "Edit my review",
+  "editHifz": "Edit what I memorize",
+  "reviewCount": "{n} pages in your review",
+  "@reviewCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewCycle": "{x} pages a day · full review every {d} days",
+  "@reviewCycle": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "next7": "Next 7 days",
+  "hifzInfo": "{n} pages to memorize · {k} a day · {d} days a week",
+  "@hifzInfo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "k": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "finishDate": "Last new page: {date}",
+  "@finishDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tajweedMushaf": "Tajweed colours",
+  "tajweedLegend": "Tajweed colours",
+  "tajweedSource": "Tajweed rules: quran-tajweed by cpfair (CC BY 4.0), on the Tanzil Uthmani text. Hafs only.",
+  "tjGhunnah": "Ghunnah (2 counts)",
+  "tjIkhfa": "Ikhfa'",
+  "tjIkhfaShafawi": "Ikhfa' shafawi",
+  "tjIdghamGhunnah": "Idgham with ghunnah",
+  "tjIdghamNoGhunnah": "Idgham without ghunnah",
+  "tjIdghamShafawi": "Idgham shafawi",
+  "tjIdghamOther": "Idgham mutajanisayn / mutaqaribayn",
+  "tjIqlab": "Iqlab",
+  "tjQalqalah": "Qalqalah",
+  "tjMadd2": "Natural madd (2)",
+  "tjMadd246": "Madd 'arid / leen (2, 4, 6)",
+  "tjMadd45": "Madd muttasil / munfasil (4, 5)",
+  "tjMadd6": "Madd lazim (6)",
+  "tjSilent": "Silent letters, hamzat al-wasl, lam shamsiyyah",
+  "remindersTest": "Send a test reminder now",
+  "remindersTestBody": "Reminders work on this phone.",
+  "remindersScheduled": "{n} reminders scheduled on this phone",
+  "@remindersScheduled": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersBattery": "On Samsung: Settings → Apps → As Tarteel → Battery → Unrestricted, so reminders aren't blocked.",
+  "riwayahChangeHint": "Your pages and plan keep their page numbers; colours and notes are kept separately for each riwayah."
 }

@@ -44,21 +44,37 @@ class Notifications {
     return false;
   }
 
+  static const _details = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'daily_reminders',
+      'Daily reminders',
+      channelDescription: 'Hifz and muraja\'ah reminders',
+      importance: Importance.high,
+      priority: Priority.high,
+    ),
+    iOS: DarwinNotificationDetails(),
+  );
+
+  /// Shows a notification right away, to check that reminders reach the phone.
+  static Future<void> showNow(String title, String body) async {
+    if (!supported) return;
+    await init();
+    await _plugin.show(id: 1, title: title, body: body, notificationDetails: _details);
+  }
+
+  /// How many reminders are scheduled on this phone.
+  static Future<int> pendingCount() async {
+    if (!supported) return 0;
+    await init();
+    return (await _plugin.pendingNotificationRequests()).length;
+  }
+
   /// Replaces all scheduled reminders with [reminders]. [titles] maps reminder id to its text.
   static Future<void> schedule(List<Reminder> reminders, Map<String, String> titles, String body) async {
     if (!supported) return;
     await init();
     await _plugin.cancelAll();
-    const details = NotificationDetails(
-      android: AndroidNotificationDetails(
-        'daily_reminders',
-        'Daily reminders',
-        channelDescription: 'Hifz and muraja\'ah reminders',
-        importance: Importance.high,
-        priority: Priority.high,
-      ),
-      iOS: DarwinNotificationDetails(),
-    );
+    const details = _details;
     for (var i = 0; i < reminders.length; i++) {
       final r = reminders[i];
       if (!r.enabled) continue;
