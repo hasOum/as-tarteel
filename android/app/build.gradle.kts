@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.astarteel.as_tarteel"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
