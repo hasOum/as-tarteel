@@ -1,10 +1,11 @@
 import 'dart:async';
+import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart' show Locale;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../logic/plan_engine.dart';
+import '../data/quran.dart';
+import '../logic/schedule.dart';
 import '../models/models.dart';
 import '../services/repo.dart';
 
@@ -34,7 +35,7 @@ class AppState extends ChangeNotifier {
     _subs = [
       this.repo.userDoc().listen(_onUser, onError: _onError),
       this.repo.pages().listen((p) {
-        pages = p;
+        _pages = p;
         _pagesLoaded = true;
         notifyListeners();
       }, onError: _onError),
@@ -52,16 +53,20 @@ class AppState extends ChangeNotifier {
   final DataRepo repo;
   late final List<StreamSubscription> _subs;
 
-  Plan? plan;
-  Map<int, PageState> pages = {};
+  Plan? _plan;
+  Schedule? _schedule;
+  Map<String, PageState> _pages = {};
   Map<String, DayLog> days = {};
   List<Reminder> reminders = Reminder.defaults;
-  String reciter = 'ar.alafasy';
+  Map<String, dynamic> _userData = {};
   bool _userLoaded = false;
   bool _pagesLoaded = false;
   String? error;
 
   bool get loaded => _userLoaded && _pagesLoaded;
+  Plan? get plan => _plan;
+  Schedule? get schedule => _schedule;
+  Riwayah get riwayah => _plan?.riwayah ?? Riwayah.hafs;
 
   void _onError(Object e) {
     error = '$e';
@@ -72,73 +77,109 @@ class AppState extends ChangeNotifier {
 
   void _onUser(Map<String, dynamic>? data) {
     _userLoaded = true;
-    if (data != null) {
-      final p = data['plan'];
-      plan = p is Map ? Plan.fromMap(Map<String, dynamic>.from(p)) : null;
-      final r = data['reminders'];
-      if (r is List && r.isNotEmpty) {
-        reminders = r.map((e) => Reminder.fromMap(Map<String, dynamic>.from(e as Map))).toList();
-      }
-      reciter = (data['reciter'] as String?) ?? reciter;
+    _userData = data ?? {};
+    final p = _userData['plan'];
+    _setPlanLocal(p is Map ? Plan.fromMap(Map<String, dynamic>.from(p)) : null);
+    final r = _userData['reminders'];
+    if (r is List && r.isNotEmpty) {
+      reminders = r.map((e) => Reminder.fromMap(Map<String, dynamic>.from(e as Map))).toList();
     }
     notifyListeners();
   }
 
+  void _setPlanLocal(Plan? p) {
+    _plan = p;
+    _schedule = p == null ? null : Schedule.build(p);
+  }
+
   DateTime get now => DateTime.now();
   String get todayKey => dateKey(now);
-  DayLog get today => days[todayKey] ?? DayLog.empty;
+  DayLog log(String key) => days[key] ?? DayLog.empty;
+  DayLog get todayLog => log(todayKey);
+  DayPlan? get today => _schedule?.dayFor(now);
+  int get streak => _schedule?.streak(days, now) ?? 0;
 
-  TodayPlan? get todayPlan => plan == null ? null : PlanEngine.compute(plan!, pages, now);
-  int get streak => PlanEngine.streak(days, now);
+  String reciterId(Riwayah r) => (_userData['reciter_${riwayahCode(r)}'] as String?) ?? '';
 
-  PageState page(int p) => pages[p] ?? PageState.empty;
+  // ---------- pages (per riwayah) ----------
+  static String pageId(Riwayah r, int p) => r == Riwayah.warsh ? 'w$p' : '$p';
+  PageState page(int p) => _pages[pageId(riwayah, p)] ?? PageState.empty;
+  bool isNew(int p) => _plan?.newPages.contains(p) ?? false;
+  bool isReview(int p) => _plan?.reviewPages.contains(p) ?? false;
+  bool inPlan(int p) => isNew(p) || isReview(p);
 
-  bool isNew(int p) => plan?.newPages.contains(p) ?? false;
-  bool inPlan(int p) => (plan?.memorized.contains(p) ?? false) || isNew(p);
+  List<int> get weakPages => [
+        for (var p = 1; p <= 604; p++)
+          if (page(p).weak) p,
+      ];
 
   // ---------- writes (optimistic: update locally, then save) ----------
   Future<void> setPlan(Plan p) async {
-    plan = p;
+    _setPlanLocal(p);
     notifyListeners();
     await repo.savePlan(p);
   }
 
   Future<void> setPage(int p, PageState s) async {
-    pages = {...pages, p: s};
+    final id = pageId(riwayah, p);
+    _pages = {..._pages, id: s};
     notifyListeners();
-    await repo.savePage(p, s);
+    await repo.savePage(id, s);
   }
 
-  Future<void> toggleDone(int p) {
-    final s = page(p);
-    final done = !s.done;
-    var next = s.copyWith(done: done, doneAt: done ? DateTime.now() : null, clearDoneAt: !done);
-    if (done && s.color == PageColor.none && isNew(p)) next = next.copyWith(color: PageColor.green);
-    return setPage(p, next);
-  }
-
-  Future<void> setDay(DayLog d) async {
-    days = {...days, todayKey: d};
+  Future<void> setLog(String key, DayLog d) async {
+    days = {...days, key: d};
     notifyListeners();
-    await repo.saveDay(todayKey, d);
+    await repo.saveDay(key, d);
   }
 
-  Future<void> setCount(int p, String key, int value) {
-    final d = today;
-    final item = (d.items[p] ?? const PageCount()).withCount(key, value);
-    return setDay(d.copyWith(items: {...d.items, p: item}));
+  Future<void> setCount(String key, int p, String step, int value) {
+    final d = log(key);
+    final item = (d.items[p] ?? const PageCount()).withCount(step, value);
+    return setLog(key, d.copyWith(items: {...d.items, p: item}));
   }
 
-  Future<void> setWitr(int p, bool v) {
-    final d = today;
+  Future<void> setWitr(String key, int p, bool v) {
+    final d = log(key);
     final item = (d.items[p] ?? const PageCount()).withWitr(v);
-    return setDay(d.copyWith(items: {...d.items, p: item}));
+    return setLog(key, d.copyWith(items: {...d.items, p: item}));
   }
 
-  Future<void> addPageToToday(int p) {
-    final d = today;
+  /// Marks a page memorized (or not) for the day [key]; it then counts as done in the plan.
+  Future<void> setPageDone(String key, int p, bool v) async {
+    final d = log(key);
+    final item = (d.items[p] ?? const PageCount()).withOk(v);
+    await setLog(key, d.copyWith(items: {...d.items, p: item}));
+    final s = page(p);
+    if (v && !s.done) {
+      await setPage(p, s.copyWith(done: true, doneAt: DateTime.now(), color: s.color == PageColor.none ? PageColor.green : null));
+    } else if (!v && s.done && isNew(p)) {
+      await setPage(p, s.copyWith(done: false, clearDoneAt: true));
+    }
+  }
+
+  Future<void> addPageToDay(String key, int p) {
+    final d = log(key);
     if (d.items.containsKey(p)) return Future.value();
-    return setDay(d.copyWith(items: {...d.items, p: const PageCount()}));
+    return setLog(key, d.copyWith(items: {...d.items, p: const PageCount()}));
+  }
+
+  /// Starts a fresh schedule today with what is left: finished new pages join the review.
+  Future<void> restartFromToday() async {
+    final p = _plan;
+    final s = _schedule;
+    if (p == null || s == null) return;
+    final finished = <int>{
+      for (final d in s.days)
+        for (final pg in d.newPages)
+          if (log(d.key).items[pg]?.complete ?? false) pg,
+    };
+    await setPlan(p.copyWith(
+      start: dayOnly(now),
+      reviewPages: ({...p.reviewPages, ...finished}.toList()..sort()),
+      newPages: p.newPages.where((pg) => !finished.contains(pg)).toList(),
+      testWeek: false,
+    ));
   }
 
   Future<void> setReminders(List<Reminder> r) async {
@@ -147,10 +188,10 @@ class AppState extends ChangeNotifier {
     await repo.saveReminders(r);
   }
 
-  Future<void> setReciter(String id) async {
-    reciter = id;
+  Future<void> setReciter(Riwayah r, String id) async {
+    _userData = {..._userData, 'reciter_${riwayahCode(r)}': id};
     notifyListeners();
-    await repo.saveReciter(id);
+    await repo.saveReciter('reciter_${riwayahCode(r)}', id);
   }
 
   @override

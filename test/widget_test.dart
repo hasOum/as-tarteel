@@ -1,75 +1,85 @@
 import 'package:as_tarteel/data/quran.dart';
-import 'package:as_tarteel/logic/plan_engine.dart';
+import 'package:as_tarteel/logic/schedule.dart';
 import 'package:as_tarteel/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  // Yassmine's plan: Ya-Sin..Sad and Al-Fath..An-Nas known, Az-Zumar..Muhammad new.
-  final known = Quran.pagesOfSurahs([36, 37, 38, for (var s = 48; s <= 114; s++) s]);
-  final fresh = Quran.pagesOfSurahs([for (var s = 39; s <= 47; s++) s]).where((p) => !known.contains(p)).toList();
-  final plan = Plan(start: DateTime(2026, 12, 15), memorized: known, newPages: fresh);
+  const h = Riwayah.hafs;
+  const w = Riwayah.warsh;
 
-  test('surah data matches the Madinah mushaf', () {
-    expect(Quran.startPageOfSurah(36), 440);
-    expect(Quran.startPageOfSurah(48), 511);
-    expect(Quran.startPageOfSurah(39), 458);
-    expect(Quran.endPageOfSurah(47), 510);
-    expect(Quran.juzOfPage(582), 30);
-    expect(fresh.first, 459); // page 458 holds the end of Sad, already known
-    expect(fresh.last, 510);
+  test('page data for Hafs and Warsh', () {
+    expect(Quran.startPage(h, 36), 440);
+    expect(Quran.startPage(h, 48), 511);
+    expect(Quran.endPage(h, 47), 510);
+    expect(Quran.ayahCount(h, 2), 286);
+    expect(Quran.ayahCount(w, 2), 285); // Madani count
+    expect(Quran.juzOfPage(w, 582), 30);
+    expect(Quran.surahsOnPage(h, 604), [112, 113, 114]);
   });
 
-  test('before the start', () {
-    final tp = PlanEngine.compute(plan, {}, DateTime(2026, 12, 14));
-    expect(tp.phase, Phase.before);
-    expect(tp.week, 0);
+  test('memorization order: from the end of Juz Amma', () {
+    final pages = Quran.orderedPages(h, [for (var s = 78; s <= 114; s++) s], fromEnd: true);
+    expect(pages.first, 604);
+    expect(pages.last, 582); // page 583 is shared with An-Nazi'at, so it comes earlier
+    expect(pages.toSet().length, pages.length);
   });
 
-  test('week 1 splits the known pages into six test days', () {
-    final tp = PlanEngine.compute(plan, {}, DateTime(2026, 12, 15));
-    expect(tp.phase, Phase.test);
-    expect(tp.testPages.first, known.first);
-    final last = PlanEngine.compute(plan, {}, DateTime(2026, 12, 20));
-    expect(last.testPages.last, 604);
-    expect(PlanEngine.compute(plan, {}, DateTime(2026, 12, 21)).weeklyReviewDay, isTrue);
+  final review = Quran.pagesOfSurahs(h, [36, 37, 38, for (var s = 48; s <= 114; s++) s]);
+  final fresh = Quran.orderedPages(h, [for (var s = 39; s <= 47; s++) s], fromEnd: false, exclude: review.toSet());
+  final start = DateTime(2026, 12, 15);
+
+  test('schedule with a test week, 1 page a day, 6 days a week', () {
+    final plan = Plan(start: start, reviewPages: review, newPages: fresh, testWeek: true);
+    final s = Schedule.build(plan);
+    expect(s.days[0].kind, DayKind.test);
+    expect(s.days[0].testPages.first, review.first);
+    expect(s.days[6].kind, DayKind.retest);
+    expect(s.days[7].kind, DayKind.hifz);
+    expect(s.days[7].newPages, [fresh.first]);
+    expect(s.days[7].minor, isEmpty);
+    expect(s.days[7].major.length, 20);
+    expect(s.days[13].kind, DayKind.weekly); // 7th day of the first hifz week
+    expect(s.days[13].weekPages.length, 6);
+    expect(s.days[14].kind, DayKind.hifz);
+    expect(s.days[14].minor.length, 6);
+    // Every new page is scheduled exactly once.
+    final all = [for (final d in s.days) ...d.newPages];
+    expect(all, fresh);
+    // About 52 pages at 6 a week: ~9 weeks of hifz after the test week.
+    expect(s.lastNewDay.isAfter(addDays(start, 7 + 7 * 8)), isTrue);
   });
 
-  test('yellow before red, then new pages', () {
-    final pages = {for (final p in known) p: const PageState(color: PageColor.green)};
-    pages[520] = const PageState(color: PageColor.red);
-    pages[530] = const PageState(color: PageColor.yellow);
-    pages[531] = const PageState(color: PageColor.yellow);
-    pages[532] = const PageState(color: PageColor.yellow);
-    final day = DateTime(2026, 12, 23);
-    var tp = PlanEngine.compute(plan, pages, day);
-    expect(tp.phase, Phase.yellow);
-    expect(tp.suggested, [530, 531]);
-
-    for (final p in [530, 531, 532]) {
-      pages[p] = PageState(color: PageColor.yellow, done: true, doneAt: DateTime(2026, 12, 22));
-    }
-    tp = PlanEngine.compute(plan, pages, day);
-    expect(tp.phase, Phase.red);
-    expect(tp.suggested, [520]);
-    expect(tp.minor, [530, 531, 532]);
-
-    pages[520] = PageState(color: PageColor.red, done: true, doneAt: DateTime(2026, 12, 23));
-    tp = PlanEngine.compute(plan, pages, day);
-    expect(tp.phase, Phase.newMemo);
-    expect(tp.suggested, [459]);
-    // Minor review: the 20 known pages right before 459 (Ya-Sin..Sad).
-    expect(tp.minor.length, 19);
-    expect(tp.minor.last, 458);
-    expect(tp.major, isNotEmpty);
-    expect(tp.major.every((p) => !tp.minor.contains(p)), isTrue);
+  test('day status and streak', () {
+    final plan = Plan(start: start, reviewPages: review, newPages: fresh, newPerDay: 2);
+    final s = Schedule.build(plan);
+    final d0 = s.days[0];
+    final today = addDays(start, 2);
+    expect(d0.status(null, today), DayStatus.missed);
+    final full = DayLog(items: {for (final p in d0.newPages) p: const PageCount(ok: true)}, major: true);
+    expect(d0.minor, isEmpty);
+    expect(d0.status(full, today), DayStatus.done);
+    expect(d0.status(const DayLog(major: true), today), DayStatus.partial);
+    expect(s.days[3].status(null, today), DayStatus.upcoming);
+    final d1 = s.days[1];
+    final logs = {
+      d0.key: full,
+      d1.key: DayLog(items: {for (final p in d1.newPages) p: const PageCount(ok: true)}, minor: true, major: true),
+    };
+    expect(s.streak(logs, today), 2);
   });
 
-  test('streak counts full days in a row', () {
-    const full = DayLog(items: {
-      459: PageCount(counts: {'l': 3, 'r': 3, 'c': 3, 'dh': 7, 'as': 7, 'ma': 7}),
-    }, minor: true);
-    final days = {'2027-02-01': full, '2027-02-02': full, '2027-02-03': const DayLog(minor: true)};
-    expect(PlanEngine.streak(days, DateTime(2027, 2, 3)), 2);
-    expect(full.level, 2);
+  test('review-only plan rotates through all pages', () {
+    final plan = Plan(start: start, reviewPages: review, newPages: const [], reviewPerDay: 40);
+    final s = Schedule.build(plan);
+    expect(s.days.every((d) => d.kind == DayKind.review), isTrue);
+    final seen = {for (final d in s.days.take(3)) ...d.major};
+    expect(seen.length, review.length); // 113 pages in 3 days of 40
+  });
+
+  test('legacy plans still load', () {
+    final p = Plan.fromMap({'start': '2026-12-15', 'memorized': [440, 441], 'newPages': [459]});
+    expect(p.reviewPages, [440, 441]);
+    expect(p.testWeek, isTrue);
+    expect(p.riwayah, Riwayah.hafs);
   });
 }

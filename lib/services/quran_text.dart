@@ -1,0 +1,71 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
+
+import '../data/quran.dart';
+
+class Ayah {
+  final int id; // position in the riwayah's text, 1-based (Hafs: 1..6236, the usual global number)
+  final int surah;
+  final int number; // number in surah, in this riwayah's count
+  final int page;
+  final String text; // KFGQPC text, ends with its verse-number mark
+  const Ayah(this.id, this.surah, this.number, this.page, this.text);
+}
+
+class Reciter {
+  final String id;
+  final String nameEn;
+  final String nameAr;
+  final String url; // verse audio: {id} = global verse number; surah audio: {s} = 3-digit surah
+  const Reciter(this.id, this.nameEn, this.nameAr, this.url);
+}
+
+/// Quran text bundled with the app (King Fahd Complex data), for Hafs and Warsh.
+class QuranText {
+  static final Map<Riwayah, Map<int, List<Ayah>>> _byPage = {};
+
+  static String fontFamily(Riwayah r) => r == Riwayah.warsh ? 'KFGQPCWarsh' : 'KFGQPCHafs';
+
+  static Future<List<Ayah>> page(Riwayah r, int page) async {
+    final data = _byPage[r] ??= await _load(r);
+    return data[page] ?? const [];
+  }
+
+  static Future<Map<int, List<Ayah>>> _load(Riwayah r) async {
+    final raw = await rootBundle.loadString('assets/quran/${riwayahCode(r)}.json');
+    final list = jsonDecode(raw) as List;
+    final out = <int, List<Ayah>>{};
+    for (var i = 0; i < list.length; i++) {
+      final a = list[i] as List;
+      final ayah = Ayah(i + 1, a[0] as int, a[1] as int, a[2] as int, a[3] as String);
+      (out[ayah.page] ??= []).add(ayah);
+    }
+    return out;
+  }
+
+  // Hafs: verse by verse (cdn.islamic.network, verses numbered 1..6236).
+  static const hafsReciters = [
+    Reciter('ar.alafasy', 'Mishary Alafasy', 'مشاري العفاسي', 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/{id}.mp3'),
+    Reciter('ar.husary', 'Mahmoud Khalil Al-Husary', 'محمود خليل الحصري', 'https://cdn.islamic.network/quran/audio/128/ar.husary/{id}.mp3'),
+    Reciter('ar.minshawi', 'Muhammad Siddiq Al-Minshawi', 'محمد صديق المنشاوي', 'https://cdn.islamic.network/quran/audio/128/ar.minshawi/{id}.mp3'),
+  ];
+
+  // Warsh: whole surahs (cdn.mp3quran.net). Verse-by-verse Warsh audio follows Hafs numbering,
+  // which doesn't match Warsh's verse count, so the app plays the full surah.
+  static const warshReciters = [
+    Reciter('w.husary', 'Mahmoud Khalil Al-Husary (Warsh)', 'محمود خليل الحصري (ورش)', 'https://cdn.mp3quran.net/audio/mahmoud-husary/r3/{s}.mp3'),
+    Reciter('w.benkirane', 'Abdelmoujib Benkirane', 'عبد المجيب بنكيران', 'https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/{s}.mp3'),
+    Reciter('w.kouchi', 'Laayoun El Kouchi', 'العيون الكوشي', 'https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/{s}.mp3'),
+    Reciter('w.dosari', 'Ibrahim Al-Dosari (Warsh)', 'إبراهيم الدوسري (ورش)', 'https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/{s}.mp3'),
+    Reciter('w.jazairi', 'Yassine Al-Jazairi', 'ياسين الجزائري', 'https://cdn.mp3quran.net/audio/yassen-jazairi/r1/{s}.mp3'),
+  ];
+
+  static List<Reciter> reciters(Riwayah r) => r == Riwayah.warsh ? warshReciters : hafsReciters;
+
+  static Reciter reciter(Riwayah r, String? id) =>
+      reciters(r).firstWhere((x) => x.id == id, orElse: () => reciters(r).first);
+
+  static String verseUrl(Reciter rc, int id) => rc.url.replaceAll('{id}', '$id');
+  static String surahUrl(Reciter rc, int surah) => rc.url.replaceAll('{s}', surah.toString().padLeft(3, '0'));
+}

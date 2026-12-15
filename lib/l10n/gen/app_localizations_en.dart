@@ -81,19 +81,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
-  String get english => 'English';
-
-  @override
-  String get arabic => 'العربية';
-
-  @override
   String get today => 'Today';
 
   @override
   String get pages => 'Pages';
 
   @override
-  String get plan => 'Plan';
+  String get schedule => 'Schedule';
 
   @override
   String get mushaf => 'Mushaf';
@@ -121,22 +115,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorInvalidEmail => 'This email address isn\'t valid.';
 
   @override
-  String get phaseBefore => 'Before the start';
+  String get riwayah => 'Riwayah';
 
   @override
-  String get phaseTest => 'Test & sort';
+  String get hafs => 'Hafs \'an \'Asim';
 
   @override
-  String get phaseYellow => 'Recover yellow';
+  String get hafsHint => 'The most widespread recitation worldwide.';
 
   @override
-  String get phaseRed => 'Recover red';
+  String get warsh => 'Warsh \'an Nafi\'';
 
   @override
-  String get phaseNew => 'New memorization';
+  String get warshHint => 'Read in Morocco, the Maghreb and West Africa.';
 
   @override
-  String get phaseReview => 'Review';
+  String get setupTitle => 'Set up your plan';
+
+  @override
+  String get stepRiwayah => 'Which riwayah do you recite?';
+
+  @override
+  String get stepReview => 'What have you already memorized?';
+
+  @override
+  String get stepReviewHint =>
+      'These pages go into your daily review (muraja\'ah). Leave empty if you\'re starting from zero.';
+
+  @override
+  String get stepNew => 'What do you want to memorize?';
+
+  @override
+  String get stepNewHint =>
+      'Pick the surahs to memorize. Already-memorized surahs are greyed out.';
+
+  @override
+  String get stepPace => 'Your pace';
+
+  @override
+  String get orderTitle => 'Memorization order';
+
+  @override
+  String get orderStart => 'Mushaf order';
+
+  @override
+  String get orderEnd => 'From the end (An-Nas first)';
+
+  @override
+  String get presetJuz30 => 'Juz 30 (\'Amma)';
+
+  @override
+  String get presetJuz29 => 'Juz 29 (Tabarak)';
+
+  @override
+  String get presetJuz28 => 'Juz 28';
+
+  @override
+  String get presetBaqarah => 'Al-Baqarah';
+
+  @override
+  String get presetAll => 'Whole Quran';
+
+  @override
+  String get clearAll => 'Clear';
+
+  @override
+  String get searchSurah => 'Search surahs';
+
+  @override
+  String selectedPages(int n) {
+    return '$n pages';
+  }
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get newPerDay => 'New pages a day';
+
+  @override
+  String get reviewPerDay => 'Review pages a day';
+
+  @override
+  String get reviewPerDayHint => '20 pages ≈ 1 juz';
+
+  @override
+  String get daysPerWeek => 'Memorization days a week';
+
+  @override
+  String get daysPerWeekHint => 'The other days are for the weekly review.';
+
+  @override
+  String get testWeekTitle => 'Start with a test week';
+
+  @override
+  String get testWeekHint =>
+      'Recite what you know from memory and colour each page green, yellow or red.';
+
+  @override
+  String finishOn(int n, String date) {
+    return '$n days · last new page on $date';
+  }
+
+  @override
+  String get reviewOnly => 'Review only: no new pages to memorize.';
+
+  @override
+  String get startPlan => 'Start my plan';
+
+  @override
+  String get needSomething => 'Choose pages to review or to memorize.';
+
+  @override
+  String get kindTest => 'Test & sort';
+
+  @override
+  String get kindRetest => 'Re-test';
+
+  @override
+  String get kindHifz => 'Memorization';
+
+  @override
+  String get kindWeekly => 'Weekly review';
+
+  @override
+  String get kindReview => 'Review';
+
+  @override
+  String get statusDone => 'Done';
+
+  @override
+  String get statusPartial => 'Partly done';
+
+  @override
+  String get statusMissed => 'Missed';
+
+  @override
+  String get statusToday => 'Today';
+
+  @override
+  String get statusUpcoming => 'Upcoming';
 
   @override
   String weekN(int n) {
@@ -144,50 +262,88 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String taskBefore(String date) {
-    return 'Your plan starts on $date. You can start sorting your pages now.';
+  String dayN(int n) {
+    return 'Day $n';
   }
 
   @override
-  String taskTest(int from, int to) {
-    return 'Recite pages $from–$to from memory and colour each one.';
+  String tasksDone(int done, int total) {
+    return '$done of $total done';
   }
 
   @override
-  String taskTestProgress(int done, int total) {
-    return 'Coloured $done of $total';
+  String beforeStart(String date) {
+    return 'Your plan starts on $date.';
   }
 
   @override
-  String get taskRetest =>
-      'Re-test the pages you weren\'t sure about and fix their colours.';
+  String get allDone => 'Everything for today is done, masha\'Allah.';
 
   @override
-  String taskYellow(int n) {
-    return '$n yellow pages a day with 9 then 30.';
+  String get newToday => 'Memorize today';
+
+  @override
+  String get testTask =>
+      'Recite today\'s pages from memory and colour each one';
+
+  @override
+  String testPagesRange(int from, int to) {
+    return 'Pages $from–$to';
   }
 
   @override
-  String taskRed(int n) {
-    return '$n red page a day with 9 then 30. Take your time.';
+  String get retestTask =>
+      'Re-test the pages you weren\'t sure about and fix their colours';
+
+  @override
+  String get weeklyTask =>
+      'Recite this week\'s new pages from memory, without the mushaf';
+
+  @override
+  String get minorReview => 'Minor review';
+
+  @override
+  String get minorHint => 'Your last pages, every day';
+
+  @override
+  String get majorReview => 'Major review';
+
+  @override
+  String get majorHint => 'Everything you know, in rotation';
+
+  @override
+  String get openPages => 'Colour pages';
+
+  @override
+  String get markMemorized => 'Mark as memorized';
+
+  @override
+  String get memorized => 'Memorized ✓';
+
+  @override
+  String get strengthen => 'Strengthen a weak page';
+
+  @override
+  String get strengthenHint =>
+      'Optional: your yellow and red pages, with 9 then 30.';
+
+  @override
+  String get otherPage => 'Other page';
+
+  @override
+  String pageN(int n) {
+    return 'Page $n';
   }
 
   @override
-  String taskNew(int n) {
-    return '$n new page a day with 9 then 30.';
+  String pagesRange(int from, int to, int count) {
+    return 'Pages $from–$to ($count)';
   }
 
   @override
-  String get taskUncoloured =>
-      'Some memorized pages have no colour yet. Test them and colour them.';
-
-  @override
-  String get taskReviewOnly =>
-      'Your plan is complete. Keep up the minor and major review every day.';
-
-  @override
-  String get weeklyReview =>
-      'Weekly review day: recite everything you worked on this week from memory, without the mushaf, then update the colours.';
+  String juzN(int n) {
+    return 'Juz $n';
+  }
 
   @override
   String get counterTitle => '9 then 30';
@@ -242,64 +398,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get complete => '30 complete, masha\'Allah';
 
   @override
-  String get pageWord => 'Page';
-
-  @override
-  String get otherPage => 'Other page';
-
-  @override
-  String get finishPage => 'I finished this page';
-
-  @override
-  String get finishedUndo => 'Page finished ✓ (tap to undo)';
-
-  @override
-  String get noPageToday =>
-      'No page to work on today. Type a page number to use the counter.';
-
-  @override
-  String get typePage => 'Page number (1–604)';
-
-  @override
-  String get todaysReview => 'Today\'s review';
-
-  @override
-  String get minorReview => 'Minor review';
-
-  @override
-  String get majorReview => 'Major review';
-
-  @override
-  String pagesRange(int from, int to, int count) {
-    return 'Pages $from–$to ($count pages)';
-  }
-
-  @override
-  String get minorNone => 'Starts after your first finished page';
-
-  @override
-  String get majorNone => 'Colour your pages green to build your review cycle';
-
-  @override
-  String get majorTest => 'The test itself reviews everything you know';
-
-  @override
-  String cycleDay(int i, int n) {
-    return 'Day $i of $n';
-  }
-
-  @override
   String get streakTitle => 'Consistency';
 
   @override
   String get daysInARow => 'days in a row';
 
   @override
-  String get streakHint =>
-      'A day counts when a page reaches 30 and the minor review is done.';
+  String get streakHint => 'A day counts when all its tasks are done.';
 
   @override
-  String get statusTitle => 'Your memorization';
+  String progressDays(int done, int total) {
+    return '$done of $total days done';
+  }
+
+  @override
+  String missedDays(int n) {
+    return '$n days missed';
+  }
+
+  @override
+  String get restart => 'Restart from today with what\'s left';
+
+  @override
+  String get restartConfirm =>
+      'Your finished pages move to review, and the remaining pages get a new schedule starting today.';
+
+  @override
+  String get editPlan => 'Edit plan';
+
+  @override
+  String get newShort => 'New';
+
+  @override
+  String get minorShort => 'Minor';
+
+  @override
+  String get majorShort => 'Major';
+
+  @override
+  String pageShort(int n) {
+    return 'p. $n';
+  }
+
+  @override
+  String pagesShort(int from, int to) {
+    return 'p. $from–$to';
+  }
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get method => 'The method';
+
+  @override
+  String get method9 =>
+      '9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.';
+
+  @override
+  String get methodReview =>
+      'Minor review: your last 20 pages, every day. Major review: everything else, in rotation.';
+
+  @override
+  String get statusTitle => 'Your pages';
 
   @override
   String get green => 'Green';
@@ -326,43 +487,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get redHint => 'You\'ve mostly forgotten it';
 
   @override
-  String get filterAll => 'All';
-
-  @override
   String get filterPlan => 'My plan';
 
   @override
-  String get filterMemorized => 'Memorized';
+  String get filterReview => 'Review';
 
   @override
-  String get filterNew => 'New';
+  String get filterNew => 'To memorize';
+
+  @override
+  String get filterAll => 'All';
 
   @override
   String get pagesHint =>
-      'Tap a page to colour it, mark it done and note your mistakes. Dashed gold border: new memorization.';
-
-  @override
-  String juzN(int n) {
-    return 'Juz $n';
-  }
-
-  @override
-  String pageN(int n) {
-    return 'Page $n';
-  }
+      'Tap a page to colour it and note your mistakes. Gold dashed border: pages to memorize.';
 
   @override
   String get mistakes => 'Mistakes and similar verses';
 
   @override
-  String get mistakesHint =>
-      'e.g. verse 12: I mix up “ya\'lamun” and “ta\'lamun”';
+  String get mistakesHint => 'e.g. verse 12: I mix up two similar endings';
 
   @override
-  String get markDone => 'Recovered or memorized';
+  String get markDone => 'Memorized / recovered';
 
   @override
-  String get markDoneSub => 'It then joins your review';
+  String get markDoneSub => 'It then counts as known';
 
   @override
   String get clearColor => 'Clear colour';
@@ -371,119 +521,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openInMushaf => 'Open in mushaf';
 
   @override
-  String get newMemo => 'New memorization';
-
-  @override
-  String get planTitle => 'Your plan';
-
-  @override
-  String get startDate => 'Start date';
-
-  @override
-  String estimate(int n) {
-    return 'About $n weeks left at this pace';
-  }
-
-  @override
-  String memorizedCount(int n) {
-    return '$n memorized pages';
-  }
-
-  @override
-  String newCount(int n) {
-    return '$n new pages to memorize';
-  }
-
-  @override
-  String get editPlan => 'Edit plan';
-
-  @override
-  String get phasesTitle => 'How it works';
-
-  @override
-  String get phase0Desc =>
-      'Week 1: recite all you know from memory and colour every page.';
-
-  @override
-  String get phase1Desc => 'Recover yellow pages first: they come back fast.';
-
-  @override
-  String get phase2Desc => 'Then red pages, treated like new memorization.';
-
-  @override
-  String get phase3Desc =>
-      'Then new pages, one a day, linked to what you know.';
-
-  @override
-  String get methodTitle => 'The method';
-
-  @override
-  String get method9 =>
-      '9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.';
-
-  @override
-  String get methodReview =>
-      'Minor review: the last 20 pages, every day, never skipped. Major review: 2 juz a day, in rotation.';
-
-  @override
-  String get methodWeekly =>
-      'Day 7: recite the week\'s pages from memory without the mushaf, then update the colours.';
-
-  @override
-  String get perDay => 'Per day';
-
-  @override
-  String get yellowPerDay => 'Yellow pages';
-
-  @override
-  String get redPerDay => 'Red pages';
-
-  @override
-  String get newPerDay => 'New pages';
-
-  @override
-  String get setupTitle => 'Set up your plan';
-
-  @override
-  String get step1 => 'Which surahs have you memorized?';
-
-  @override
-  String get step1Hint =>
-      'Tick everything you know, even weakly. You\'ll sort them in week 1.';
-
-  @override
-  String get step2 => 'What do you want to memorize next?';
-
-  @override
-  String get step2Hint =>
-      'Tick the surahs to memorize, in any order. The app follows mushaf order.';
-
-  @override
-  String get step3 => 'When do you start?';
-
-  @override
-  String get presetTitle => 'Quick start';
-
-  @override
-  String get presetMine =>
-      'Ya-Sin → Sad and Al-Fath → An-Nas, then memorize Az-Zumar → Muhammad';
-
-  @override
-  String get presetJuz30 => 'Juz \'Amma memorized, then Juz Tabarak';
-
-  @override
-  String selectedPages(int n) {
-    return '$n pages selected';
-  }
-
-  @override
-  String get searchSurah => 'Search surahs';
-
-  @override
-  String get startPlan => 'Start my plan';
+  String get toMemorize => 'To memorize';
 
   @override
   String get playPage => 'Play page';
+
+  @override
+  String get playSurah => 'Play surah';
 
   @override
   String get stop => 'Stop';
@@ -492,17 +536,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reciter => 'Reciter';
 
   @override
-  String get repeat => 'Repeat each verse';
+  String get repeat => 'Repeat';
 
   @override
-  String get loadError => 'Couldn\'t load this page. Check your connection.';
-
-  @override
-  String get retry => 'Retry';
+  String get warshAudioNote => 'Warsh audio plays the whole surah.';
 
   @override
   String get sourceNote =>
-      'Text: Tanzil Uthmani via alquran.cloud · Audio: islamic.network';
+      'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs and Warsh). Audio: islamic.network (Hafs), mp3quran.net (Warsh).';
 
   @override
   String get remindersTitle => 'Daily reminders';
@@ -541,7 +582,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fontsNote =>
-      'Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).';
+      'Interface font: IBM Plex Sans Arabic (SIL Open Font License).';
 
   @override
   String get notConfiguredTitle => 'Almost ready';

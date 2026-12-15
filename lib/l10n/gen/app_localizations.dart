@@ -233,18 +233,6 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
-  /// No description provided for @english.
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get english;
-
-  /// No description provided for @arabic.
-  ///
-  /// In en, this message translates to:
-  /// **'العربية'**
-  String get arabic;
-
   /// No description provided for @today.
   ///
   /// In en, this message translates to:
@@ -257,11 +245,11 @@ abstract class AppLocalizations {
   /// **'Pages'**
   String get pages;
 
-  /// No description provided for @plan.
+  /// No description provided for @schedule.
   ///
   /// In en, this message translates to:
-  /// **'Plan'**
-  String get plan;
+  /// **'Schedule'**
+  String get schedule;
 
   /// No description provided for @mushaf.
   ///
@@ -311,41 +299,275 @@ abstract class AppLocalizations {
   /// **'This email address isn\'t valid.'**
   String get errorInvalidEmail;
 
-  /// No description provided for @phaseBefore.
+  /// No description provided for @riwayah.
   ///
   /// In en, this message translates to:
-  /// **'Before the start'**
-  String get phaseBefore;
+  /// **'Riwayah'**
+  String get riwayah;
 
-  /// No description provided for @phaseTest.
+  /// No description provided for @hafs.
+  ///
+  /// In en, this message translates to:
+  /// **'Hafs \'an \'Asim'**
+  String get hafs;
+
+  /// No description provided for @hafsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The most widespread recitation worldwide.'**
+  String get hafsHint;
+
+  /// No description provided for @warsh.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsh \'an Nafi\''**
+  String get warsh;
+
+  /// No description provided for @warshHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read in Morocco, the Maghreb and West Africa.'**
+  String get warshHint;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your plan'**
+  String get setupTitle;
+
+  /// No description provided for @stepRiwayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Which riwayah do you recite?'**
+  String get stepRiwayah;
+
+  /// No description provided for @stepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'What have you already memorized?'**
+  String get stepReview;
+
+  /// No description provided for @stepReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These pages go into your daily review (muraja\'ah). Leave empty if you\'re starting from zero.'**
+  String get stepReviewHint;
+
+  /// No description provided for @stepNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to memorize?'**
+  String get stepNew;
+
+  /// No description provided for @stepNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the surahs to memorize. Already-memorized surahs are greyed out.'**
+  String get stepNewHint;
+
+  /// No description provided for @stepPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pace'**
+  String get stepPace;
+
+  /// No description provided for @orderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization order'**
+  String get orderTitle;
+
+  /// No description provided for @orderStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf order'**
+  String get orderStart;
+
+  /// No description provided for @orderEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'From the end (An-Nas first)'**
+  String get orderEnd;
+
+  /// No description provided for @presetJuz30.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz 30 (\'Amma)'**
+  String get presetJuz30;
+
+  /// No description provided for @presetJuz29.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz 29 (Tabarak)'**
+  String get presetJuz29;
+
+  /// No description provided for @presetJuz28.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz 28'**
+  String get presetJuz28;
+
+  /// No description provided for @presetBaqarah.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Baqarah'**
+  String get presetBaqarah;
+
+  /// No description provided for @presetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran'**
+  String get presetAll;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearAll;
+
+  /// No description provided for @searchSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Search surahs'**
+  String get searchSurah;
+
+  /// No description provided for @selectedPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pages'**
+  String selectedPages(int n);
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get startDate;
+
+  /// No description provided for @newPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'New pages a day'**
+  String get newPerDay;
+
+  /// No description provided for @reviewPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Review pages a day'**
+  String get reviewPerDay;
+
+  /// No description provided for @reviewPerDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'20 pages ≈ 1 juz'**
+  String get reviewPerDayHint;
+
+  /// No description provided for @daysPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization days a week'**
+  String get daysPerWeek;
+
+  /// No description provided for @daysPerWeekHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The other days are for the weekly review.'**
+  String get daysPerWeekHint;
+
+  /// No description provided for @testWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a test week'**
+  String get testWeekTitle;
+
+  /// No description provided for @testWeekHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite what you know from memory and colour each page green, yellow or red.'**
+  String get testWeekHint;
+
+  /// No description provided for @finishOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days · last new page on {date}'**
+  String finishOn(int n, String date);
+
+  /// No description provided for @reviewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Review only: no new pages to memorize.'**
+  String get reviewOnly;
+
+  /// No description provided for @startPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start my plan'**
+  String get startPlan;
+
+  /// No description provided for @needSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pages to review or to memorize.'**
+  String get needSomething;
+
+  /// No description provided for @kindTest.
   ///
   /// In en, this message translates to:
   /// **'Test & sort'**
-  String get phaseTest;
+  String get kindTest;
 
-  /// No description provided for @phaseYellow.
+  /// No description provided for @kindRetest.
   ///
   /// In en, this message translates to:
-  /// **'Recover yellow'**
-  String get phaseYellow;
+  /// **'Re-test'**
+  String get kindRetest;
 
-  /// No description provided for @phaseRed.
+  /// No description provided for @kindHifz.
   ///
   /// In en, this message translates to:
-  /// **'Recover red'**
-  String get phaseRed;
+  /// **'Memorization'**
+  String get kindHifz;
 
-  /// No description provided for @phaseNew.
+  /// No description provided for @kindWeekly.
   ///
   /// In en, this message translates to:
-  /// **'New memorization'**
-  String get phaseNew;
+  /// **'Weekly review'**
+  String get kindWeekly;
 
-  /// No description provided for @phaseReview.
+  /// No description provided for @kindReview.
   ///
   /// In en, this message translates to:
   /// **'Review'**
-  String get phaseReview;
+  String get kindReview;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get statusDone;
+
+  /// No description provided for @statusPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly done'**
+  String get statusPartial;
+
+  /// No description provided for @statusMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get statusMissed;
+
+  /// No description provided for @statusToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get statusToday;
+
+  /// No description provided for @statusUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get statusUpcoming;
 
   /// No description provided for @weekN.
   ///
@@ -353,65 +575,137 @@ abstract class AppLocalizations {
   /// **'Week {n}'**
   String weekN(int n);
 
-  /// No description provided for @taskBefore.
+  /// No description provided for @dayN.
   ///
   /// In en, this message translates to:
-  /// **'Your plan starts on {date}. You can start sorting your pages now.'**
-  String taskBefore(String date);
+  /// **'Day {n}'**
+  String dayN(int n);
 
-  /// No description provided for @taskTest.
+  /// No description provided for @tasksDone.
   ///
   /// In en, this message translates to:
-  /// **'Recite pages {from}–{to} from memory and colour each one.'**
-  String taskTest(int from, int to);
+  /// **'{done} of {total} done'**
+  String tasksDone(int done, int total);
 
-  /// No description provided for @taskTestProgress.
+  /// No description provided for @beforeStart.
   ///
   /// In en, this message translates to:
-  /// **'Coloured {done} of {total}'**
-  String taskTestProgress(int done, int total);
+  /// **'Your plan starts on {date}.'**
+  String beforeStart(String date);
 
-  /// No description provided for @taskRetest.
+  /// No description provided for @allDone.
   ///
   /// In en, this message translates to:
-  /// **'Re-test the pages you weren\'t sure about and fix their colours.'**
-  String get taskRetest;
+  /// **'Everything for today is done, masha\'Allah.'**
+  String get allDone;
 
-  /// No description provided for @taskYellow.
+  /// No description provided for @newToday.
   ///
   /// In en, this message translates to:
-  /// **'{n} yellow pages a day with 9 then 30.'**
-  String taskYellow(int n);
+  /// **'Memorize today'**
+  String get newToday;
 
-  /// No description provided for @taskRed.
+  /// No description provided for @testTask.
   ///
   /// In en, this message translates to:
-  /// **'{n} red page a day with 9 then 30. Take your time.'**
-  String taskRed(int n);
+  /// **'Recite today\'s pages from memory and colour each one'**
+  String get testTask;
 
-  /// No description provided for @taskNew.
+  /// No description provided for @testPagesRange.
   ///
   /// In en, this message translates to:
-  /// **'{n} new page a day with 9 then 30.'**
-  String taskNew(int n);
+  /// **'Pages {from}–{to}'**
+  String testPagesRange(int from, int to);
 
-  /// No description provided for @taskUncoloured.
+  /// No description provided for @retestTask.
   ///
   /// In en, this message translates to:
-  /// **'Some memorized pages have no colour yet. Test them and colour them.'**
-  String get taskUncoloured;
+  /// **'Re-test the pages you weren\'t sure about and fix their colours'**
+  String get retestTask;
 
-  /// No description provided for @taskReviewOnly.
+  /// No description provided for @weeklyTask.
   ///
   /// In en, this message translates to:
-  /// **'Your plan is complete. Keep up the minor and major review every day.'**
-  String get taskReviewOnly;
+  /// **'Recite this week\'s new pages from memory, without the mushaf'**
+  String get weeklyTask;
 
-  /// No description provided for @weeklyReview.
+  /// No description provided for @minorReview.
   ///
   /// In en, this message translates to:
-  /// **'Weekly review day: recite everything you worked on this week from memory, without the mushaf, then update the colours.'**
-  String get weeklyReview;
+  /// **'Minor review'**
+  String get minorReview;
+
+  /// No description provided for @minorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last pages, every day'**
+  String get minorHint;
+
+  /// No description provided for @majorReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Major review'**
+  String get majorReview;
+
+  /// No description provided for @majorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you know, in rotation'**
+  String get majorHint;
+
+  /// No description provided for @openPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour pages'**
+  String get openPages;
+
+  /// No description provided for @markMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as memorized'**
+  String get markMemorized;
+
+  /// No description provided for @memorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized ✓'**
+  String get memorized;
+
+  /// No description provided for @strengthen.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengthen a weak page'**
+  String get strengthen;
+
+  /// No description provided for @strengthenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: your yellow and red pages, with 9 then 30.'**
+  String get strengthenHint;
+
+  /// No description provided for @otherPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Other page'**
+  String get otherPage;
+
+  /// No description provided for @pageN.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n}'**
+  String pageN(int n);
+
+  /// No description provided for @pagesRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {from}–{to} ({count})'**
+  String pagesRange(int from, int to, int count);
+
+  /// No description provided for @juzN.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {n}'**
+  String juzN(int n);
 
   /// No description provided for @counterTitle.
   ///
@@ -509,90 +803,6 @@ abstract class AppLocalizations {
   /// **'30 complete, masha\'Allah'**
   String get complete;
 
-  /// No description provided for @pageWord.
-  ///
-  /// In en, this message translates to:
-  /// **'Page'**
-  String get pageWord;
-
-  /// No description provided for @otherPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Other page'**
-  String get otherPage;
-
-  /// No description provided for @finishPage.
-  ///
-  /// In en, this message translates to:
-  /// **'I finished this page'**
-  String get finishPage;
-
-  /// No description provided for @finishedUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'Page finished ✓ (tap to undo)'**
-  String get finishedUndo;
-
-  /// No description provided for @noPageToday.
-  ///
-  /// In en, this message translates to:
-  /// **'No page to work on today. Type a page number to use the counter.'**
-  String get noPageToday;
-
-  /// No description provided for @typePage.
-  ///
-  /// In en, this message translates to:
-  /// **'Page number (1–604)'**
-  String get typePage;
-
-  /// No description provided for @todaysReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s review'**
-  String get todaysReview;
-
-  /// No description provided for @minorReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Minor review'**
-  String get minorReview;
-
-  /// No description provided for @majorReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Major review'**
-  String get majorReview;
-
-  /// No description provided for @pagesRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Pages {from}–{to} ({count} pages)'**
-  String pagesRange(int from, int to, int count);
-
-  /// No description provided for @minorNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Starts after your first finished page'**
-  String get minorNone;
-
-  /// No description provided for @majorNone.
-  ///
-  /// In en, this message translates to:
-  /// **'Colour your pages green to build your review cycle'**
-  String get majorNone;
-
-  /// No description provided for @majorTest.
-  ///
-  /// In en, this message translates to:
-  /// **'The test itself reviews everything you know'**
-  String get majorTest;
-
-  /// No description provided for @cycleDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day {i} of {n}'**
-  String cycleDay(int i, int n);
-
   /// No description provided for @streakTitle.
   ///
   /// In en, this message translates to:
@@ -608,13 +818,97 @@ abstract class AppLocalizations {
   /// No description provided for @streakHint.
   ///
   /// In en, this message translates to:
-  /// **'A day counts when a page reaches 30 and the minor review is done.'**
+  /// **'A day counts when all its tasks are done.'**
   String get streakHint;
+
+  /// No description provided for @progressDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} days done'**
+  String progressDays(int done, int total);
+
+  /// No description provided for @missedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days missed'**
+  String missedDays(int n);
+
+  /// No description provided for @restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart from today with what\'s left'**
+  String get restart;
+
+  /// No description provided for @restartConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Your finished pages move to review, and the remaining pages get a new schedule starting today.'**
+  String get restartConfirm;
+
+  /// No description provided for @editPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get editPlan;
+
+  /// No description provided for @newShort.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newShort;
+
+  /// No description provided for @minorShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor'**
+  String get minorShort;
+
+  /// No description provided for @majorShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Major'**
+  String get majorShort;
+
+  /// No description provided for @pageShort.
+  ///
+  /// In en, this message translates to:
+  /// **'p. {n}'**
+  String pageShort(int n);
+
+  /// No description provided for @pagesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'p. {from}–{to}'**
+  String pagesShort(int from, int to);
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @method.
+  ///
+  /// In en, this message translates to:
+  /// **'The method'**
+  String get method;
+
+  /// No description provided for @method9.
+  ///
+  /// In en, this message translates to:
+  /// **'9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.'**
+  String get method9;
+
+  /// No description provided for @methodReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor review: your last 20 pages, every day. Major review: everything else, in rotation.'**
+  String get methodReview;
 
   /// No description provided for @statusTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your memorization'**
+  /// **'Your pages'**
   String get statusTitle;
 
   /// No description provided for @green.
@@ -665,47 +959,35 @@ abstract class AppLocalizations {
   /// **'You\'ve mostly forgotten it'**
   String get redHint;
 
-  /// No description provided for @filterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get filterAll;
-
   /// No description provided for @filterPlan.
   ///
   /// In en, this message translates to:
   /// **'My plan'**
   String get filterPlan;
 
-  /// No description provided for @filterMemorized.
+  /// No description provided for @filterReview.
   ///
   /// In en, this message translates to:
-  /// **'Memorized'**
-  String get filterMemorized;
+  /// **'Review'**
+  String get filterReview;
 
   /// No description provided for @filterNew.
   ///
   /// In en, this message translates to:
-  /// **'New'**
+  /// **'To memorize'**
   String get filterNew;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
 
   /// No description provided for @pagesHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a page to colour it, mark it done and note your mistakes. Dashed gold border: new memorization.'**
+  /// **'Tap a page to colour it and note your mistakes. Gold dashed border: pages to memorize.'**
   String get pagesHint;
-
-  /// No description provided for @juzN.
-  ///
-  /// In en, this message translates to:
-  /// **'Juz {n}'**
-  String juzN(int n);
-
-  /// No description provided for @pageN.
-  ///
-  /// In en, this message translates to:
-  /// **'Page {n}'**
-  String pageN(int n);
 
   /// No description provided for @mistakes.
   ///
@@ -716,19 +998,19 @@ abstract class AppLocalizations {
   /// No description provided for @mistakesHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. verse 12: I mix up “ya\'lamun” and “ta\'lamun”'**
+  /// **'e.g. verse 12: I mix up two similar endings'**
   String get mistakesHint;
 
   /// No description provided for @markDone.
   ///
   /// In en, this message translates to:
-  /// **'Recovered or memorized'**
+  /// **'Memorized / recovered'**
   String get markDone;
 
   /// No description provided for @markDoneSub.
   ///
   /// In en, this message translates to:
-  /// **'It then joins your review'**
+  /// **'It then counts as known'**
   String get markDoneSub;
 
   /// No description provided for @clearColor.
@@ -743,203 +1025,23 @@ abstract class AppLocalizations {
   /// **'Open in mushaf'**
   String get openInMushaf;
 
-  /// No description provided for @newMemo.
+  /// No description provided for @toMemorize.
   ///
   /// In en, this message translates to:
-  /// **'New memorization'**
-  String get newMemo;
-
-  /// No description provided for @planTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your plan'**
-  String get planTitle;
-
-  /// No description provided for @startDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Start date'**
-  String get startDate;
-
-  /// No description provided for @estimate.
-  ///
-  /// In en, this message translates to:
-  /// **'About {n} weeks left at this pace'**
-  String estimate(int n);
-
-  /// No description provided for @memorizedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} memorized pages'**
-  String memorizedCount(int n);
-
-  /// No description provided for @newCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} new pages to memorize'**
-  String newCount(int n);
-
-  /// No description provided for @editPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit plan'**
-  String get editPlan;
-
-  /// No description provided for @phasesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How it works'**
-  String get phasesTitle;
-
-  /// No description provided for @phase0Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Week 1: recite all you know from memory and colour every page.'**
-  String get phase0Desc;
-
-  /// No description provided for @phase1Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Recover yellow pages first: they come back fast.'**
-  String get phase1Desc;
-
-  /// No description provided for @phase2Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Then red pages, treated like new memorization.'**
-  String get phase2Desc;
-
-  /// No description provided for @phase3Desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Then new pages, one a day, linked to what you know.'**
-  String get phase3Desc;
-
-  /// No description provided for @methodTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The method'**
-  String get methodTitle;
-
-  /// No description provided for @method9.
-  ///
-  /// In en, this message translates to:
-  /// **'9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.'**
-  String get method9;
-
-  /// No description provided for @methodReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Minor review: the last 20 pages, every day, never skipped. Major review: 2 juz a day, in rotation.'**
-  String get methodReview;
-
-  /// No description provided for @methodWeekly.
-  ///
-  /// In en, this message translates to:
-  /// **'Day 7: recite the week\'s pages from memory without the mushaf, then update the colours.'**
-  String get methodWeekly;
-
-  /// No description provided for @perDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Per day'**
-  String get perDay;
-
-  /// No description provided for @yellowPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Yellow pages'**
-  String get yellowPerDay;
-
-  /// No description provided for @redPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Red pages'**
-  String get redPerDay;
-
-  /// No description provided for @newPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'New pages'**
-  String get newPerDay;
-
-  /// No description provided for @setupTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Set up your plan'**
-  String get setupTitle;
-
-  /// No description provided for @step1.
-  ///
-  /// In en, this message translates to:
-  /// **'Which surahs have you memorized?'**
-  String get step1;
-
-  /// No description provided for @step1Hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tick everything you know, even weakly. You\'ll sort them in week 1.'**
-  String get step1Hint;
-
-  /// No description provided for @step2.
-  ///
-  /// In en, this message translates to:
-  /// **'What do you want to memorize next?'**
-  String get step2;
-
-  /// No description provided for @step2Hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tick the surahs to memorize, in any order. The app follows mushaf order.'**
-  String get step2Hint;
-
-  /// No description provided for @step3.
-  ///
-  /// In en, this message translates to:
-  /// **'When do you start?'**
-  String get step3;
-
-  /// No description provided for @presetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick start'**
-  String get presetTitle;
-
-  /// No description provided for @presetMine.
-  ///
-  /// In en, this message translates to:
-  /// **'Ya-Sin → Sad and Al-Fath → An-Nas, then memorize Az-Zumar → Muhammad'**
-  String get presetMine;
-
-  /// No description provided for @presetJuz30.
-  ///
-  /// In en, this message translates to:
-  /// **'Juz \'Amma memorized, then Juz Tabarak'**
-  String get presetJuz30;
-
-  /// No description provided for @selectedPages.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} pages selected'**
-  String selectedPages(int n);
-
-  /// No description provided for @searchSurah.
-  ///
-  /// In en, this message translates to:
-  /// **'Search surahs'**
-  String get searchSurah;
-
-  /// No description provided for @startPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Start my plan'**
-  String get startPlan;
+  /// **'To memorize'**
+  String get toMemorize;
 
   /// No description provided for @playPage.
   ///
   /// In en, this message translates to:
   /// **'Play page'**
   String get playPage;
+
+  /// No description provided for @playSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play surah'**
+  String get playSurah;
 
   /// No description provided for @stop.
   ///
@@ -956,25 +1058,19 @@ abstract class AppLocalizations {
   /// No description provided for @repeat.
   ///
   /// In en, this message translates to:
-  /// **'Repeat each verse'**
+  /// **'Repeat'**
   String get repeat;
 
-  /// No description provided for @loadError.
+  /// No description provided for @warshAudioNote.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load this page. Check your connection.'**
-  String get loadError;
-
-  /// No description provided for @retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get retry;
+  /// **'Warsh audio plays the whole surah.'**
+  String get warshAudioNote;
 
   /// No description provided for @sourceNote.
   ///
   /// In en, this message translates to:
-  /// **'Text: Tanzil Uthmani via alquran.cloud · Audio: islamic.network'**
+  /// **'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs and Warsh). Audio: islamic.network (Hafs), mp3quran.net (Warsh).'**
   String get sourceNote;
 
   /// No description provided for @remindersTitle.
@@ -1046,7 +1142,7 @@ abstract class AppLocalizations {
   /// No description provided for @fontsNote.
   ///
   /// In en, this message translates to:
-  /// **'Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).'**
+  /// **'Interface font: IBM Plex Sans Arabic (SIL Open Font License).'**
   String get fontsNote;
 
   /// No description provided for @notConfiguredTitle.

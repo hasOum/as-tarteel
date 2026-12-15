@@ -5,13 +5,13 @@ import '../models/models.dart';
 /// What the app needs from storage. [Repo] is Firestore; tests and previews can use another.
 abstract class DataRepo {
   Stream<Map<String, dynamic>?> userDoc();
-  Stream<Map<int, PageState>> pages();
+  Stream<Map<String, PageState>> pages();
   Stream<Map<String, DayLog>> days();
   Future<void> savePlan(Plan plan);
   Future<void> saveReminders(List<Reminder> r);
-  Future<void> saveReciter(String id);
+  Future<void> saveReciter(String key, String id);
   Future<void> saveProfile(String? name, String? email);
-  Future<void> savePage(int page, PageState s);
+  Future<void> savePage(String id, PageState s);
   Future<void> saveDay(String key, DayLog d);
   Future<void> deleteAll();
 }
@@ -19,7 +19,7 @@ abstract class DataRepo {
 /// Reads and writes one user's data in Firestore.
 ///
 /// users/{uid}                 plan, reminders, reciter
-/// users/{uid}/pages/{page}    colour, done, note
+/// users/{uid}/pages/{id}      colour, done, note (id: page for Hafs, w+page for Warsh)
 /// users/{uid}/days/{yyyy-mm-dd} 9-then-30 counts and review ticks
 class Repo implements DataRepo {
   Repo(this.uid);
@@ -34,8 +34,8 @@ class Repo implements DataRepo {
   Stream<Map<String, dynamic>?> userDoc() => _user.snapshots().map((s) => s.data());
 
   @override
-  Stream<Map<int, PageState>> pages() => _pages.snapshots().map((q) => {
-        for (final d in q.docs) int.parse(d.id): PageState.fromMap(d.data()),
+  Stream<Map<String, PageState>> pages() => _pages.snapshots().map((q) => {
+        for (final d in q.docs) d.id: PageState.fromMap(d.data()),
       });
 
   /// The last 90 days of logs (enough for the streak and the week strip).
@@ -54,12 +54,12 @@ class Repo implements DataRepo {
   Future<void> saveReminders(List<Reminder> r) =>
       _user.set({'reminders': r.map((e) => e.toMap()).toList()}, SetOptions(merge: true));
   @override
-  Future<void> saveReciter(String id) => _user.set({'reciter': id}, SetOptions(merge: true));
+  Future<void> saveReciter(String key, String id) => _user.set({key: id}, SetOptions(merge: true));
   @override
   Future<void> saveProfile(String? name, String? email) =>
       _user.set({'name': name, 'email': email, 'updatedAt': FieldValue.serverTimestamp()}, SetOptions(merge: true));
   @override
-  Future<void> savePage(int page, PageState s) => _pages.doc('$page').set(s.toMap());
+  Future<void> savePage(String id, PageState s) => _pages.doc(id).set(s.toMap());
   @override
   Future<void> saveDay(String key, DayLog d) => _days.doc(key).set(d.toMap());
 

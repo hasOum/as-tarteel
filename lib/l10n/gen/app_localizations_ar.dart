@@ -81,19 +81,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
-  String get english => 'English';
-
-  @override
-  String get arabic => 'العربية';
-
-  @override
   String get today => 'اليوم';
 
   @override
   String get pages => 'الصفحات';
 
   @override
-  String get plan => 'الخطة';
+  String get schedule => 'الجدول';
 
   @override
   String get mushaf => 'المصحف';
@@ -120,22 +114,146 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorInvalidEmail => 'عنوان البريد غير صالح.';
 
   @override
-  String get phaseBefore => 'قبل البداية';
+  String get riwayah => 'الرواية';
 
   @override
-  String get phaseTest => 'الاختبار والفرز';
+  String get hafs => 'حفص عن عاصم';
 
   @override
-  String get phaseYellow => 'استرجاع الأصفر';
+  String get hafsHint => 'الرواية الأكثر انتشارًا في العالم.';
 
   @override
-  String get phaseRed => 'استرجاع الأحمر';
+  String get warsh => 'ورش عن نافع';
 
   @override
-  String get phaseNew => 'الحفظ الجديد';
+  String get warshHint => 'يُقرأ بها في المغرب والمغرب العربي وغرب إفريقيا.';
 
   @override
-  String get phaseReview => 'المراجعة';
+  String get setupTitle => 'إعداد خطتك';
+
+  @override
+  String get stepRiwayah => 'بأي رواية تقرأ؟';
+
+  @override
+  String get stepReview => 'ماذا تحفظ من قبل؟';
+
+  @override
+  String get stepReviewHint =>
+      'تدخل هذه الصفحات في مراجعتك اليومية. اتركها فارغة إن كنت تبدأ من الصفر.';
+
+  @override
+  String get stepNew => 'ماذا تريد أن تحفظ؟';
+
+  @override
+  String get stepNewHint =>
+      'اختر السور التي تريد حفظها. السور المحفوظة تظهر باهتة.';
+
+  @override
+  String get stepPace => 'إيقاعك';
+
+  @override
+  String get orderTitle => 'ترتيب الحفظ';
+
+  @override
+  String get orderStart => 'ترتيب المصحف';
+
+  @override
+  String get orderEnd => 'من آخر المصحف (الناس أولًا)';
+
+  @override
+  String get presetJuz30 => 'جزء عمّ';
+
+  @override
+  String get presetJuz29 => 'جزء تبارك';
+
+  @override
+  String get presetJuz28 => 'الجزء 28';
+
+  @override
+  String get presetBaqarah => 'البقرة';
+
+  @override
+  String get presetAll => 'القرآن كاملًا';
+
+  @override
+  String get clearAll => 'مسح';
+
+  @override
+  String get searchSurah => 'ابحث عن سورة';
+
+  @override
+  String selectedPages(int n) {
+    return '$n صفحة';
+  }
+
+  @override
+  String get startDate => 'تاريخ البداية';
+
+  @override
+  String get newPerDay => 'صفحات جديدة في اليوم';
+
+  @override
+  String get reviewPerDay => 'صفحات المراجعة في اليوم';
+
+  @override
+  String get reviewPerDayHint => '20 صفحة ≈ جزء';
+
+  @override
+  String get daysPerWeek => 'أيام الحفظ في الأسبوع';
+
+  @override
+  String get daysPerWeekHint => 'باقي الأيام للمراجعة الأسبوعية.';
+
+  @override
+  String get testWeekTitle => 'ابدأ بأسبوع اختبار';
+
+  @override
+  String get testWeekHint =>
+      'سمّع محفوظك غيبًا ولوّن كل صفحة بالأخضر أو الأصفر أو الأحمر.';
+
+  @override
+  String finishOn(int n, String date) {
+    return '$n يومًا · آخر صفحة جديدة يوم $date';
+  }
+
+  @override
+  String get reviewOnly => 'مراجعة فقط: لا صفحات جديدة للحفظ.';
+
+  @override
+  String get startPlan => 'ابدأ خطتي';
+
+  @override
+  String get needSomething => 'اختر صفحات للمراجعة أو للحفظ.';
+
+  @override
+  String get kindTest => 'الاختبار والفرز';
+
+  @override
+  String get kindRetest => 'إعادة الاختبار';
+
+  @override
+  String get kindHifz => 'حفظ';
+
+  @override
+  String get kindWeekly => 'مراجعة أسبوعية';
+
+  @override
+  String get kindReview => 'مراجعة';
+
+  @override
+  String get statusDone => 'تمّ';
+
+  @override
+  String get statusPartial => 'تمّ جزئيًّا';
+
+  @override
+  String get statusMissed => 'فات';
+
+  @override
+  String get statusToday => 'اليوم';
+
+  @override
+  String get statusUpcoming => 'قادم';
 
   @override
   String weekN(int n) {
@@ -143,48 +261,85 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String taskBefore(String date) {
-    return 'تبدأ خطتك يوم $date. يمكنك أن تبدأ فرز صفحاتك الآن.';
+  String dayN(int n) {
+    return 'اليوم $n';
   }
 
   @override
-  String taskTest(int from, int to) {
-    return 'سمّع الصفحات $from–$to غيبًا ولوّن كل صفحة.';
+  String tasksDone(int done, int total) {
+    return '$done من $total تمّت';
   }
 
   @override
-  String taskTestProgress(int done, int total) {
-    return 'لوّنت $done من $total';
+  String beforeStart(String date) {
+    return 'تبدأ خطتك يوم $date.';
   }
 
   @override
-  String get taskRetest => 'أعد اختبار الصفحات المشكوك فيها وثبّت ألوانها.';
+  String get allDone => 'أتممت كل مهام اليوم، ما شاء الله.';
 
   @override
-  String taskYellow(int n) {
-    return '$n صفحة صفراء يوميًّا بطريقة 9 ثم 30.';
+  String get newToday => 'حفظ اليوم';
+
+  @override
+  String get testTask => 'سمّع صفحات اليوم غيبًا ولوّن كل صفحة';
+
+  @override
+  String testPagesRange(int from, int to) {
+    return 'الصفحات $from–$to';
   }
 
   @override
-  String taskRed(int n) {
-    return '$n صفحة حمراء يوميًّا بطريقة 9 ثم 30، دون استعجال.';
+  String get retestTask => 'أعد اختبار الصفحات المشكوك فيها وثبّت ألوانها';
+
+  @override
+  String get weeklyTask => 'سمّع صفحات الأسبوع الجديدة غيبًا بلا مصحف';
+
+  @override
+  String get minorReview => 'المراجعة الصغرى';
+
+  @override
+  String get minorHint => 'آخر صفحاتك، كل يوم';
+
+  @override
+  String get majorReview => 'المراجعة الكبرى';
+
+  @override
+  String get majorHint => 'كل محفوظك بالتناوب';
+
+  @override
+  String get openPages => 'لوّن الصفحات';
+
+  @override
+  String get markMemorized => 'تمّ حفظها';
+
+  @override
+  String get memorized => 'حُفظت ✓';
+
+  @override
+  String get strengthen => 'تثبيت صفحة ضعيفة';
+
+  @override
+  String get strengthenHint =>
+      'اختياري: صفحاتك الصفراء والحمراء بطريقة 9 ثم 30.';
+
+  @override
+  String get otherPage => 'صفحة أخرى';
+
+  @override
+  String pageN(int n) {
+    return 'صفحة $n';
   }
 
   @override
-  String taskNew(int n) {
-    return '$n صفحة جديدة يوميًّا بطريقة 9 ثم 30.';
+  String pagesRange(int from, int to, int count) {
+    return 'الصفحات $from–$to ($count)';
   }
 
   @override
-  String get taskUncoloured => 'بعض صفحات محفوظك بلا لون بعد. اختبرها ولوّنها.';
-
-  @override
-  String get taskReviewOnly =>
-      'اكتملت خطتك. داوم على المراجعة الصغرى والكبرى كل يوم.';
-
-  @override
-  String get weeklyReview =>
-      'يوم المراجعة الأسبوعية: سمّع كل ما عملت عليه هذا الأسبوع غيبًا بلا مصحف، ثم حدّث الألوان.';
+  String juzN(int n) {
+    return 'الجزء $n';
+  }
 
   @override
   String get counterTitle => '9 ثم 30';
@@ -239,64 +394,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String get complete => 'اكتمل العدد 30، ما شاء الله';
 
   @override
-  String get pageWord => 'الصفحة';
-
-  @override
-  String get otherPage => 'صفحة أخرى';
-
-  @override
-  String get finishPage => 'أتممت هذه الصفحة';
-
-  @override
-  String get finishedUndo => 'أُتمّت الصفحة ✓ (اضغط للتراجع)';
-
-  @override
-  String get noPageToday =>
-      'لا صفحة مقرّرة اليوم. اكتب رقم صفحة لتستعمل العدّاد.';
-
-  @override
-  String get typePage => 'رقم الصفحة (1–604)';
-
-  @override
-  String get todaysReview => 'مراجعة اليوم';
-
-  @override
-  String get minorReview => 'المراجعة الصغرى';
-
-  @override
-  String get majorReview => 'المراجعة الكبرى';
-
-  @override
-  String pagesRange(int from, int to, int count) {
-    return 'الصفحات $from–$to ($count صفحة)';
-  }
-
-  @override
-  String get minorNone => 'تبدأ بعد أول صفحة تتمّها';
-
-  @override
-  String get majorNone => 'لوّن صفحاتك بالأخضر لتُبنى دورة مراجعتك';
-
-  @override
-  String get majorTest => 'الاختبار نفسه مراجعة لكل محفوظك';
-
-  @override
-  String cycleDay(int i, int n) {
-    return 'اليوم $i من $n';
-  }
-
-  @override
   String get streakTitle => 'المداومة';
 
   @override
   String get daysInARow => 'يومًا متتاليًا';
 
   @override
-  String get streakHint =>
-      'يُحسب اليوم إذا بلغت صفحةٌ 30 تكرارًا وأتممت المراجعة الصغرى.';
+  String get streakHint => 'يُحسب اليوم إذا أتممت كل مهامه.';
 
   @override
-  String get statusTitle => 'حالة محفوظك';
+  String progressDays(int done, int total) {
+    return '$done من $total يومًا تمّت';
+  }
+
+  @override
+  String missedDays(int n) {
+    return 'فات $n يومًا';
+  }
+
+  @override
+  String get restart => 'أعد الجدولة من اليوم بما بقي';
+
+  @override
+  String get restartConfirm =>
+      'تنتقل صفحاتك المحفوظة إلى المراجعة، وتأخذ الصفحات الباقية جدولًا جديدًا يبدأ اليوم.';
+
+  @override
+  String get editPlan => 'تعديل الخطة';
+
+  @override
+  String get newShort => 'حفظ';
+
+  @override
+  String get minorShort => 'صغرى';
+
+  @override
+  String get majorShort => 'كبرى';
+
+  @override
+  String pageShort(int n) {
+    return 'ص $n';
+  }
+
+  @override
+  String pagesShort(int from, int to) {
+    return 'ص $from–$to';
+  }
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get method => 'الطريقة';
+
+  @override
+  String get method9 =>
+      '9 ثم 30: 3 استماعات، 3 قراءات، 3 تسميعات غيبًا، ثم 7 بعد الظهر والعصر والمغرب، ومرة في الوتر.';
+
+  @override
+  String get methodReview =>
+      'المراجعة الصغرى: آخر 20 صفحة كل يوم. المراجعة الكبرى: باقي محفوظك بالتناوب.';
+
+  @override
+  String get statusTitle => 'صفحاتك';
 
   @override
   String get green => 'أخضر';
@@ -323,42 +483,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get redHint => 'نسيت أكثرها';
 
   @override
-  String get filterAll => 'الكل';
-
-  @override
   String get filterPlan => 'خطتي';
 
   @override
-  String get filterMemorized => 'المحفوظ';
+  String get filterReview => 'المراجعة';
 
   @override
-  String get filterNew => 'الجديد';
+  String get filterNew => 'للحفظ';
+
+  @override
+  String get filterAll => 'الكل';
 
   @override
   String get pagesHint =>
-      'اضغط على صفحة لتلوينها وتأشيرها وكتابة أخطائها. الإطار الذهبي المتقطّع: الحفظ الجديد.';
-
-  @override
-  String juzN(int n) {
-    return 'الجزء $n';
-  }
-
-  @override
-  String pageN(int n) {
-    return 'صفحة $n';
-  }
+      'اضغط على صفحة لتلوينها وكتابة أخطائها. الإطار الذهبي المتقطّع: صفحات للحفظ.';
 
   @override
   String get mistakes => 'الأخطاء والمتشابهات';
 
   @override
-  String get mistakesHint => 'مثلًا: الآية 12، أخلط بين «يعلمون» و«تعلمون»';
+  String get mistakesHint => 'مثلًا: الآية 12، أخلط بين خاتمتين متشابهتين';
 
   @override
-  String get markDone => 'تمّ استرجاعها أو حفظها';
+  String get markDone => 'محفوظة / مسترجعة';
 
   @override
-  String get markDoneSub => 'تدخل بعدها في المراجعة';
+  String get markDoneSub => 'تُحسب بعدها من محفوظك';
 
   @override
   String get clearColor => 'مسح اللون';
@@ -367,117 +517,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openInMushaf => 'افتحها في المصحف';
 
   @override
-  String get newMemo => 'حفظ جديد';
-
-  @override
-  String get planTitle => 'خطتك';
-
-  @override
-  String get startDate => 'تاريخ البداية';
-
-  @override
-  String estimate(int n) {
-    return 'بقي نحو $n أسابيع بهذا الإيقاع';
-  }
-
-  @override
-  String memorizedCount(int n) {
-    return '$n صفحة محفوظة';
-  }
-
-  @override
-  String newCount(int n) {
-    return '$n صفحة جديدة للحفظ';
-  }
-
-  @override
-  String get editPlan => 'تعديل الخطة';
-
-  @override
-  String get phasesTitle => 'كيف تسير الخطة';
-
-  @override
-  String get phase0Desc => 'الأسبوع الأول: سمّع كل محفوظك غيبًا ولوّن كل صفحة.';
-
-  @override
-  String get phase1Desc => 'استرجع الأصفر أولًا، فهو يعود سريعًا.';
-
-  @override
-  String get phase2Desc => 'ثم الأحمر، وعامله معاملة الحفظ الجديد.';
-
-  @override
-  String get phase3Desc => 'ثم الحفظ الجديد، صفحة كل يوم موصولة بمحفوظك.';
-
-  @override
-  String get methodTitle => 'الطريقة';
-
-  @override
-  String get method9 =>
-      '9 ثم 30: 3 استماعات، 3 قراءات، 3 تسميعات غيبًا، ثم 7 بعد الظهر والعصر والمغرب، ومرة في الوتر.';
-
-  @override
-  String get methodReview =>
-      'المراجعة الصغرى: آخر 20 صفحة كل يوم ولا تُترك أبدًا. المراجعة الكبرى: جزءان يوميًّا بالتناوب.';
-
-  @override
-  String get methodWeekly =>
-      'اليوم السابع: سمّع صفحات الأسبوع غيبًا بلا مصحف، ثم حدّث الألوان.';
-
-  @override
-  String get perDay => 'في اليوم';
-
-  @override
-  String get yellowPerDay => 'صفحات صفراء';
-
-  @override
-  String get redPerDay => 'صفحات حمراء';
-
-  @override
-  String get newPerDay => 'صفحات جديدة';
-
-  @override
-  String get setupTitle => 'إعداد خطتك';
-
-  @override
-  String get step1 => 'ما السور التي تحفظها؟';
-
-  @override
-  String get step1Hint =>
-      'اختر كل ما تحفظه ولو ضعيفًا، وستفرزه في الأسبوع الأول.';
-
-  @override
-  String get step2 => 'ماذا تريد أن تحفظ بعد ذلك؟';
-
-  @override
-  String get step2Hint =>
-      'اختر السور التي تريد حفظها، وسيتبع التطبيق ترتيب المصحف.';
-
-  @override
-  String get step3 => 'متى تبدأ؟';
-
-  @override
-  String get presetTitle => 'بداية سريعة';
-
-  @override
-  String get presetMine =>
-      'من يس إلى ص ومن الفتح إلى الناس، ثم حفظ الزمر إلى محمد';
-
-  @override
-  String get presetJuz30 => 'جزء عمّ محفوظ، ثم حفظ جزء تبارك';
-
-  @override
-  String selectedPages(int n) {
-    return '$n صفحة مختارة';
-  }
-
-  @override
-  String get searchSurah => 'ابحث عن سورة';
-
-  @override
-  String get startPlan => 'ابدأ خطتي';
+  String get toMemorize => 'للحفظ';
 
   @override
   String get playPage => 'تشغيل الصفحة';
+
+  @override
+  String get playSurah => 'تشغيل السورة';
 
   @override
   String get stop => 'إيقاف';
@@ -486,17 +532,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reciter => 'القارئ';
 
   @override
-  String get repeat => 'تكرار كل آية';
+  String get repeat => 'تكرار';
 
   @override
-  String get loadError => 'تعذّر تحميل الصفحة. تحقّق من الاتصال.';
-
-  @override
-  String get retry => 'إعادة المحاولة';
+  String get warshAudioNote => 'صوت رواية ورش يشغّل السورة كاملة.';
 
   @override
   String get sourceNote =>
-      'النص: تنزيل (الرسم العثماني) عبر alquran.cloud · الصوت: islamic.network';
+      'النص والخطوط: مجمع الملك فهد لطباعة المصحف الشريف (حفص وورش). الصوت: islamic.network (حفص)، mp3quran.net (ورش).';
 
   @override
   String get remindersTitle => 'التذكيرات اليومية';
@@ -535,7 +578,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fontsNote =>
-      'الخطوط: Amiri Quran وIBM Plex Sans Arabic (رخصة SIL المفتوحة).';
+      'خط الواجهة: IBM Plex Sans Arabic (رخصة SIL المفتوحة).';
 
   @override
   String get notConfiguredTitle => 'اقترب الجاهز';

@@ -1,4 +1,5 @@
 // Plain data classes, stored in Firestore as maps.
+import '../data/quran.dart';
 
 enum PageColor { none, green, yellow, red }
 
@@ -25,6 +26,8 @@ class PageState {
   const PageState({this.color = PageColor.none, this.done = false, this.note = '', this.doneAt});
 
   static const empty = PageState();
+
+  bool get weak => !done && (color == PageColor.yellow || color == PageColor.red);
 
   PageState copyWith({PageColor? color, bool? done, String? note, DateTime? doneAt, bool clearDoneAt = false}) =>
       PageState(
@@ -55,7 +58,8 @@ const kSteps = <(String, int)>[('l', 3), ('r', 3), ('c', 3), ('dh', 7), ('as', 7
 class PageCount {
   final Map<String, int> counts;
   final bool witr;
-  const PageCount({this.counts = const {}, this.witr = false});
+  final bool ok; // marked done by hand
+  const PageCount({this.counts = const {}, this.witr = false, this.ok = false});
 
   int of(String k) => counts[k] ?? 0;
 
@@ -68,39 +72,48 @@ class PageCount {
     return t;
   }
 
-  PageCount withCount(String k, int v) => PageCount(counts: {...counts, k: v}, witr: witr);
-  PageCount withWitr(bool w) => PageCount(counts: counts, witr: w);
+  bool get complete => ok || total >= 30;
 
-  Map<String, dynamic> toMap() => {...counts, 'w': witr};
+  PageCount withCount(String k, int v) => PageCount(counts: {...counts, k: v}, witr: witr, ok: ok);
+  PageCount withWitr(bool w) => PageCount(counts: counts, witr: w, ok: ok);
+  PageCount withOk(bool v) => PageCount(counts: counts, witr: witr, ok: v);
+
+  Map<String, dynamic> toMap() => {...counts, 'w': witr, 'ok': ok};
 
   factory PageCount.fromMap(Map<String, dynamic> m) => PageCount(
         counts: {for (final (k, _) in kSteps) k: (m[k] as num?)?.toInt() ?? 0},
         witr: m['w'] == true,
+        ok: m['ok'] == true,
       );
 }
 
+/// What was done on one calendar day.
 class DayLog {
-  final Map<int, PageCount> items;
+  final Map<int, PageCount> items; // new pages and pages being strengthened
   final bool minor;
   final bool major;
-  const DayLog({this.items = const {}, this.minor = false, this.major = false});
+  final bool test; // test day: today's pages recited and coloured
+  final bool weekly; // weekly review done
+  const DayLog({this.items = const {}, this.minor = false, this.major = false, this.test = false, this.weekly = false});
 
   static const empty = DayLog();
 
-  /// 2 = full day (a page reached 30 and the minor review is done), 1 = some work, 0 = nothing.
-  int get level {
-    final best = items.values.fold<int>(0, (a, b) => b.total > a ? b.total : a);
-    if (best >= 30 && minor) return 2;
-    return (best > 0 || minor || major) ? 1 : 0;
-  }
+  bool get any => minor || major || test || weekly || items.values.any((c) => c.total > 0 || c.ok);
 
-  DayLog copyWith({Map<int, PageCount>? items, bool? minor, bool? major}) =>
-      DayLog(items: items ?? this.items, minor: minor ?? this.minor, major: major ?? this.major);
+  DayLog copyWith({Map<int, PageCount>? items, bool? minor, bool? major, bool? test, bool? weekly}) => DayLog(
+        items: items ?? this.items,
+        minor: minor ?? this.minor,
+        major: major ?? this.major,
+        test: test ?? this.test,
+        weekly: weekly ?? this.weekly,
+      );
 
   Map<String, dynamic> toMap() => {
         'items': {for (final e in items.entries) '${e.key}': e.value.toMap()},
         'minor': minor,
         'major': major,
+        'test': test,
+        'weekly': weekly,
       };
 
   factory DayLog.fromMap(Map<String, dynamic> m) {
@@ -112,54 +125,81 @@ class DayLog {
       },
       minor: m['minor'] == true,
       major: m['major'] == true,
+      test: m['test'] == true,
+      weekly: m['weekly'] == true,
     );
   }
 }
 
 class Plan {
+  final Riwayah riwayah;
   final DateTime start;
-  final List<int> memorized; // pages already memorized (to test and recover)
-  final List<int> newPages; // pages to memorize, in mushaf order
-  final int yellowPerDay;
-  final int redPerDay;
-  final int newPerDay;
+  final List<int> reviewPages; // already memorized: kept in the review cycle
+  final List<int> newPages; // to memorize, in the order they will be memorized
+  final int newPerDay; // pages per hifz day
+  final int reviewPerDay; // pages of major review per day
+  final int daysPerWeek; // hifz days per week; the other days are weekly review
+  final bool testWeek; // start with a week of testing and colouring the review pages
 
   const Plan({
+    this.riwayah = Riwayah.hafs,
     required this.start,
-    required this.memorized,
+    required this.reviewPages,
     required this.newPages,
-    this.yellowPerDay = 2,
-    this.redPerDay = 1,
     this.newPerDay = 1,
+    this.reviewPerDay = 20,
+    this.daysPerWeek = 6,
+    this.testWeek = false,
   });
 
-  Plan copyWith({DateTime? start, List<int>? memorized, List<int>? newPages, int? yellowPerDay, int? redPerDay, int? newPerDay}) =>
+  Plan copyWith({
+    Riwayah? riwayah,
+    DateTime? start,
+    List<int>? reviewPages,
+    List<int>? newPages,
+    int? newPerDay,
+    int? reviewPerDay,
+    int? daysPerWeek,
+    bool? testWeek,
+  }) =>
       Plan(
+        riwayah: riwayah ?? this.riwayah,
         start: start ?? this.start,
-        memorized: memorized ?? this.memorized,
+        reviewPages: reviewPages ?? this.reviewPages,
         newPages: newPages ?? this.newPages,
-        yellowPerDay: yellowPerDay ?? this.yellowPerDay,
-        redPerDay: redPerDay ?? this.redPerDay,
         newPerDay: newPerDay ?? this.newPerDay,
+        reviewPerDay: reviewPerDay ?? this.reviewPerDay,
+        daysPerWeek: daysPerWeek ?? this.daysPerWeek,
+        testWeek: testWeek ?? this.testWeek,
       );
 
   Map<String, dynamic> toMap() => {
+        'v': 2,
+        'riwayah': riwayahCode(riwayah),
         'start': dateKey(start),
-        'memorized': memorized,
+        'reviewPages': reviewPages,
         'newPages': newPages,
-        'yellowPerDay': yellowPerDay,
-        'redPerDay': redPerDay,
         'newPerDay': newPerDay,
+        'reviewPerDay': reviewPerDay,
+        'daysPerWeek': daysPerWeek,
+        'testWeek': testWeek,
       };
 
-  factory Plan.fromMap(Map<String, dynamic> m) => Plan(
-        start: parseDateKey(m['start'] as String),
-        memorized: List<int>.from((m['memorized'] as List).map((e) => (e as num).toInt())),
-        newPages: List<int>.from((m['newPages'] as List).map((e) => (e as num).toInt())),
-        yellowPerDay: (m['yellowPerDay'] as num?)?.toInt() ?? 2,
-        redPerDay: (m['redPerDay'] as num?)?.toInt() ?? 1,
-        newPerDay: (m['newPerDay'] as num?)?.toInt() ?? 1,
-      );
+  static List<int> _ints(Object? v) => v is List ? v.map((e) => (e as num).toInt()).toList() : <int>[];
+
+  factory Plan.fromMap(Map<String, dynamic> m) {
+    final legacy = m['v'] == null; // first version: memorized + test week built in
+    return Plan(
+      riwayah: riwayahFromCode(m['riwayah'] as String?),
+      start: parseDateKey(m['start'] as String),
+      reviewPages: _ints(m['reviewPages'] ?? m['memorized']),
+      newPages: _ints(m['newPages']),
+      newPerDay: (m['newPerDay'] as num?)?.toInt() ?? 1,
+      reviewPerDay: (m['reviewPerDay'] as num?)?.toInt() ?? 20,
+      daysPerWeek: (m['daysPerWeek'] as num?)?.toInt() ?? 6,
+      testWeek: (m['testWeek'] as bool?) ?? legacy,
+    );
+  }
 }
 
 class Reminder {
@@ -194,5 +234,6 @@ DateTime parseDateKey(String s) {
 }
 
 DateTime dayOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
 int daysBetween(DateTime from, DateTime to) =>
     DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;

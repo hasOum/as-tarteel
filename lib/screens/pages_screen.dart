@@ -8,7 +8,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import 'home_shell.dart';
 
-enum _Filter { plan, all, memorized, fresh, yellow, red, none }
+enum _Filter { plan, all, review, fresh, yellow, red, none }
 
 class PagesScreen extends StatefulWidget {
   const PagesScreen({super.key});
@@ -25,7 +25,7 @@ class _PagesScreenState extends State<PagesScreen> {
     final s = context.watch<AppState>();
     final theme = Theme.of(context);
     final plan = s.plan!;
-    final planPages = {...plan.memorized, ...plan.newPages}.toList()..sort();
+    final planPages = {...plan.reviewPages, ...plan.newPages}.toList()..sort();
 
     final counts = {for (final c in PageColor.values) c: 0};
     for (final p in planPages) {
@@ -36,7 +36,7 @@ class _PagesScreenState extends State<PagesScreen> {
     bool show(int p) => switch (_f) {
           _Filter.plan => s.inPlan(p),
           _Filter.all => true,
-          _Filter.memorized => plan.memorized.contains(p),
+          _Filter.review => plan.reviewPages.contains(p),
           _Filter.fresh => s.isNew(p),
           _Filter.yellow => s.page(p).color == PageColor.yellow,
           _Filter.red => s.page(p).color == PageColor.red,
@@ -45,7 +45,7 @@ class _PagesScreenState extends State<PagesScreen> {
 
     final byJuz = <int, List<int>>{};
     for (var p = 1; p <= Quran.pageCount; p++) {
-      if (show(p)) byJuz.putIfAbsent(Quran.juzOfPage(p), () => []).add(p);
+      if (show(p)) byJuz.putIfAbsent(Quran.juzOfPage(s.riwayah, p), () => []).add(p);
     }
 
     Widget stat(String label, int v, Color c) => Expanded(
@@ -62,7 +62,7 @@ class _PagesScreenState extends State<PagesScreen> {
 
     final filters = [
       (_Filter.plan, t.filterPlan),
-      (_Filter.memorized, t.filterMemorized),
+      (_Filter.review, t.filterReview),
       (_Filter.fresh, t.filterNew),
       (_Filter.yellow, t.yellow),
       (_Filter.red, t.red),
@@ -266,7 +266,7 @@ class _PageSheetState extends State<_PageSheet> {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(t.pageN(widget.page), style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
         Text(
-          '${Quran.pageLabel(widget.page, arabic: ar)} · ${t.juzN(Quran.juzOfPage(widget.page))}${s.isNew(widget.page) ? ' · ${t.newMemo}' : ''}',
+          '${Quran.pageLabel(s.riwayah, widget.page, arabic: ar)} · ${t.juzN(Quran.juzOfPage(s.riwayah, widget.page))}${s.isNew(widget.page) ? ' · ${t.toMemorize}' : ''}',
           style: TextStyle(color: Theme.of(context).hintColor),
         ),
         const SizedBox(height: 14),

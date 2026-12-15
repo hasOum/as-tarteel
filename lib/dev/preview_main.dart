@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../data/quran.dart';
+import '../logic/schedule.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
 import '../screens/home_shell.dart';
@@ -28,7 +29,7 @@ class MemoryRepo implements DataRepo {
   @override
   Stream<Map<String, dynamic>?> userDoc() => Stream.value(_user);
   @override
-  Stream<Map<int, PageState>> pages() => Stream.value(_pages);
+  Stream<Map<String, PageState>> pages() => Stream.value({for (final e in _pages.entries) '${e.key}': e.value});
   @override
   Stream<Map<String, DayLog>> days() => Stream.value(_days);
   @override
@@ -36,11 +37,11 @@ class MemoryRepo implements DataRepo {
   @override
   Future<void> saveReminders(List<Reminder> r) async {}
   @override
-  Future<void> saveReciter(String id) async {}
+  Future<void> saveReciter(String key, String id) async {}
   @override
   Future<void> saveProfile(String? name, String? email) async {}
   @override
-  Future<void> savePage(int page, PageState s) async => _pages[page] = s;
+  Future<void> savePage(String id, PageState s) async => _pages[int.tryParse(id) ?? 0] = s;
   @override
   Future<void> saveDay(String key, DayLog d) async => _days[key] = d;
   @override
@@ -51,25 +52,24 @@ void main() {
   const lang = String.fromEnvironment('LANG_CODE', defaultValue: 'ar');
   const onboarding = bool.fromEnvironment('ONBOARDING');
   final now = DateTime.now();
-  final known = Quran.pagesOfSurahs([36, 37, 38, for (var s = 48; s <= 114; s++) s]);
-  final fresh = Quran.pagesOfSurahs([for (var s = 39; s <= 47; s++) s]).where((p) => !known.contains(p)).toList();
-  final plan = Plan(start: DateTime(now.year, now.month, now.day - 9), memorized: known, newPages: fresh);
+  const riwayah = bool.fromEnvironment('WARSH') ? Riwayah.warsh : Riwayah.hafs;
+  final known = Quran.pagesOfSurahs(riwayah, [for (var s = 78; s <= 114; s++) s]);
+  final fresh = Quran.orderedPages(riwayah, [for (var s = 67; s <= 77; s++) s], fromEnd: true, exclude: known.toSet());
+  final plan = Plan(riwayah: riwayah, start: DateTime(now.year, now.month, now.day - 9), reviewPages: known, newPages: fresh);
   final pages = <int, PageState>{for (final p in known) p: const PageState(color: PageColor.green)};
-  for (final p in [512, 513, 514, 515, 516, 517, 520, 521]) {
+  for (final p in [590, 591]) {
     pages[p] = const PageState(color: PageColor.yellow);
   }
-  for (final p in [540, 541, 543, 546, 547]) {
-    pages[p] = const PageState(color: PageColor.red, note: 'الآية 12');
+  pages[596] = const PageState(color: PageColor.red, note: 'الآية 12');
+  final sched = Schedule.build(plan);
+  final days = <String, DayLog>{};
+  for (var i = 0; i < 9; i++) {
+    if (i == 4) continue; // one missed day
+    final d = sched.days[i];
+    days[d.key] = DayLog(items: {for (final p in d.newPages) p: const PageCount(ok: true)}, minor: true, major: i != 6);
   }
-  pages[511] = PageState(color: PageColor.yellow, done: true, doneAt: now);
-  final days = <String, DayLog>{
-    for (var i = 1; i <= 4; i++)
-      dateKey(DateTime(now.year, now.month, now.day - i)): const DayLog(
-        items: {511: PageCount(counts: {'l': 3, 'r': 3, 'c': 3, 'dh': 7, 'as': 7, 'ma': 7})},
-        minor: true,
-      ),
-    dateKey(now): const DayLog(items: {512: PageCount(counts: {'l': 3, 'r': 3, 'c': 2, 'dh': 4})}, minor: true),
-  };
+  final t = sched.days[9];
+  days[t.key] = DayLog(items: {for (final p in t.newPages) p: const PageCount(counts: {'l': 3, 'r': 3, 'c': 2, 'dh': 4})}, minor: true);
   final state = AppState(
     uid: 'preview',
     name: 'Yassmine',

@@ -78,6 +78,14 @@ flutter:
     - family: AmiriQuran
       fonts:
         - asset: assets/fonts/AmiriQuran-Regular.ttf
+    - family: KFGQPCHafs
+      fonts:
+        - asset: assets/fonts/KFGQPC-Hafs.ttf
+    - family: KFGQPCWarsh
+      fonts:
+        - asset: assets/fonts/KFGQPC-Warsh.ttf
+  assets:
+    - assets/quran/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
