@@ -10,7 +10,7 @@ import '../theme.dart';
 import '../widgets/display_prefs.dart';
 import '../widgets/language_switch.dart';
 import '../widgets/prayer_prefs.dart';
-import 'worship_screen.dart' show worshipGroupIcon, worshipGroupName, worshipItemName;
+import '../widgets/worship_common.dart' show worshipCategoryIcon, worshipGroupName, worshipItemName;
 
 /// The first time: 3 quick steps (language and reading comfort, what to track, prayer times),
 /// then the plan setup (riwayah, review, hifz, pace).
@@ -113,7 +113,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Icon(worshipGroupIcon(g.key), color: AppColors.gold, size: 20),
+                Icon(worshipCategoryIcon(categoryOf(g.key)), color: AppColors.gold, size: 20),
                 const SizedBox(width: 8),
                 Text(worshipGroupName(t, g.key), style: const TextStyle(fontWeight: FontWeight.w700)),
               ]),

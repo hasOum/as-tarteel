@@ -184,7 +184,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       _apply(context, s, list);
                     },
                     title: Text(titles[r.id] ?? r.id),
-                    subtitle: prefs.followPrayers && prefs.place != null && Reminder.prayerIds.contains(r.id)
+                    subtitle: prefs.followPrayers && s.worship.place != null && Reminder.prayerIds.contains(r.id)
                         ? Text(t.afterPrayer(prefs.followOffset), style: TextStyle(color: theme.colorScheme.primary))
                         : InkWell(
                       onTap: () async {

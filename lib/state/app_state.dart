@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../data/quran.dart';
+import '../logic/prayer_times.dart';
 import '../logic/schedule.dart';
 import '../logic/smart_review.dart';
 import '../models/models.dart';
@@ -271,19 +272,10 @@ class AppState extends ChangeNotifier {
     await _save(() => repo.saveWorship(w));
   }
 
-  /// Days in a row (ending today, or yesterday if today isn't finished yet) with every tracked item ticked.
-  int get worshipStreak {
-    final items = worship.tracked;
-    if (items.isEmpty) return 0;
-    bool full(DateTime d) => worshipLog(dateKey(d)).count(items) == items.length;
-    var d = full(now) ? now : addDays(now, -1);
-    var n = 0;
-    while (n < 90 && full(d)) {
-      n++;
-      d = addDays(d, -1);
-    }
-    return n;
-  }
+  /// The day's prayer times where the user prays, or null if no place is set.
+  PrayerTimes? prayerTimesOn(DateTime day) => PrayerTimes.at(worship.place, day);
+
+  Future<void> setPrayerPlace(PrayerPlace p) => setWorship(worship.copyWith(place: p));
 
   bool _disposed = false;
 

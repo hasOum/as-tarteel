@@ -2,7 +2,7 @@ import 'package:as_tarteel/app.dart' show applyTextPrefs;
 import 'package:as_tarteel/data/quran.dart';
 import 'package:as_tarteel/dev/preview_main.dart' show MemoryRepo;
 import 'package:as_tarteel/l10n/gen/app_localizations.dart';
-import 'package:as_tarteel/logic/prayer_times.dart';
+import 'package:as_tarteel/models/worship.dart';
 import 'package:as_tarteel/models/models.dart';
 import 'package:as_tarteel/screens/summary_screen.dart';
 import 'package:as_tarteel/screens/today_screen.dart';
@@ -28,7 +28,6 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = Prefs();
     await prefs.load();
-    await prefs.setPlace(const PrayerPlace('Rabat', 34.0209, -6.8416));
     if (dark) await prefs.setThemeMode(ThemeMode.dark);
     await prefs.setTextScale(1.3);
     final s = AppState(
@@ -38,6 +37,7 @@ void main() {
         pages: {for (var p = 562; p <= 604; p += 6) p: const PageState(color: PageColor.red)},
       ),
     );
+    await s.setPrayerPlace(const PrayerPlace(34.0209, -6.8416, method: 'morocco')); // Rabat
     await tester.binding.setSurfaceSize(const Size(420, 900));
     await tester.pumpWidget(
       MultiProvider(
@@ -108,6 +108,8 @@ void main() {
       // The week card opens the weekly summary.
       final week = find.text(t.thisWeek);
       await tester.scrollUntilVisible(week, 200);
+      await tester.ensureVisible(week);
+      await tester.pumpAndSettle();
       await tester.tap(week);
       await tester.pumpAndSettle();
       expect(find.byType(SummaryScreen), findsOneWidget);
@@ -127,9 +129,10 @@ void main() {
     await tester.tap(find.text(t.next));
     await tester.pumpAndSettle();
     expect(find.text(t.welcomeStep2), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilterChip, t.wWitr));
+    final had = s.worship.on.contains('fajr');
+    await tester.tap(find.widgetWithText(FilterChip, t.wFajr));
     await tester.pumpAndSettle();
-    expect(s.worship.on.contains('witr'), isTrue);
+    expect(s.worship.on.contains('fajr'), !had);
     await tester.tap(find.text(t.next));
     await tester.pumpAndSettle();
     expect(find.text(t.prayerTimesTitle), findsWidgets);

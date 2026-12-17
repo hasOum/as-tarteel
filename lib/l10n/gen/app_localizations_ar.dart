@@ -970,13 +970,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wGroupAdhkar => 'الأذكار';
 
   @override
-  String get wGroupQuran => 'القرآن';
+  String get wGroupQuran => 'القرآن الكريم';
 
   @override
-  String get wGroupCharity => 'الصدقة';
-
-  @override
-  String get wGroupCustom => 'عباداتي الخاصة';
+  String get wGroupCustom => 'أخرى';
 
   @override
   String get wFajr => 'الفجر';
@@ -994,16 +991,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wIsha => 'العشاء';
 
   @override
-  String get wRawatib => 'السنن الرواتب';
-
-  @override
   String get wDuha => 'صلاة الضحى';
 
   @override
   String get wQiyam => 'قيام الليل';
 
   @override
-  String get wWitr => 'الوتر';
+  String get wWitr => 'صلاة الوتر';
 
   @override
   String get wFast => 'صمتُ اليوم';
@@ -1021,7 +1015,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wAdhkarAfterPrayer => 'الأذكار بعد الصلوات';
 
   @override
-  String get wQuranReading => 'وِرد القراءة';
+  String get wQuranReading => 'قراءة القرآن';
 
   @override
   String get wCharity => 'الصدقة';
@@ -1035,9 +1029,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wAddOwn => 'أضف عبادة';
-
-  @override
-  String get wOwnHint => 'مثال: صلة الرحم، الدعاء للوالدين';
 
   @override
   String get wRename => 'إعادة التسمية';
@@ -1060,21 +1051,228 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wBackToToday => 'العودة إلى اليوم';
 
   @override
-  String get wPrevDay => 'اليوم السابق';
-
-  @override
-  String get wNextDay => 'اليوم التالي';
-
-  @override
-  String get wStreakHint =>
-      'يُحسب اليوم إذا أشّرت على كل ما تتابعه. اضغط على يوم لفتحه.';
-
-  @override
   String get help9Title => '9. العبادات';
 
   @override
   String get help9Body =>
-      'أشّر على صلواتك وصيامك وأذكارك ووِرد القراءة والصدقة كل يوم في تبويب العبادات. اختر ما تتابعه بالزر في الأعلى، وأضف عباداتك الخاصة. استعمل الأسهم أو اضغط على يوم من الأسبوع لتؤشّر على يوم فاتك.';
+      'في تبويب العبادات، أشّر كل يوم على صلواتك وأذكارك ووِرد القرآن والسنن والضحى والصيام وعباداتك الخاصة. اضغط على يوم من الأسبوع لتستدرك ما فاتك. اعرض أوقات الصلاة بموقعك، وأوقف تتبع الصلاة أثناء العذر الشرعي، واختر كيف يُحسب كل قسم. وفي الإحصائيات ترى مداومتك وتقدّمك.';
+
+  @override
+  String get wGroupDaily => 'عبادات يومية';
+
+  @override
+  String get wQuranReadingSub => 'وِردك اليومي من القرآن الكريم';
+
+  @override
+  String get wSunnahFajr => 'سنة الفجر';
+
+  @override
+  String get wSunnahFajrSub => 'ركعتان قبل صلاة الفجر';
+
+  @override
+  String get wSunnahDhuhrBefore => 'سنة الظهر القبلية';
+
+  @override
+  String get wSunnahDhuhrBeforeSub => '4 ركعات قبل صلاة الظهر';
+
+  @override
+  String get wSunnahDhuhrAfter => 'سنة الظهر البعدية';
+
+  @override
+  String get wSunnahDhuhrAfterSub => 'ركعتان بعد صلاة الظهر';
+
+  @override
+  String get wSunnahMaghrib => 'سنة المغرب';
+
+  @override
+  String get wSunnahMaghribSub => 'ركعتان بعد صلاة المغرب';
+
+  @override
+  String get wSunnahIsha => 'سنة العشاء';
+
+  @override
+  String get wSunnahIshaSub => 'ركعتان بعد صلاة العشاء';
+
+  @override
+  String get wQiyamSub => 'من بعد صلاة العشاء حتى طلوع الفجر';
+
+  @override
+  String get wWitrSub => 'ركعة أو ثلاث أو خمس أو سبع أو إحدى عشرة';
+
+  @override
+  String get wDuhaSub => 'من ركعتين إلى 8 ركعات بعد شروق الشمس';
+
+  @override
+  String get wFastMonday => 'صيام يوم الاثنين';
+
+  @override
+  String get wFastThursday => 'صيام يوم الخميس';
+
+  @override
+  String get wFastWhite => 'صيام الأيام البيض';
+
+  @override
+  String get wFastVoluntary => 'صيام تطوّع';
+
+  @override
+  String get wOwnHint => 'مثال: صلة الرحم';
+
+  @override
+  String get wTracking => 'المتابعة';
+
+  @override
+  String get wStats => 'الإحصائيات';
+
+  @override
+  String get hijriMonths =>
+      'محرم,صفر,ربيع الأول,ربيع الآخر,جمادى الأولى,جمادى الآخرة,رجب,شعبان,رمضان,شوال,ذو القعدة,ذو الحجة';
+
+  @override
+  String get wPrevWeek => 'الأسبوع السابق';
+
+  @override
+  String get wNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get wShowTimes => 'اعرض أوقات الصلاة';
+
+  @override
+  String get wLocationFailed =>
+      'تعذّر تحديد موقعك. اسمح للتطبيق باستعمال الموقع ثم حاول مجددًا.';
+
+  @override
+  String get wPrayerTimes => 'أوقات الصلاة';
+
+  @override
+  String get wPrayerTimesHint =>
+      'تُحسب على هاتفك من موقعك التقريبي (نحو 1 كم).';
+
+  @override
+  String get wUpdateLocation => 'حدّث موقعي';
+
+  @override
+  String get wMethod => 'طريقة الحساب';
+
+  @override
+  String get wHanafiAsr => 'العصر على المذهب الحنفي (وقت متأخر)';
+
+  @override
+  String get wHideTimes => 'لا تعرض أوقات الصلاة';
+
+  @override
+  String get wHowCounted => 'كيف يُحسب إنجاز اليوم؟';
+
+  @override
+  String get wWeightsHint =>
+      'نصيب كل قسم من اليوم. الأقسام التي لا تتابعها لا تُحسب، والصيام يُحسب فقط يومي الاثنين والخميس والأيام البيض (أو إذا صمت).';
+
+  @override
+  String get wEdit => 'تعديل';
+
+  @override
+  String get wReset => 'إعادة الضبط';
+
+  @override
+  String get wExcuse => 'العذر الشرعي';
+
+  @override
+  String get wExcuseSub => 'إيقاف مؤقت لتتبع الصلاة والنوافل والصيام';
+
+  @override
+  String wExcuseSince(String date) {
+    return 'منذ $date';
+  }
+
+  @override
+  String get wExcused => 'عذر شرعي';
+
+  @override
+  String get wStatsNote =>
+      'هذه الإحصائيات تعكس ما سجّلته في التطبيق فقط. الأيام التي لم تسجّل فيها شيئًا لا تدخل في المعدل.';
+
+  @override
+  String get wAverage => 'المعدل العام';
+
+  @override
+  String get wAverageSub => 'نسبة الإنجاز اليومي، آخر 30 يومًا';
+
+  @override
+  String get wBestStreak => 'أفضل مداومة';
+
+  @override
+  String get wBestStreakSub => 'أيام متتالية أدّيت فيها الصلوات الخمس';
+
+  @override
+  String get wCurrentStreak => 'المداومة الحالية';
+
+  @override
+  String get wCurrentStreakSub => 'أيام متتالية أدّيت فيها الصلوات الخمس';
+
+  @override
+  String get wSectionStreaks => 'المداومة حسب القسم';
+
+  @override
+  String get wSectionStreaksSub =>
+      'عدد الأيام المتتالية التي أتممت فيها كل قسم';
+
+  @override
+  String get wCurrent => 'الحالية';
+
+  @override
+  String get wBest => 'الأفضل';
+
+  @override
+  String get wBestDay => 'أفضل يوم';
+
+  @override
+  String wBestDaySub(int pct) {
+    return 'بمعدل $pct%';
+  }
+
+  @override
+  String get wVsLastWeek => 'مقارنة بالأسبوع الماضي';
+
+  @override
+  String get wDailyTrend => 'مسار الإنجاز اليومي';
+
+  @override
+  String get wDailyTrendSub => 'آخر 14 يومًا';
+
+  @override
+  String get wEachPrayer => 'نسبة إتمام كل صلاة';
+
+  @override
+  String get wLast7 => 'نسبة الأيام من آخر 7 أيام';
+
+  @override
+  String get wFastShareSub => 'أيام الصيام المسنونة التي صمتها، آخر 30 يومًا';
+
+  @override
+  String get wPrayerGrid => 'الصلاة، آخر أسبوعين';
+
+  @override
+  String get wPrayerGridSub => 'كل دائرة يوم، ولونها عدد الصلوات التي أدّيتها.';
+
+  @override
+  String get wNotRecorded => 'لم يُسجَّل';
+
+  @override
+  String get wNoData => 'لم تسجّل شيئًا بعد';
+
+  @override
+  String wDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يوم',
+      many: '$n يومًا',
+      few: '$n أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get appearance => 'فاتح أو داكن';
@@ -1111,36 +1309,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quranTextSize => 'حجم خط المصحف';
-
-  @override
-  String get methodMwl => 'رابطة العالم الإسلامي';
-
-  @override
-  String get methodMorocco => 'المغرب (وزارة الأوقاف)';
-
-  @override
-  String get methodEgypt => 'الهيئة المصرية العامة للمساحة';
-
-  @override
-  String get methodMakkah => 'أم القرى، مكة المكرمة';
-
-  @override
-  String get methodKarachi => 'جامعة العلوم الإسلامية، كراتشي';
-
-  @override
-  String get methodIsna => 'أمريكا الشمالية (ISNA)';
-
-  @override
-  String get methodFrance => 'فرنسا (اتحاد المنظمات الإسلامية)';
-
-  @override
-  String get methodGulf => 'منطقة الخليج';
-
-  @override
-  String get methodAlgeria => 'الجزائر';
-
-  @override
-  String get methodTunisia => 'تونس';
 
   @override
   String placeSaved(String name) {
@@ -1275,7 +1443,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get planStreak => 'الحفظ والمراجعة';
 
   @override
-  String get worshipStreak => 'العبادات';
+  String get worshipStreak => 'الصلوات الخمس';
 
   @override
   String daysN(int n) {

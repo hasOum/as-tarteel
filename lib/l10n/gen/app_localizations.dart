@@ -1724,7 +1724,7 @@ abstract class AppLocalizations {
   /// No description provided for @wGroupSunnah.
   ///
   /// In en, this message translates to:
-  /// **'Sunnah prayers'**
+  /// **'Sunnah and nawafil'**
   String get wGroupSunnah;
 
   /// No description provided for @wGroupFasting.
@@ -1742,19 +1742,13 @@ abstract class AppLocalizations {
   /// No description provided for @wGroupQuran.
   ///
   /// In en, this message translates to:
-  /// **'Quran'**
+  /// **'The Quran'**
   String get wGroupQuran;
-
-  /// No description provided for @wGroupCharity.
-  ///
-  /// In en, this message translates to:
-  /// **'Charity'**
-  String get wGroupCharity;
 
   /// No description provided for @wGroupCustom.
   ///
   /// In en, this message translates to:
-  /// **'My own'**
+  /// **'Other'**
   String get wGroupCustom;
 
   /// No description provided for @wFajr.
@@ -1786,12 +1780,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Isha'**
   String get wIsha;
-
-  /// No description provided for @wRawatib.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunnah rawatib'**
-  String get wRawatib;
 
   /// No description provided for @wDuha.
   ///
@@ -1844,7 +1832,7 @@ abstract class AppLocalizations {
   /// No description provided for @wQuranReading.
   ///
   /// In en, this message translates to:
-  /// **'Quran reading (wird)'**
+  /// **'Quran reading'**
   String get wQuranReading;
 
   /// No description provided for @wCharity.
@@ -1870,12 +1858,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your own'**
   String get wAddOwn;
-
-  /// No description provided for @wOwnHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For example: visiting family, du\'a for my parents'**
-  String get wOwnHint;
 
   /// No description provided for @wRename.
   ///
@@ -1913,24 +1895,6 @@ abstract class AppLocalizations {
   /// **'Back to today'**
   String get wBackToToday;
 
-  /// No description provided for @wPrevDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous day'**
-  String get wPrevDay;
-
-  /// No description provided for @wNextDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Next day'**
-  String get wNextDay;
-
-  /// No description provided for @wStreakHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A day counts when everything you track is ticked. Tap a day to open it.'**
-  String get wStreakHint;
-
   /// No description provided for @help9Title.
   ///
   /// In en, this message translates to:
@@ -1940,8 +1904,398 @@ abstract class AppLocalizations {
   /// No description provided for @help9Body.
   ///
   /// In en, this message translates to:
-  /// **'Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed.'**
+  /// **'In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress.'**
   String get help9Body;
+
+  /// No description provided for @wGroupDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily worship'**
+  String get wGroupDaily;
+
+  /// No description provided for @wQuranReadingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily wird'**
+  String get wQuranReadingSub;
+
+  /// No description provided for @wSunnahFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah of Fajr'**
+  String get wSunnahFajr;
+
+  /// No description provided for @wSunnahFajrSub.
+  ///
+  /// In en, this message translates to:
+  /// **'2 rak\'ahs before Fajr'**
+  String get wSunnahFajrSub;
+
+  /// No description provided for @wSunnahDhuhrBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah before Dhuhr'**
+  String get wSunnahDhuhrBefore;
+
+  /// No description provided for @wSunnahDhuhrBeforeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'4 rak\'ahs before Dhuhr'**
+  String get wSunnahDhuhrBeforeSub;
+
+  /// No description provided for @wSunnahDhuhrAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah after Dhuhr'**
+  String get wSunnahDhuhrAfter;
+
+  /// No description provided for @wSunnahDhuhrAfterSub.
+  ///
+  /// In en, this message translates to:
+  /// **'2 rak\'ahs after Dhuhr'**
+  String get wSunnahDhuhrAfterSub;
+
+  /// No description provided for @wSunnahMaghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah of Maghrib'**
+  String get wSunnahMaghrib;
+
+  /// No description provided for @wSunnahMaghribSub.
+  ///
+  /// In en, this message translates to:
+  /// **'2 rak\'ahs after Maghrib'**
+  String get wSunnahMaghribSub;
+
+  /// No description provided for @wSunnahIsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah of Isha'**
+  String get wSunnahIsha;
+
+  /// No description provided for @wSunnahIshaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'2 rak\'ahs after Isha'**
+  String get wSunnahIshaSub;
+
+  /// No description provided for @wQiyamSub.
+  ///
+  /// In en, this message translates to:
+  /// **'From after Isha until Fajr'**
+  String get wQiyamSub;
+
+  /// No description provided for @wWitrSub.
+  ///
+  /// In en, this message translates to:
+  /// **'1, 3, 5, 7 or 11 rak\'ahs'**
+  String get wWitrSub;
+
+  /// No description provided for @wDuhaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'2 to 8 rak\'ahs after sunrise'**
+  String get wDuhaSub;
+
+  /// No description provided for @wFastMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday fast'**
+  String get wFastMonday;
+
+  /// No description provided for @wFastThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday fast'**
+  String get wFastThursday;
+
+  /// No description provided for @wFastWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White days fast'**
+  String get wFastWhite;
+
+  /// No description provided for @wFastVoluntary.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary fast'**
+  String get wFastVoluntary;
+
+  /// No description provided for @wOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: visiting family'**
+  String get wOwnHint;
+
+  /// No description provided for @wTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking'**
+  String get wTracking;
+
+  /// No description provided for @wStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get wStats;
+
+  /// No description provided for @hijriMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Muharram,Safar,Rabi\' al-awwal,Rabi\' al-thani,Jumada al-ula,Jumada al-akhirah,Rajab,Sha\'ban,Ramadan,Shawwal,Dhu al-Qa\'dah,Dhu al-Hijjah'**
+  String get hijriMonths;
+
+  /// No description provided for @wPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get wPrevWeek;
+
+  /// No description provided for @wNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get wNextWeek;
+
+  /// No description provided for @wShowTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show prayer times'**
+  String get wShowTimes;
+
+  /// No description provided for @wLocationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Allow location for this app, then try again.'**
+  String get wLocationFailed;
+
+  /// No description provided for @wPrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get wPrayerTimes;
+
+  /// No description provided for @wPrayerTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated on your phone from your approximate location (about 1 km).'**
+  String get wPrayerTimesHint;
+
+  /// No description provided for @wUpdateLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Update my location'**
+  String get wUpdateLocation;
+
+  /// No description provided for @wMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation method'**
+  String get wMethod;
+
+  /// No description provided for @wHanafiAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi Asr (later)'**
+  String get wHanafiAsr;
+
+  /// No description provided for @wHideTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t show prayer times'**
+  String get wHideTimes;
+
+  /// No description provided for @wHowCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'How the day\'s completion is counted'**
+  String get wHowCounted;
+
+  /// No description provided for @wWeightsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each section\'s share of the day. Sections you don\'t track are left out, and fasting counts only on Mondays, Thursdays and the white days (or when you fast).'**
+  String get wWeightsHint;
+
+  /// No description provided for @wEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get wEdit;
+
+  /// No description provided for @wReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get wReset;
+
+  /// No description provided for @wExcuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse (period)'**
+  String get wExcuse;
+
+  /// No description provided for @wExcuseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses the prayers, sunnah prayers and fasting'**
+  String get wExcuseSub;
+
+  /// No description provided for @wExcuseSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String wExcuseSince(String date);
+
+  /// No description provided for @wExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused'**
+  String get wExcused;
+
+  /// No description provided for @wStatsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These statistics only count what you record in the app. Days with nothing ticked are left out of the averages.'**
+  String get wStatsNote;
+
+  /// No description provided for @wAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall average'**
+  String get wAverage;
+
+  /// No description provided for @wAverageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily completion, last 30 days'**
+  String get wAverageSub;
+
+  /// No description provided for @wBestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Best streak'**
+  String get wBestStreak;
+
+  /// No description provided for @wBestStreakSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a row with all five prayers'**
+  String get wBestStreakSub;
+
+  /// No description provided for @wCurrentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get wCurrentStreak;
+
+  /// No description provided for @wCurrentStreakSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a row with all five prayers'**
+  String get wCurrentStreakSub;
+
+  /// No description provided for @wSectionStreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks by section'**
+  String get wSectionStreaks;
+
+  /// No description provided for @wSectionStreaksSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in a row with the whole section done'**
+  String get wSectionStreaksSub;
+
+  /// No description provided for @wCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get wCurrent;
+
+  /// No description provided for @wBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get wBest;
+
+  /// No description provided for @wBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get wBestDay;
+
+  /// No description provided for @wBestDaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% on average'**
+  String wBestDaySub(int pct);
+
+  /// No description provided for @wVsLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with last week'**
+  String get wVsLastWeek;
+
+  /// No description provided for @wDailyTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily completion'**
+  String get wDailyTrend;
+
+  /// No description provided for @wDailyTrendSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days'**
+  String get wDailyTrendSub;
+
+  /// No description provided for @wEachPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Each prayer'**
+  String get wEachPrayer;
+
+  /// No description provided for @wLast7.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the last 7 days'**
+  String get wLast7;
+
+  /// No description provided for @wFastShareSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah fasting days you fasted, last 30 days'**
+  String get wFastShareSub;
+
+  /// No description provided for @wPrayerGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers, last 2 weeks'**
+  String get wPrayerGrid;
+
+  /// No description provided for @wPrayerGridSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Each circle is a day. Its colour is how many of the five prayers you ticked.'**
+  String get wPrayerGridSub;
+
+  /// No description provided for @wNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get wNotRecorded;
+
+  /// No description provided for @wNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet'**
+  String get wNoData;
+
+  /// No description provided for @wDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String wDays(int n);
 
   /// No description provided for @appearance.
   ///
@@ -2014,66 +2368,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quran text size'**
   String get quranTextSize;
-
-  /// No description provided for @methodMwl.
-  ///
-  /// In en, this message translates to:
-  /// **'Muslim World League'**
-  String get methodMwl;
-
-  /// No description provided for @methodMorocco.
-  ///
-  /// In en, this message translates to:
-  /// **'Morocco (Ministry of Habous)'**
-  String get methodMorocco;
-
-  /// No description provided for @methodEgypt.
-  ///
-  /// In en, this message translates to:
-  /// **'Egypt'**
-  String get methodEgypt;
-
-  /// No description provided for @methodMakkah.
-  ///
-  /// In en, this message translates to:
-  /// **'Umm al-Qura, Makkah'**
-  String get methodMakkah;
-
-  /// No description provided for @methodKarachi.
-  ///
-  /// In en, this message translates to:
-  /// **'Karachi'**
-  String get methodKarachi;
-
-  /// No description provided for @methodIsna.
-  ///
-  /// In en, this message translates to:
-  /// **'North America (ISNA)'**
-  String get methodIsna;
-
-  /// No description provided for @methodFrance.
-  ///
-  /// In en, this message translates to:
-  /// **'France (UOIF)'**
-  String get methodFrance;
-
-  /// No description provided for @methodGulf.
-  ///
-  /// In en, this message translates to:
-  /// **'Gulf region'**
-  String get methodGulf;
-
-  /// No description provided for @methodAlgeria.
-  ///
-  /// In en, this message translates to:
-  /// **'Algeria'**
-  String get methodAlgeria;
-
-  /// No description provided for @methodTunisia.
-  ///
-  /// In en, this message translates to:
-  /// **'Tunisia'**
-  String get methodTunisia;
 
   /// No description provided for @placeSaved.
   ///
@@ -2306,7 +2600,7 @@ abstract class AppLocalizations {
   /// No description provided for @worshipStreak.
   ///
   /// In en, this message translates to:
-  /// **'Worship'**
+  /// **'All five prayers'**
   String get worshipStreak;
 
   /// No description provided for @daysN.

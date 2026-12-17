@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/prayer_times.dart';
 import '../models/models.dart';
+import '../models/worship.dart';
 import '../state/app_state.dart';
 import '../state/prefs.dart';
 import 'notifications.dart';
@@ -27,12 +28,12 @@ const prayerDaysAhead = 6;
 
 /// Every notification to schedule: the reminders (at their own time, or after the prayer when they
 /// follow the prayer times) and, if turned on, an alert at each prayer time.
-List<PlannedNote> plannedNotes(AppLocalizations t, List<Reminder> reminders, Prefs prefs, DateTime now) {
+List<PlannedNote> plannedNotes(AppLocalizations t, List<Reminder> reminders, Prefs prefs, PrayerPlace? place, DateTime now) {
   final titles = reminderTitles(t);
   final names = prayerNames(t);
   final notes = <PlannedNote>[];
   final days = [
-    for (var i = 0; i < prayerDaysAhead; i++) prefs.prayerTimes(DateTime(now.year, now.month, now.day + i)),
+    for (var i = 0; i < prayerDaysAhead; i++) PrayerTimes.at(place, DateTime(now.year, now.month, now.day + i)),
   ].whereType<PrayerTimes>().toList();
   final follow = prefs.followPrayers && days.isNotEmpty;
 
@@ -72,9 +73,10 @@ Future<bool> syncReminders(BuildContext context, {bool ask = false, List<Reminde
   if (!Notifications.supported) return false;
   final t = AppLocalizations.of(context);
   final prefs = context.read<Prefs>();
-  final r = reminders ?? context.read<AppState>().reminders;
+  final s = context.read<AppState>();
+  final r = reminders ?? s.reminders;
   var ok = true;
   if (ask && (r.any((e) => e.enabled) || prefs.prayerAlerts)) ok = await Notifications.requestPermission();
-  await Notifications.schedule(plannedNotes(t, r, prefs, DateTime.now()));
+  await Notifications.schedule(plannedNotes(t, r, prefs, s.worship.place, DateTime.now()));
   return ok;
 }

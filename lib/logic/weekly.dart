@@ -4,18 +4,20 @@ import 'schedule.dart';
 
 /// What was done on one day, for the weekly summary.
 class DayStats {
-  const DayStats(this.date, {this.hifz = 0, this.review = 0, this.worship = 0, this.worshipOf = 0, this.planDone = false});
+  const DayStats(this.date, {this.hifz = 0, this.review = 0, this.worship = 0, this.worshipOf = 0, this.worshipScore, this.planDone = false});
   final DateTime date;
   final int hifz; // new pages memorized
   final int review; // pages reviewed (ticked reviews and suggested pages)
   final int worship; // worship items ticked
   final int worshipOf; // worship items tracked
+  final double? worshipScore; // the Worship tab's completion for the day (0 to 1), null when nothing counts
   final bool planDone; // every task of the plan's day done
 
-  double get worshipShare => worshipOf == 0 ? 0 : worship / worshipOf;
+  double get worshipShare => worshipScore ?? 0;
 }
 
-DayStats dayStats(Schedule? schedule, DayLog log, WorshipLog worship, List<WorshipItem> tracked, DateTime date, DateTime today) {
+DayStats dayStats(Schedule? schedule, DayLog log, WorshipLog worship, WorshipSettings settings, DateTime date, DateTime today) {
+  final tracked = settings.tracked;
   final day = schedule?.dayFor(date);
   final newPages = day?.newPages.toSet() ?? const <int>{};
   var hifz = 0;
@@ -40,6 +42,7 @@ DayStats dayStats(Schedule? schedule, DayLog log, WorshipLog worship, List<Worsh
     review: reviewed.length,
     worship: worship.count(tracked),
     worshipOf: tracked.length,
+    worshipScore: settings.score(date, worship),
     planDone: day != null && day.index >= 0 && day.status(log, today) == DayStatus.done,
   );
 }
@@ -53,14 +56,18 @@ class WeekStats {
   int get planDays => days.where((d) => d.planDone).length;
   int get worship => days.fold(0, (a, d) => a + d.worship);
   int get worshipOf => days.fold(0, (a, d) => a + d.worshipOf);
-  int get worshipPercent => worshipOf == 0 ? 0 : (worship * 100 / worshipOf).round();
+  /// Average of the Worship tab's daily completion over the days that count.
+  int get worshipPercent {
+    final s = [for (final d in days) if (d.worshipScore != null) d.worshipScore!];
+    return s.isEmpty ? 0 : (s.reduce((a, b) => a + b) * 100 / s.length).round();
+  }
 }
 
 /// The 7 days ending on [end] (oldest first).
-WeekStats weekStats(Schedule? schedule, Map<String, DayLog> logs, Map<String, WorshipLog> worship, List<WorshipItem> tracked,
+WeekStats weekStats(Schedule? schedule, Map<String, DayLog> logs, Map<String, WorshipLog> worship, WorshipSettings settings,
         DateTime end, DateTime today) =>
     WeekStats([
       for (var i = 6; i >= 0; i--)
         dayStats(schedule, logs[dateKey(addDays(end, -i))] ?? DayLog.empty, worship[dateKey(addDays(end, -i))] ?? WorshipLog.empty,
-            tracked, addDays(end, -i), today),
+            settings, addDays(end, -i), today),
     ]);

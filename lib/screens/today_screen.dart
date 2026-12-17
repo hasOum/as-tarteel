@@ -6,6 +6,7 @@ import '../data/quran.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/schedule.dart';
 import '../models/models.dart';
+import '../models/worship.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -14,7 +15,7 @@ import '../state/prefs.dart';
 import '../widgets/prayer_prefs.dart';
 import 'help_screen.dart';
 import 'summary_screen.dart';
-import 'worship_screen.dart' show worshipItemName;
+import '../widgets/worship_common.dart' show worshipItemName;
 import 'home_shell.dart';
 import 'onboarding_screen.dart';
 import '../widgets/portion.dart';
@@ -345,7 +346,7 @@ class _TodayScreenState extends State<TodayScreen> {
     final theme = Theme.of(context);
     final items = s.worship.tracked;
     final log = s.worshipLog(s.todayKey);
-    final times = prefs.prayerTimes(s.now);
+    final times = s.prayerTimesOn(s.now);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -368,7 +369,8 @@ class _TodayScreenState extends State<TodayScreen> {
           if (items.isNotEmpty) ...[
             const SizedBox(height: 10),
             Wrap(spacing: 6, runSpacing: 6, children: [
-              for (final i in items)
+              // The prayers, adhkar and Quran here; everything else in the Worship tab.
+              for (final i in items.where((i) => const {WorshipGroup.prayers, WorshipGroup.adhkar, WorshipGroup.quran}.contains(i.group)))
                 FilterChip(
                   label: Text(worshipItemName(t, i)),
                   selected: log.has(i.id),
@@ -387,7 +389,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
   Widget _week(BuildContext context, AppLocalizations t, AppState s) {
     final theme = Theme.of(context);
-    final w = weekStats(s.schedule, s.days, s.worshipDays, s.worship.tracked, s.now, s.now);
+    final w = weekStats(s.schedule, s.days, s.worshipDays, s.worship, s.now, s.now);
     Widget n(String v, String label) => Expanded(
           child: Column(children: [
             Text(v, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: theme.colorScheme.primary)),

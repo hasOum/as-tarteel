@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../logic/weekly.dart';
+import '../logic/worship_stats.dart';
+import '../models/worship.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -21,8 +23,8 @@ class SummaryScreen extends StatelessWidget {
     final ar = isArabic(context);
     final theme = Theme.of(context);
     final tracked = s.worship.tracked;
-    final week = weekStats(s.schedule, s.days, s.worshipDays, tracked, s.now, s.now);
-    final last = weekStats(s.schedule, s.days, s.worshipDays, tracked, addDays(s.now, -7), s.now);
+    final week = weekStats(s.schedule, s.days, s.worshipDays, s.worship, s.now, s.now);
+    final last = weekStats(s.schedule, s.days, s.worshipDays, s.worship, addDays(s.now, -7), s.now);
     final wd = intl.DateFormat.E(ar ? 'ar' : 'en');
     final range = intl.DateFormat.MMMd(ar ? 'ar' : 'en');
 
@@ -100,7 +102,7 @@ class SummaryScreen extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.mosque, color: AppColors.gold),
                   title: Text(t.worshipStreak),
-                  trailing: Text(t.daysN(s.worshipStreak), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                  trailing: Text(t.daysN(WorshipStats(s.worship, s.worshipDays, s.now).streak(WorshipCategory.prayers).$1), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                 ),
               ListTile(
                 contentPadding: EdgeInsets.zero,

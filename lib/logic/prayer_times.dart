@@ -1,46 +1,30 @@
-import 'dart:convert';
 import 'dart:math' as math;
 
-/// How the times of Fajr and Isha are found: the sun's angle below the horizon, or minutes after Maghrib.
-enum PrayerMethod {
-  mwl(18, 17), // Muslim World League
-  morocco(19, 17), // Ministry of Habous and Islamic Affairs, Morocco
-  egypt(19.5, 17.5), // Egyptian General Authority of Survey
-  makkah(18.5, 0, ishaMinutes: 90), // Umm al-Qura, Makkah
-  karachi(18, 18), // University of Islamic Sciences, Karachi
-  isna(15, 15), // Islamic Society of North America
-  france(12, 12), // Muslims of France (UOIF)
-  gulf(19.5, 0, ishaMinutes: 90), // Gulf region
-  algeria(18, 17), // Ministry of Religious Affairs, Algeria
-  tunisia(18, 18); // Tunisia
+import '../models/worship.dart';
+import '../services/prayer_times.dart' as calc;
 
-  const PrayerMethod(this.fajrAngle, this.ishaAngle, {this.ishaMinutes = 0});
-  final double fajrAngle;
-  final double ishaAngle;
-  final int ishaMinutes;
+/// One day's five prayer times where the user prays (users/{uid}.worship.place, set in Settings or the Worship tab).
+class PrayerTimes {
+  const PrayerTimes(this.prayers);
+
+  /// fajr, dhuhr, asr, maghrib, isha, in local time.
+  final Map<String, DateTime> prayers;
+
+  static PrayerTimes? at(PrayerPlace? place, DateTime day) => place == null ? null : PrayerTimes(calc.prayerTimes(place, day));
+
+  /// The next prayer after [now] on this day, or null after Isha.
+  MapEntry<String, DateTime>? next(DateTime now) {
+    for (final e in prayers.entries) {
+      if (e.value.isAfter(now)) return e;
+    }
+    return null;
+  }
 }
 
-/// A place to calculate prayer times for.
-class PrayerPlace {
-  const PrayerPlace(this.name, this.lat, this.lng);
-  final String name;
-  final double lat;
-  final double lng;
-
-  String encode() => jsonEncode({'n': name, 'lat': lat, 'lng': lng});
-
-  static PrayerPlace? decode(String? s) {
-    if (s == null) return null;
-    try {
-      final m = jsonDecode(s) as Map<String, dynamic>;
-      return PrayerPlace(m['n'] as String, (m['lat'] as num).toDouble(), (m['lng'] as num).toDouble());
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Cities to pick from without sharing your location. Names: English, Arabic.
-  static const cities = <(String, String, double, double)>[
+/// Cities to pick from without sharing your location.
+class PrayerCity {
+  /// Name in English, name in Arabic, latitude, longitude.
+  static const all = <(String, String, double, double)>[
     ('Casablanca', 'الدار البيضاء', 33.5731, -7.5898),
     ('Rabat', 'الرباط', 34.0209, -6.8416),
     ('Fes', 'فاس', 34.0181, -5.0078),
@@ -91,104 +75,39 @@ class PrayerPlace {
     ('Montreal', 'مونتريال', 45.5019, -73.5674),
     ('New York', 'نيويورك', 40.7128, -74.0060),
   ];
+
+  /// The listed city within 40 km of a place, in the user's language, or null.
+  static String? near(double lat, double lng, {required bool arabic}) {
+    String? best;
+    var bestKm = 40.0;
+    for (final (en, ar, la, lo) in all) {
+      final dLat = (la - lat) * 111;
+      final dLng = (lo - lng) * 111 * math.cos(lat * math.pi / 180);
+      final km = math.sqrt(dLat * dLat + dLng * dLng);
+      if (km < bestKm) {
+        bestKm = km;
+        best = arabic ? ar : en;
+      }
+    }
+    return best;
+  }
 }
 
-/// The five prayers and sunrise of one day, in the device's local time.
-class PrayerTimes {
-  const PrayerTimes(this.fajr, this.sunrise, this.dhuhr, this.asr, this.maghrib, this.isha);
-  final DateTime fajr, sunrise, dhuhr, asr, maghrib, isha;
-
-  /// The prayers in order, keyed like the reminders and worship items.
-  Map<String, DateTime> get prayers => {'fajr': fajr, 'dhuhr': dhuhr, 'asr': asr, 'maghrib': maghrib, 'isha': isha};
-
-  /// The next prayer after [now] on this day, or null after Isha.
-  MapEntry<String, DateTime>? next(DateTime now) {
-    for (final e in prayers.entries) {
-      if (e.value.isAfter(now)) return e;
-    }
-    return null;
-  }
-
-  /// Calculates the times (the method of praytimes.org). [tzHours] defaults to the device's offset on that day.
-  static PrayerTimes calculate(DateTime day, double lat, double lng, PrayerMethod method,
-      {bool hanafiAsr = false, double? tzHours}) {
-    final tz = tzHours ?? DateTime(day.year, day.month, day.day, 12).timeZoneOffset.inMinutes / 60;
-    final jd = _julian(day.year, day.month, day.day) - lng / (15 * 24);
-
-    double midDay(double t) => _fixHour(12 - _sun(jd + t).$2);
-    double angleTime(double angle, double t, bool before) {
-      final decl = _sun(jd + t).$1;
-      final noon = midDay(t);
-      final x = (-_sin(angle) - _sin(decl) * _sin(lat)) / (_cos(decl) * _cos(lat));
-      final h = _acos(x) / 15;
-      return noon + (before ? -h : h);
-    }
-
-    double asrTime(double factor, double t) {
-      final decl = _sun(jd + t).$1;
-      final angle = -_acot(factor + _tan((lat - decl).abs()));
-      return angleTime(angle, t, false);
-    }
-
-    var fajr = angleTime(method.fajrAngle, 5 / 24, true);
-    final sunrise = angleTime(0.833, 6 / 24, true);
-    final dhuhr = midDay(12 / 24);
-    final asr = asrTime(hanafiAsr ? 2 : 1, 13 / 24);
-    final sunset = angleTime(0.833, 18 / 24, false);
-    var isha = method.ishaMinutes > 0 ? sunset + method.ishaMinutes / 60 : angleTime(method.ishaAngle, 18 / 24, false);
-
-    // Far north or south, the sun may not go deep enough: use a part of the night (angle / 60).
-    final night = 24 - (sunset - sunrise);
-    if (fajr.isNaN || sunrise - fajr > night * method.fajrAngle / 60) fajr = sunrise - night * method.fajrAngle / 60;
-    if (method.ishaMinutes == 0 && (isha.isNaN || isha - sunset > night * method.ishaAngle / 60)) {
-      isha = sunset + night * method.ishaAngle / 60;
-    }
-
-    final shift = tz - lng / 15;
-    DateTime at(double hours) {
-      final minutes = ((hours + shift) * 60).round();
-      return DateTime(day.year, day.month, day.day).add(Duration(minutes: minutes));
-    }
-
-    return PrayerTimes(at(fajr), at(sunrise), at(dhuhr), at(asr), at(sunset), at(isha));
-  }
-
-  static double _julian(int y, int m, int d) {
-    if (m <= 2) {
-      y -= 1;
-      m += 12;
-    }
-    final a = (y / 100).floor();
-    final b = 2 - a + (a / 4).floor();
-    return (365.25 * (y + 4716)).floor() + (30.6001 * (m + 1)).floor() + d + b - 1524.5;
-  }
-
-  /// The sun's declination and the equation of time at julian date [jd].
-  static (double, double) _sun(double jd) {
-    final d = jd - 2451545.0;
-    final g = _fixAngle(357.529 + 0.98560028 * d);
-    final q = _fixAngle(280.459 + 0.98564736 * d);
-    final l = _fixAngle(q + 1.915 * _sin(g) + 0.020 * _sin(2 * g));
-    final e = 23.439 - 0.00000036 * d;
-    final ra = _atan2(_cos(e) * _sin(l), _cos(l)) / 15;
-    final eqt = q / 15 - _fixHour(ra);
-    final decl = _asin(_sin(e) * _sin(l));
-    return (decl, eqt);
-  }
-
-  static const _r = math.pi / 180;
-  static double _sin(double d) => math.sin(d * _r);
-  static double _cos(double d) => math.cos(d * _r);
-  static double _tan(double d) => math.tan(d * _r);
-  static double _asin(double x) => math.asin(x) / _r;
-  static double _acos(double x) => math.acos(x) / _r;
-  static double _atan2(double y, double x) => math.atan2(y, x) / _r;
-  static double _acot(double x) => math.atan(1 / x) / _r;
-  static double _fix(double a, double b) {
-    final r = a - b * (a / b).floor();
-    return r < 0 ? r + b : r;
-  }
-
-  static double _fixAngle(double a) => _fix(a, 360);
-  static double _fixHour(double a) => _fix(a, 24);
+/// The calculation (a key of prayerMethods) usually used where a place is, so most people need not choose.
+String suggestedMethod(double lat, double lng) {
+  if (lat > 27 && lat < 36 && lng > -13.5 && lng < -1) return 'morocco';
+  if (lat > 19 && lat < 37.5 && lng >= -1 && lng < 8.6) return 'algerian';
+  if (lat > 30 && lat < 37.6 && lng >= 8.6 && lng < 11.6) return 'tunisia';
+  if (lat > 22 && lat < 31.7 && lng > 24.7 && lng < 36) return 'egyptian';
+  if (lat > 29 && lat < 33.5 && lng >= 34.9 && lng < 39.3) return 'jordan';
+  if (lat > 28.5 && lat < 30.2 && lng >= 46.5 && lng < 48.5) return 'kuwait';
+  if (lat > 24.4 && lat < 26.3 && lng >= 50.7 && lng < 51.7) return 'qatar';
+  if (lat > 22.5 && lat < 26.2 && lng >= 51.5 && lng < 56.5) return 'dubai';
+  if (lat > 16 && lat < 32 && lng > 34.5 && lng < 50.5) return 'ummAlQura';
+  if (lat > 35.8 && lat < 42.2 && lng > 25.6 && lng < 44.9) return 'turkiye';
+  if (lat > 41 && lat < 51.2 && lng > -5 && lng < 9.6) return 'france';
+  if (lat > 15 && lng < -50) return 'northAmerica';
+  if (lat > 5 && lat < 37 && lng > 60 && lng < 93) return 'karachi';
+  if (lat > -11 && lat < 7.5 && lng > 95 && lng < 120) return 'singapore';
+  return 'mwl';
 }

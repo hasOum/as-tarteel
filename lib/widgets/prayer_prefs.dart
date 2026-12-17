@@ -1,48 +1,28 @@
-import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../logic/prayer_times.dart';
+import '../models/worship.dart';
+import '../services/prayer_times.dart';
+import '../state/app_state.dart';
 import '../services/notifications.dart';
 import '../services/reminder_sync.dart';
 import '../state/prefs.dart';
 import '../theme.dart';
 import 'common.dart';
 
-String prayerMethodName(AppLocalizations t, PrayerMethod m) => switch (m) {
-      PrayerMethod.mwl => t.methodMwl,
-      PrayerMethod.morocco => t.methodMorocco,
-      PrayerMethod.egypt => t.methodEgypt,
-      PrayerMethod.makkah => t.methodMakkah,
-      PrayerMethod.karachi => t.methodKarachi,
-      PrayerMethod.isna => t.methodIsna,
-      PrayerMethod.france => t.methodFrance,
-      PrayerMethod.gulf => t.methodGulf,
-      PrayerMethod.algeria => t.methodAlgeria,
-      PrayerMethod.tunisia => t.methodTunisia,
-    };
-
-/// The calculation usually used in a city's country (by its position), so most people need not choose.
-PrayerMethod suggestedMethod(double lat, double lng) {
-  if (lat > 27 && lat < 36 && lng > -13.5 && lng < -1) return PrayerMethod.morocco;
-  if (lat > 19 && lat < 37.5 && lng >= -1 && lng < 8.6) return PrayerMethod.algeria;
-  if (lat > 30 && lat < 37.6 && lng >= 8.6 && lng < 11.6) return PrayerMethod.tunisia;
-  if (lat > 22 && lat < 31.7 && lng > 24.7 && lng < 36) return PrayerMethod.egypt;
-  if (lat > 16 && lat < 32 && lng > 34.5 && lng < 50.5) return PrayerMethod.makkah;
-  if (lat > 22 && lat < 30.5 && lng >= 50.5 && lng < 60) return PrayerMethod.gulf;
-  if (lat > 41 && lat < 51.2 && lng > -5 && lng < 9.6) return PrayerMethod.france;
-  if (lat > 15 && lng < -50) return PrayerMethod.isna;
-  if (lat > 5 && lat < 37 && lng > 60 && lng < 93) return PrayerMethod.karachi;
-  return PrayerMethod.mwl;
-}
-
 String hhmm(BuildContext context, DateTime d) => TimeOfDay.fromDateTime(d).format(context);
 
-/// Chooses where you pray: a city from the list, or this phone's location.
+/// A short name for where the user prays: the nearest listed city, or "My location".
+String placeName(AppLocalizations t, PrayerPlace p, {required bool arabic}) =>
+    PrayerCity.near(p.lat, p.lng, arabic: arabic) ?? t.myLocation;
+
+/// Chooses where you pray: a city from the list, or this phone's location. Saved with the account
+/// (the same setting as in the Worship tab).
 Future<void> pickPrayerPlace(BuildContext context) async {
   final t = AppLocalizations.of(context);
-  final prefs = context.read<Prefs>();
+  final s = context.read<AppState>();
   final ar = isArabic(context);
   final picked = await showModalBottomSheet<PrayerPlace>(
     context: context,
@@ -51,12 +31,13 @@ Future<void> pickPrayerPlace(BuildContext context) async {
     builder: (ctx) => _PlaceSheet(ar: ar),
   );
   if (picked == null) return;
-  await prefs.setPlace(picked);
-  await prefs.setPrayerMethod(suggestedMethod(picked.lat, picked.lng));
+  final old = s.worship.place;
+  await s.setPrayerPlace(PrayerPlace(picked.lat, picked.lng,
+      method: old?.method ?? suggestedMethod(picked.lat, picked.lng), hanafi: old?.hanafi ?? false));
   if (context.mounted) {
     await syncReminders(context);
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.placeSaved(picked.name))));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.placeSaved(placeName(t, picked, arabic: ar)))));
     }
   }
 }
@@ -79,21 +60,13 @@ class _PlaceSheetState extends State<_PlaceSheet> {
       _locating = true;
       _error = null;
     });
-    try {
-      var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-        throw Exception('denied');
-      }
-      final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)),
-      );
-      if (!mounted) return;
-      Navigator.pop(context, PrayerPlace(t.myLocation, double.parse(pos.latitude.toStringAsFixed(3)), double.parse(pos.longitude.toStringAsFixed(3))));
-    } catch (_) {
-      if (mounted) setState(() => _error = t.locationFailed);
-    } finally {
-      if (mounted) setState(() => _locating = false);
+    final p = await locateMe();
+    if (!mounted) return;
+    setState(() => _locating = false);
+    if (p == null) {
+      setState(() => _error = t.locationFailed);
+    } else {
+      Navigator.pop(context, p);
     }
   }
 
@@ -102,8 +75,8 @@ class _PlaceSheetState extends State<_PlaceSheet> {
     final t = AppLocalizations.of(context);
     final q = _q.trim().toLowerCase();
     final cities = [
-      for (final (en, ar, lat, lng) in PrayerPlace.cities)
-        if (q.isEmpty || en.toLowerCase().contains(q) || ar.contains(q)) PrayerPlace(widget.ar ? ar : en, lat, lng),
+      for (final (en, ar, lat, lng) in PrayerCity.all)
+        if (q.isEmpty || en.toLowerCase().contains(q) || ar.contains(q)) (widget.ar ? ar : en, PrayerPlace(lat, lng)),
     ];
     return SizedBox(
       height: MediaQuery.sizeOf(context).height * .8,
@@ -136,11 +109,11 @@ class _PlaceSheetState extends State<_PlaceSheet> {
         ),
         Expanded(
           child: ListView(children: [
-            for (final c in cities)
+            for (final (name, place) in cities)
               ListTile(
                 leading: const Icon(Icons.location_city_outlined),
-                title: Text(c.name),
-                onTap: () => Navigator.pop(context, c),
+                title: Text(name),
+                onTap: () => Navigator.pop(context, place),
               ),
           ]),
         ),
@@ -187,6 +160,11 @@ class PrayerTimesRow extends StatelessWidget {
   }
 }
 
+String _methodName(String key, bool ar) {
+  final n = prayerMethodNames[key] ?? prayerMethodNames['mwl']!;
+  return ar ? n.$2 : n.$1;
+}
+
 /// The "Prayer times" settings: place, calculation, Asr, alerts at prayer time, reminders after the prayer.
 class PrayerPrefs extends StatelessWidget {
   const PrayerPrefs({super.key});
@@ -195,8 +173,11 @@ class PrayerPrefs extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final p = context.watch<Prefs>();
+    final s = context.watch<AppState>();
+    final place = s.worship.place;
+    final ar = isArabic(context);
     final theme = Theme.of(context);
-    final times = p.prayerTimes(DateTime.now());
+    final times = s.prayerTimesOn(DateTime.now());
     Future<void> resync() => syncReminders(context, ask: true);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       ListTile(
@@ -206,7 +187,7 @@ class PrayerPrefs extends StatelessWidget {
       ListTile(
         leading: const Icon(Icons.place_outlined),
         title: Text(t.prayerPlace),
-        subtitle: Text(p.place?.name ?? t.notSet),
+        subtitle: Text(place == null ? t.notSet : placeName(t, place, arabic: ar)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => pickPrayerPlace(context),
       ),
@@ -218,31 +199,31 @@ class PrayerPrefs extends StatelessWidget {
         ListTile(
           leading: const Icon(Icons.calculate_outlined),
           title: Text(t.prayerMethod),
-          subtitle: Text(prayerMethodName(t, p.prayerMethod)),
+          subtitle: Text(_methodName(place!.method, ar)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () async {
-            final m = await showDialog<PrayerMethod>(
+            final m = await showDialog<String>(
               context: context,
               builder: (dctx) => SimpleDialog(title: Text(t.prayerMethod), children: [
-                for (final m in PrayerMethod.values)
+                for (final e in prayerMethodNames.entries)
                   ListTile(
-                    leading: Icon(m == p.prayerMethod ? Icons.radio_button_checked : Icons.radio_button_unchecked),
-                    title: Text(prayerMethodName(t, m)),
-                    onTap: () => Navigator.pop(dctx, m),
+                    leading: Icon(e.key == place.method ? Icons.radio_button_checked : Icons.radio_button_unchecked),
+                    title: Text(ar ? e.value.$2 : e.value.$1),
+                    onTap: () => Navigator.pop(dctx, e.key),
                   ),
               ]),
             );
             if (m != null) {
-              await p.setPrayerMethod(m);
+              await s.setPrayerPlace(place.copyWith(method: m));
               if (context.mounted) await resync();
             }
           },
         ),
         SwitchListTile(
           secondary: const Icon(Icons.wb_twilight),
-          value: p.hanafiAsr,
+          value: place.hanafi,
           onChanged: (v) async {
-            await p.setHanafiAsr(v);
+            await s.setPrayerPlace(place.copyWith(hanafi: v));
             if (context.mounted) await resync();
           },
           title: Text(t.hanafiAsr),

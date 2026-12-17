@@ -2,52 +2,27 @@ import 'package:as_tarteel/logic/prayer_times.dart';
 import 'package:as_tarteel/logic/schedule.dart';
 import 'package:as_tarteel/logic/smart_review.dart';
 import 'package:as_tarteel/models/models.dart';
+import 'package:as_tarteel/models/worship.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('prayer times', () {
-    void near(DateTime got, String want) {
-      final p = want.split(':').map(int.parse).toList();
-      final w = DateTime(got.year, got.month, got.day, p[0], p[1]);
-      expect(got.difference(w).inMinutes.abs(), lessThanOrEqualTo(2), reason: '$got vs $want');
-    }
-
-    final day = DateTime(2026, 12, 17);
-    test('Casablanca, Muslim World League', () {
-      final t = PrayerTimes.calculate(day, 33.5731, -7.5898, PrayerMethod.mwl, tzHours: 1);
-      for (final (got, want) in [
-        (t.fajr, '06:59'), (t.sunrise, '08:28'), (t.dhuhr, '13:27'), //
-        (t.asr, '16:06'), (t.maghrib, '18:24'), (t.isha, '19:48'),
-      ]) {
-        near(got, want);
-      }
+    test('the next prayer of the day', () {
+      final t = PrayerTimes.at(const PrayerPlace(33.5731, -7.5898, method: 'morocco'), DateTime(2026, 12, 17))!;
+      expect(t.prayers.keys, ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']);
+      expect(t.next(t.prayers['fajr']!.subtract(const Duration(minutes: 1)))!.key, 'fajr');
+      expect(t.next(t.prayers['dhuhr']!)!.key, 'asr');
+      expect(t.next(DateTime(2026, 12, 17, 23, 59)), isNull);
+      expect(PrayerTimes.at(null, DateTime(2026, 12, 17)), isNull);
     });
-    test('Makkah, Umm al-Qura (Isha 90 minutes after Maghrib)', () {
-      final t = PrayerTimes.calculate(day, 21.4225, 39.8262, PrayerMethod.makkah, tzHours: 3);
-      near(t.fajr, '05:30');
-      near(t.dhuhr, '12:17');
-      near(t.asr, '15:21');
-      near(t.maghrib, '17:42');
-      near(t.isha, '19:12');
-    });
-    test('Paris and the next prayer', () {
-      final t = PrayerTimes.calculate(day, 48.8566, 2.3522, PrayerMethod.mwl, tzHours: 1);
-      near(t.fajr, '06:43');
-      near(t.isha, '18:44');
-      expect(t.next(DateTime(2026, 12, 17, 13))!.key, 'asr');
-      expect(t.next(DateTime(2026, 12, 17, 23)), isNull);
-    });
-    test('far north in summer still gives times', () {
-      final t = PrayerTimes.calculate(DateTime(2026, 6, 21), 59.33, 18.07, PrayerMethod.mwl, tzHours: 2);
-      expect(t.fajr.isBefore(t.sunrise), isTrue);
-      expect(t.isha.isAfter(t.maghrib), isTrue);
-    });
-    test('place is saved and read back', () {
-      const p = PrayerPlace('Fes', 34.0181, -5.0078);
-      final back = PrayerPlace.decode(p.encode())!;
-      expect(back.name, 'Fes');
-      expect(back.lat, 34.0181);
-      expect(PrayerPlace.decode('nonsense'), isNull);
+    test('the usual calculation for a place, and the nearest city name', () {
+      expect(suggestedMethod(33.57, -7.59), 'morocco'); // Casablanca
+      expect(suggestedMethod(21.42, 39.83), 'ummAlQura'); // Makkah
+      expect(suggestedMethod(48.86, 2.35), 'france'); // Paris
+      expect(suggestedMethod(51.51, -0.13), 'mwl'); // London
+      expect(PrayerCity.near(34.03, -5.0, arabic: false), 'Fes');
+      expect(PrayerCity.near(34.03, -5.0, arabic: true), 'فاس');
+      expect(PrayerCity.near(0, 0, arabic: false), isNull);
     });
   });
 

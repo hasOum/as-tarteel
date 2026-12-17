@@ -956,7 +956,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wGroupPrayers => 'Prayers';
 
   @override
-  String get wGroupSunnah => 'Sunnah prayers';
+  String get wGroupSunnah => 'Sunnah and nawafil';
 
   @override
   String get wGroupFasting => 'Fasting';
@@ -965,13 +965,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wGroupAdhkar => 'Adhkar';
 
   @override
-  String get wGroupQuran => 'Quran';
+  String get wGroupQuran => 'The Quran';
 
   @override
-  String get wGroupCharity => 'Charity';
-
-  @override
-  String get wGroupCustom => 'My own';
+  String get wGroupCustom => 'Other';
 
   @override
   String get wFajr => 'Fajr';
@@ -987,9 +984,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wIsha => 'Isha';
-
-  @override
-  String get wRawatib => 'Sunnah rawatib';
 
   @override
   String get wDuha => 'Duha prayer';
@@ -1016,7 +1010,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wAdhkarAfterPrayer => 'Adhkar after the prayers';
 
   @override
-  String get wQuranReading => 'Quran reading (wird)';
+  String get wQuranReading => 'Quran reading';
 
   @override
   String get wCharity => 'Charity (sadaqah)';
@@ -1030,9 +1024,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wAddOwn => 'Add your own';
-
-  @override
-  String get wOwnHint => 'For example: visiting family, du\'a for my parents';
 
   @override
   String get wRename => 'Rename';
@@ -1056,21 +1047,224 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wBackToToday => 'Back to today';
 
   @override
-  String get wPrevDay => 'Previous day';
-
-  @override
-  String get wNextDay => 'Next day';
-
-  @override
-  String get wStreakHint =>
-      'A day counts when everything you track is ticked. Tap a day to open it.';
-
-  @override
   String get help9Title => '9. Worship';
 
   @override
   String get help9Body =>
-      'Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed.';
+      'In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress.';
+
+  @override
+  String get wGroupDaily => 'Daily worship';
+
+  @override
+  String get wQuranReadingSub => 'Your daily wird';
+
+  @override
+  String get wSunnahFajr => 'Sunnah of Fajr';
+
+  @override
+  String get wSunnahFajrSub => '2 rak\'ahs before Fajr';
+
+  @override
+  String get wSunnahDhuhrBefore => 'Sunnah before Dhuhr';
+
+  @override
+  String get wSunnahDhuhrBeforeSub => '4 rak\'ahs before Dhuhr';
+
+  @override
+  String get wSunnahDhuhrAfter => 'Sunnah after Dhuhr';
+
+  @override
+  String get wSunnahDhuhrAfterSub => '2 rak\'ahs after Dhuhr';
+
+  @override
+  String get wSunnahMaghrib => 'Sunnah of Maghrib';
+
+  @override
+  String get wSunnahMaghribSub => '2 rak\'ahs after Maghrib';
+
+  @override
+  String get wSunnahIsha => 'Sunnah of Isha';
+
+  @override
+  String get wSunnahIshaSub => '2 rak\'ahs after Isha';
+
+  @override
+  String get wQiyamSub => 'From after Isha until Fajr';
+
+  @override
+  String get wWitrSub => '1, 3, 5, 7 or 11 rak\'ahs';
+
+  @override
+  String get wDuhaSub => '2 to 8 rak\'ahs after sunrise';
+
+  @override
+  String get wFastMonday => 'Monday fast';
+
+  @override
+  String get wFastThursday => 'Thursday fast';
+
+  @override
+  String get wFastWhite => 'White days fast';
+
+  @override
+  String get wFastVoluntary => 'Voluntary fast';
+
+  @override
+  String get wOwnHint => 'For example: visiting family';
+
+  @override
+  String get wTracking => 'Tracking';
+
+  @override
+  String get wStats => 'Statistics';
+
+  @override
+  String get hijriMonths =>
+      'Muharram,Safar,Rabi\' al-awwal,Rabi\' al-thani,Jumada al-ula,Jumada al-akhirah,Rajab,Sha\'ban,Ramadan,Shawwal,Dhu al-Qa\'dah,Dhu al-Hijjah';
+
+  @override
+  String get wPrevWeek => 'Previous week';
+
+  @override
+  String get wNextWeek => 'Next week';
+
+  @override
+  String get wShowTimes => 'Show prayer times';
+
+  @override
+  String get wLocationFailed =>
+      'Couldn\'t get your location. Allow location for this app, then try again.';
+
+  @override
+  String get wPrayerTimes => 'Prayer times';
+
+  @override
+  String get wPrayerTimesHint =>
+      'Calculated on your phone from your approximate location (about 1 km).';
+
+  @override
+  String get wUpdateLocation => 'Update my location';
+
+  @override
+  String get wMethod => 'Calculation method';
+
+  @override
+  String get wHanafiAsr => 'Hanafi Asr (later)';
+
+  @override
+  String get wHideTimes => 'Don\'t show prayer times';
+
+  @override
+  String get wHowCounted => 'How the day\'s completion is counted';
+
+  @override
+  String get wWeightsHint =>
+      'Each section\'s share of the day. Sections you don\'t track are left out, and fasting counts only on Mondays, Thursdays and the white days (or when you fast).';
+
+  @override
+  String get wEdit => 'Edit';
+
+  @override
+  String get wReset => 'Reset';
+
+  @override
+  String get wExcuse => 'Excuse (period)';
+
+  @override
+  String get wExcuseSub => 'Pauses the prayers, sunnah prayers and fasting';
+
+  @override
+  String wExcuseSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get wExcused => 'Excused';
+
+  @override
+  String get wStatsNote =>
+      'These statistics only count what you record in the app. Days with nothing ticked are left out of the averages.';
+
+  @override
+  String get wAverage => 'Overall average';
+
+  @override
+  String get wAverageSub => 'Daily completion, last 30 days';
+
+  @override
+  String get wBestStreak => 'Best streak';
+
+  @override
+  String get wBestStreakSub => 'Days in a row with all five prayers';
+
+  @override
+  String get wCurrentStreak => 'Current streak';
+
+  @override
+  String get wCurrentStreakSub => 'Days in a row with all five prayers';
+
+  @override
+  String get wSectionStreaks => 'Streaks by section';
+
+  @override
+  String get wSectionStreaksSub => 'Days in a row with the whole section done';
+
+  @override
+  String get wCurrent => 'Current';
+
+  @override
+  String get wBest => 'Best';
+
+  @override
+  String get wBestDay => 'Best day';
+
+  @override
+  String wBestDaySub(int pct) {
+    return '$pct% on average';
+  }
+
+  @override
+  String get wVsLastWeek => 'Compared with last week';
+
+  @override
+  String get wDailyTrend => 'Daily completion';
+
+  @override
+  String get wDailyTrendSub => 'Last 14 days';
+
+  @override
+  String get wEachPrayer => 'Each prayer';
+
+  @override
+  String get wLast7 => 'Share of the last 7 days';
+
+  @override
+  String get wFastShareSub => 'Sunnah fasting days you fasted, last 30 days';
+
+  @override
+  String get wPrayerGrid => 'Prayers, last 2 weeks';
+
+  @override
+  String get wPrayerGridSub =>
+      'Each circle is a day. Its colour is how many of the five prayers you ticked.';
+
+  @override
+  String get wNotRecorded => 'Not recorded';
+
+  @override
+  String get wNoData => 'Nothing recorded yet';
+
+  @override
+  String wDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get appearance => 'Light or dark';
@@ -1107,36 +1301,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranTextSize => 'Quran text size';
-
-  @override
-  String get methodMwl => 'Muslim World League';
-
-  @override
-  String get methodMorocco => 'Morocco (Ministry of Habous)';
-
-  @override
-  String get methodEgypt => 'Egypt';
-
-  @override
-  String get methodMakkah => 'Umm al-Qura, Makkah';
-
-  @override
-  String get methodKarachi => 'Karachi';
-
-  @override
-  String get methodIsna => 'North America (ISNA)';
-
-  @override
-  String get methodFrance => 'France (UOIF)';
-
-  @override
-  String get methodGulf => 'Gulf region';
-
-  @override
-  String get methodAlgeria => 'Algeria';
-
-  @override
-  String get methodTunisia => 'Tunisia';
 
   @override
   String placeSaved(String name) {
@@ -1272,7 +1436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planStreak => 'Hifz and review';
 
   @override
-  String get worshipStreak => 'Worship';
+  String get worshipStreak => 'All five prayers';
 
   @override
   String daysN(int n) {
