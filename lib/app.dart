@@ -8,7 +8,9 @@ import 'l10n/gen/app_localizations.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_shell.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'state/app_state.dart';
+import 'state/prefs.dart';
 import 'theme.dart';
 
 class AsTarteelApp extends StatelessWidget {
@@ -17,13 +19,15 @@ class AsTarteelApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = context.watch<LocaleState>().locale;
+    final prefs = context.watch<Prefs>();
     return MaterialApp(
       title: 'As Tarteel',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
-      locale: locale,
+      themeMode: prefs.themeMode,
+      builder: applyTextPrefs,
+      locale: prefs.locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -34,6 +38,17 @@ class AsTarteelApp extends StatelessWidget {
       home: firebaseReady ? const _AuthGate() : const NotConfiguredScreen(),
     );
   }
+}
+
+/// Applies the text size and bold text chosen in Settings on top of the phone's own.
+Widget applyTextPrefs(BuildContext context, Widget? child) {
+  final prefs = context.watch<Prefs>();
+  final mq = MediaQuery.of(context);
+  final scale = mq.textScaler.scale(16) / 16 * prefs.textScale;
+  return MediaQuery(
+    data: mq.copyWith(textScaler: TextScaler.linear(scale.clamp(0.8, 2.2)), boldText: mq.boldText || prefs.boldText),
+    child: child ?? const SizedBox.shrink(),
+  );
 }
 
 class _AuthGate extends StatelessWidget {
@@ -64,7 +79,7 @@ class _PlanGate extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.watch<AppState>();
     if (!s.loaded) return const _Loading();
-    if (s.plan == null) return const OnboardingScreen();
+    if (s.plan == null) return context.watch<Prefs>().welcomed ? const OnboardingScreen() : const WelcomeScreen();
     return const HomeShell();
   }
 }

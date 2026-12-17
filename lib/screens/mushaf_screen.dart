@@ -10,6 +10,7 @@ import '../data/quran.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../services/quran_text.dart';
 import '../state/app_state.dart';
+import '../state/prefs.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/tajweed.dart';
@@ -307,7 +308,7 @@ class _PageViewState extends State<_PageView> {
               blocks.add(Text.rich(
                 TextSpan(children: spans),
                 textAlign: TextAlign.justify,
-                style: TextStyle(fontFamily: font, fontSize: 23, height: 2.0, color: ink),
+                style: TextStyle(fontFamily: font, fontSize: context.watch<Prefs>().quranScale * 23, height: 2.0, color: ink),
               ));
               spans = [];
             }
@@ -358,7 +359,7 @@ extension on _PageViewState {
           blocks.add(Text.rich(
             TextSpan(children: spans),
             textAlign: TextAlign.justify,
-            style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 23, height: 2.15, color: ink),
+            style: TextStyle(fontFamily: 'AmiriQuran', fontSize: context.watch<Prefs>().quranScale * 23, height: 2.15, color: ink),
           ));
           spans = [];
         }
@@ -415,7 +416,7 @@ class _SurahHeader extends StatelessWidget {
             color: AppColors.gold.withValues(alpha: .08),
           ),
           child: Text('سورة ${Quran.surahName(surah, arabic: true)}',
-              textAlign: TextAlign.center, style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 21, color: ink, height: 1.8)),
+              textAlign: TextAlign.center, style: TextStyle(fontFamily: 'AmiriQuran', fontSize: context.watch<Prefs>().quranScale * 21, color: ink, height: 1.8)),
         ),
         if (basmala)
           Padding(
@@ -423,7 +424,7 @@ class _SurahHeader extends StatelessWidget {
             child: Text(
               riwayah == Riwayah.hafs ? _hafsBasmala : _plainBasmala,
               textAlign: TextAlign.center,
-              style: TextStyle(fontFamily: riwayah == Riwayah.hafs ? 'KFGQPCHafs' : 'AmiriQuran', fontSize: 22, color: ink, height: 2),
+              style: TextStyle(fontFamily: riwayah == Riwayah.hafs ? 'KFGQPCHafs' : 'AmiriQuran', fontSize: context.watch<Prefs>().quranScale * 22, color: ink, height: 2),
             ),
           ),
       ]),

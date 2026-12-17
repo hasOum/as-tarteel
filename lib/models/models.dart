@@ -240,7 +240,20 @@ class Reminder {
     Reminder('asr', 16, 45, true),
     Reminder('maghrib', 18, 40, true),
     Reminder('night', 22, 0, true),
+    Reminder('adhkarMorning', 7, 0, false),
+    Reminder('adhkarEvening', 17, 30, false),
+    Reminder('wird', 21, 0, false),
   ];
+
+  /// The hifz reminders, which can follow the prayer times.
+  static const prayerIds = {'fajr', 'dhuhr', 'asr', 'maghrib'};
+
+  /// The user's reminders, plus any reminder added to the app since they were saved (off).
+  static List<Reminder> withDefaults(List<Reminder> saved) => [
+        ...saved,
+        for (final d in defaults)
+          if (!saved.any((r) => r.id == d.id)) d.copyWith(enabled: d.enabled && saved.isEmpty),
+      ];
 }
 
 // ---------- dates (local calendar days) ----------

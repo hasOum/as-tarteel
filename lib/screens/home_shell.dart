@@ -10,6 +10,7 @@ import 'settings_screen.dart';
 import 'today_screen.dart';
 import 'worship_screen.dart';
 import 'help_screen.dart';
+import '../services/home_widget_sync.dart';
 import '../services/reminder_sync.dart';
 
 class HomeShell extends StatefulWidget {
@@ -45,6 +46,14 @@ class _HomeShellState extends State<HomeShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) syncReminders(context, ask: true);
     });
+    HomeWidgetSync.init();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Keep the home screen widget up to date with every change.
+    HomeWidgetSync.update(context.watch<AppState>(), AppLocalizations.of(context));
   }
 
   @override
@@ -55,6 +64,12 @@ class _HomeShellState extends State<HomeShell> {
       appBar: AppBar(
         title: Text(titles[_tab], style: const TextStyle(fontWeight: FontWeight.w700)),
         actions: [
+          if (context.watch<AppState>().syncing)
+            IconButton(
+              tooltip: t.notSyncedYet,
+              icon: const Icon(Icons.cloud_upload_outlined),
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.notSyncedYetLong))),
+            ),
           IconButton(
             tooltip: t.howItWorks,
             icon: const Icon(Icons.help_outline),

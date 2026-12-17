@@ -20,6 +20,7 @@ class HelpScreen extends StatelessWidget {
       (Icons.menu_book, t.help7Title, t.help7Body),
       (Icons.notifications_outlined, t.help8Title, t.help8Body),
       (Icons.mosque, t.help9Title, t.help9Body),
+      (Icons.tune, t.help10Title, t.help10Body),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(t.howItWorks)),

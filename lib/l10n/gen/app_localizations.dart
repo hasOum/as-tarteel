@@ -2296,6 +2296,522 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, =1{1 day} other{{n} days}}'**
   String wDays(int n);
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Light or dark'**
+  String get appearance;
+
+  /// No description provided for @themeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get themeAuto;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @textSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSize;
+
+  /// No description provided for @sizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get sizeSmall;
+
+  /// No description provided for @sizeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get sizeNormal;
+
+  /// No description provided for @sizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get sizeLarge;
+
+  /// No description provided for @sizeLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get sizeLarger;
+
+  /// No description provided for @sizeLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest'**
+  String get sizeLargest;
+
+  /// No description provided for @boldText.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold text'**
+  String get boldText;
+
+  /// No description provided for @quranTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran text size'**
+  String get quranTextSize;
+
+  /// No description provided for @placeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times set for {name}'**
+  String placeSaved(String name);
+
+  /// No description provided for @myLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get myLocation;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location isn\'t available. Allow location for As Tarteel, or choose your city below.'**
+  String get locationFailed;
+
+  /// No description provided for @prayerPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you pray'**
+  String get prayerPlace;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
+
+  /// No description provided for @searchCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a city'**
+  String get searchCity;
+
+  /// No description provided for @prayerTimesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get prayerTimesTitle;
+
+  /// No description provided for @prayerTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the home page, with alerts if you want them. Your location stays on this phone.'**
+  String get prayerTimesHint;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @prayerMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation'**
+  String get prayerMethod;
+
+  /// No description provided for @hanafiAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'Later Asr (Hanafi)'**
+  String get hanafiAsr;
+
+  /// No description provided for @prayerAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert at each prayer time'**
+  String get prayerAlerts;
+
+  /// No description provided for @prayerAlertsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification when it\'s time to pray.'**
+  String get prayerAlertsHint;
+
+  /// No description provided for @followPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hifz reminders after the prayer'**
+  String get followPrayers;
+
+  /// No description provided for @followPrayersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The Fajr, Dhuhr, Asr and Maghrib reminders come {n} minutes after the prayer, every day.'**
+  String followPrayersHint(int n);
+
+  /// No description provided for @minutesN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String minutesN(int n);
+
+  /// No description provided for @prayerAlertsWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer alerts need the Android app. On iPhone, the times show on the home page.'**
+  String get prayerAlertsWeb;
+
+  /// No description provided for @prayerTimesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated times. Check them against your local mosque and choose another calculation if needed.'**
+  String get prayerTimesNote;
+
+  /// No description provided for @remAdhkarMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning adhkar'**
+  String get remAdhkarMorning;
+
+  /// No description provided for @remAdhkarEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening adhkar'**
+  String get remAdhkarEvening;
+
+  /// No description provided for @remWird.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily wird'**
+  String get remWird;
+
+  /// No description provided for @remBodyAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Open As Tarteel to tick them.'**
+  String get remBodyAdhkar;
+
+  /// No description provided for @remBodyWird.
+  ///
+  /// In en, this message translates to:
+  /// **'Read your daily portion and tick it in As Tarteel.'**
+  String get remBodyWird;
+
+  /// No description provided for @prayerAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for {name}'**
+  String prayerAlertTitle(String name);
+
+  /// No description provided for @prayerAlertBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick it in As Tarteel once you\'ve prayed.'**
+  String get prayerAlertBody;
+
+  /// No description provided for @widgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'As Tarteel · Today'**
+  String get widgetTitle;
+
+  /// No description provided for @widgetNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today'**
+  String get widgetNoTasks;
+
+  /// No description provided for @widgetWorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Worship: {done} of {total}'**
+  String widgetWorship(int done, int total);
+
+  /// No description provided for @widgetOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to see today'**
+  String get widgetOpenApp;
+
+  /// No description provided for @weeklySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary'**
+  String get weeklySummary;
+
+  /// No description provided for @sameAsLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'same as last week'**
+  String get sameAsLastWeek;
+
+  /// No description provided for @moreThanLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{diff} vs last week'**
+  String moreThanLastWeek(String diff);
+
+  /// No description provided for @lessThanLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{diff} vs last week'**
+  String lessThanLastWeek(String diff);
+
+  /// No description provided for @statMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages memorized'**
+  String get statMemorized;
+
+  /// No description provided for @statReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages reviewed'**
+  String get statReviewed;
+
+  /// No description provided for @statWorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Worship done'**
+  String get statWorship;
+
+  /// No description provided for @streaksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks'**
+  String get streaksTitle;
+
+  /// No description provided for @planStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Hifz and review'**
+  String get planStreak;
+
+  /// No description provided for @worshipStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'All five prayers'**
+  String get worshipStreak;
+
+  /// No description provided for @daysN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String daysN(int n);
+
+  /// No description provided for @planDaysThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Full days of your plan (7 days)'**
+  String get planDaysThisWeek;
+
+  /// No description provided for @suggestedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested review'**
+  String get suggestedTitle;
+
+  /// No description provided for @suggestedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.'**
+  String get suggestedHint;
+
+  /// No description provided for @suggestedSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra pages a day, picked by how strong each page is and when you last reviewed it.'**
+  String get suggestedSetting;
+
+  /// No description provided for @reasonRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get reasonRed;
+
+  /// No description provided for @reasonYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs work'**
+  String get reasonYellow;
+
+  /// No description provided for @reasonGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get reasonGreen;
+
+  /// No description provided for @reasonNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not coloured yet'**
+  String get reasonNone;
+
+  /// No description provided for @reasonNever.
+  ///
+  /// In en, this message translates to:
+  /// **'no review recorded'**
+  String get reasonNever;
+
+  /// No description provided for @reasonDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{reviewed yesterday} other{last reviewed {n} days ago}}'**
+  String reasonDays(int n);
+
+  /// No description provided for @howStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'How strong is page {page}?'**
+  String howStrong(int page);
+
+  /// No description provided for @worshipToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers and worship today'**
+  String get worshipToday;
+
+  /// No description provided for @setCityForTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your city for prayer times'**
+  String get setCityForTimes;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeek;
+
+  /// No description provided for @notSyncedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone'**
+  String get notSyncedYet;
+
+  /// No description provided for @notSyncedYetLong.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Your ticks are saved on this phone and will sync when you\'re back online.'**
+  String get notSyncedYetLong;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @addWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the widget to your home screen'**
+  String get addWidget;
+
+  /// No description provided for @addWidgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See today\'s progress and tick your prayers without opening the app.'**
+  String get addWidgetHint;
+
+  /// No description provided for @addWidgetManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold your home screen, choose Widgets, then As Tarteel.'**
+  String get addWidgetManual;
+
+  /// No description provided for @afterPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes after the prayer'**
+  String afterPrayer(int n);
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and reading'**
+  String get welcomeStep1;
+
+  /// No description provided for @welcomeStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the app comfortable to read. You can change this any time in Settings.'**
+  String get welcomeStep1Hint;
+
+  /// No description provided for @welcomeStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'What to track'**
+  String get welcomeStep2;
+
+  /// No description provided for @welcomeStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the worship you want to tick each day.'**
+  String get welcomeStep2Hint;
+
+  /// No description provided for @welcomeStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get welcomeStep3;
+
+  /// No description provided for @welcomeStep3Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: set your city to see prayer times and get alerts.'**
+  String get welcomeStep3Hint;
+
+  /// No description provided for @welcomeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: my hifz plan'**
+  String get welcomeNext;
+
+  /// No description provided for @welcomeRemindersPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminders for hifz and review are on. Change them in Settings.'**
+  String get welcomeRemindersPhone;
+
+  /// No description provided for @welcomeRemindersWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone, add daily reminders to your Calendar from Settings.'**
+  String get welcomeRemindersWeb;
+
+  /// No description provided for @welcomeTrackLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add your own items later in the Worship tab.'**
+  String get welcomeTrackLater;
+
+  /// No description provided for @help10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'10. Preferences, prayer times and your week'**
+  String get help10Title;
+
+  /// No description provided for @help10Body.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.'**
+  String get help10Body;
 }
 
 class _AppLocalizationsDelegate

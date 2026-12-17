@@ -23,6 +23,26 @@ final prayerMethods = <String, adhan.CalculationParameters Function()>{
   'singapore': adhan.CalculationMethodParameters.singapore,
 };
 
+/// Names of the calculation methods (English, Arabic).
+const prayerMethodNames = <String, (String, String)>{
+  'mwl': ('Muslim World League', 'رابطة العالم الإسلامي'),
+  'morocco': ('Morocco (Habous)', 'المغرب (وزارة الأوقاف)'),
+  'algerian': ('Algeria', 'الجزائر'),
+  'tunisia': ('Tunisia', 'تونس'),
+  'egyptian': ('Egypt', 'مصر'),
+  'ummAlQura': ('Umm al-Qura, Makkah', 'أم القرى، مكة'),
+  'dubai': ('UAE', 'الإمارات'),
+  'kuwait': ('Kuwait', 'الكويت'),
+  'qatar': ('Qatar', 'قطر'),
+  'jordan': ('Jordan', 'الأردن'),
+  'turkiye': ('Türkiye (Diyanet)', 'تركيا'),
+  'karachi': ('Karachi', 'كراتشي'),
+  'france': ('France (UOIF)', 'فرنسا'),
+  'northAmerica': ('North America (ISNA)', 'أمريكا الشمالية'),
+  'moonsighting': ('Moonsighting Committee (UK, North America)', 'لجنة رؤية الهلال'),
+  'singapore': ('Singapore, Malaysia', 'سنغافورة وماليزيا'),
+};
+
 /// The five prayer times of [date] at [p], in local time (fajr, dhuhr, asr, maghrib, isha).
 Map<String, DateTime> prayerTimes(PrayerPlace p, DateTime date) {
   final params = (prayerMethods[p.method] ?? adhan.CalculationMethodParameters.muslimWorldLeague)();

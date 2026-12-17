@@ -9,25 +9,6 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/worship_common.dart';
 
-/// Names of the calculation methods (English, Arabic).
-const _methodNames = <String, (String, String)>{
-  'mwl': ('Muslim World League', 'رابطة العالم الإسلامي'),
-  'morocco': ('Morocco (Habous)', 'المغرب (وزارة الأوقاف)'),
-  'algerian': ('Algeria', 'الجزائر'),
-  'tunisia': ('Tunisia', 'تونس'),
-  'egyptian': ('Egypt', 'مصر'),
-  'ummAlQura': ('Umm al-Qura, Makkah', 'أم القرى، مكة'),
-  'dubai': ('UAE', 'الإمارات'),
-  'kuwait': ('Kuwait', 'الكويت'),
-  'qatar': ('Qatar', 'قطر'),
-  'jordan': ('Jordan', 'الأردن'),
-  'turkiye': ('Türkiye (Diyanet)', 'تركيا'),
-  'karachi': ('Karachi', 'كراتشي'),
-  'france': ('France (UOIF)', 'فرنسا'),
-  'northAmerica': ('North America (ISNA)', 'أمريكا الشمالية'),
-  'moonsighting': ('Moonsighting Committee (UK, North America)', 'لجنة رؤية الهلال'),
-  'singapore': ('Singapore, Malaysia', 'سنغافورة وماليزيا'),
-};
 
 /// Choose which items to track, add or remove your own, and set prayer times.
 class WorshipChooseScreen extends StatefulWidget {
@@ -142,11 +123,11 @@ class _WorshipChooseScreenState extends State<WorshipChooseScreen> {
                   const SizedBox(height: 8),
                   if (w.place != null) ...[
                     DropdownButtonFormField<String>(
-                      initialValue: _methodNames.containsKey(w.place!.method) ? w.place!.method : 'mwl',
+                      initialValue: prayerMethodNames.containsKey(w.place!.method) ? w.place!.method : 'mwl',
                       isExpanded: true,
                       decoration: InputDecoration(labelText: t.wMethod),
                       items: [
-                        for (final e in _methodNames.entries)
+                        for (final e in prayerMethodNames.entries)
                           DropdownMenuItem(
                             value: e.key,
                             child: Text(ar ? e.value.$2 : e.value.$1, overflow: TextOverflow.ellipsis),
