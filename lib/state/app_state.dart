@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/quran.dart';
 import '../logic/schedule.dart';
 import '../models/models.dart';
+import '../models/worship.dart';
 import '../services/repo.dart';
 
 /// The chosen language, kept on the device (works before sign-in too).
@@ -43,6 +44,10 @@ class AppState extends ChangeNotifier {
         days = {...days, ...d};
         notifyListeners();
       }, onError: _onError),
+      this.repo.worshipDays().listen((d) {
+        worshipDays = {...worshipDays, ...d};
+        notifyListeners();
+      }, onError: _onError),
     ];
     this.repo.saveProfile(name, email);
   }
@@ -58,6 +63,8 @@ class AppState extends ChangeNotifier {
   Map<String, PageState> _pages = {};
   Map<String, DayLog> days = {};
   List<Reminder> reminders = Reminder.defaults;
+  WorshipSettings worship = WorshipSettings.defaults;
+  Map<String, WorshipLog> worshipDays = {};
   Map<String, dynamic> _userData = {};
   bool _userLoaded = false;
   bool _pagesLoaded = false;
@@ -80,6 +87,8 @@ class AppState extends ChangeNotifier {
     _userData = data ?? {};
     final p = _userData['plan'];
     _setPlanLocal(p is Map ? Plan.fromMap(Map<String, dynamic>.from(p)) : null);
+    final w = _userData['worship'];
+    worship = WorshipSettings.fromMap(w is Map ? Map<String, dynamic>.from(w) : null);
     final r = _userData['reminders'];
     if (r is List && r.isNotEmpty) {
       reminders = r.map((e) => Reminder.fromMap(Map<String, dynamic>.from(e as Map))).toList();
@@ -192,6 +201,37 @@ class AppState extends ChangeNotifier {
     _userData = {..._userData, 'reciter_${riwayahCode(r)}': id};
     notifyListeners();
     await repo.saveReciter('reciter_${riwayahCode(r)}', id);
+  }
+
+  // ---------- worship ----------
+  WorshipLog worshipLog(String key) => worshipDays[key] ?? WorshipLog.empty;
+
+  Future<void> setWorshipTick(String key, String id, bool v) async {
+    final d = worshipLog(key).set(id, v);
+    worshipDays = {...worshipDays, key: d};
+    notifyListeners();
+    await repo.saveWorshipDay(key, d);
+  }
+
+  Future<void> setWorship(WorshipSettings w) async {
+    worship = w;
+    _userData = {..._userData, 'worship': w.toMap()};
+    notifyListeners();
+    await repo.saveWorship(w);
+  }
+
+  /// Days in a row (ending today, or yesterday if today isn't finished yet) with every tracked item ticked.
+  int get worshipStreak {
+    final items = worship.tracked;
+    if (items.isEmpty) return 0;
+    bool full(DateTime d) => worshipLog(dateKey(d)).count(items) == items.length;
+    var d = full(now) ? now : addDays(now, -1);
+    var n = 0;
+    while (n < 90 && full(d)) {
+      n++;
+      d = addDays(d, -1);
+    }
+    return n;
   }
 
   @override

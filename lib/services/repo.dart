@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/models.dart';
+import '../models/worship.dart';
 
 /// What the app needs from storage. [Repo] is Firestore; tests and previews can use another.
 abstract class DataRepo {
@@ -13,6 +14,9 @@ abstract class DataRepo {
   Future<void> saveProfile(String? name, String? email);
   Future<void> savePage(String id, PageState s);
   Future<void> saveDay(String key, DayLog d);
+  Stream<Map<String, WorshipLog>> worshipDays();
+  Future<void> saveWorship(WorshipSettings w);
+  Future<void> saveWorshipDay(String key, WorshipLog d);
   Future<void> deleteAll();
 }
 
@@ -21,6 +25,7 @@ abstract class DataRepo {
 /// users/{uid}                 plan, reminders, reciter
 /// users/{uid}/pages/{id}      colour, done, note (id: page for Hafs, w+page for Warsh)
 /// users/{uid}/days/{yyyy-mm-dd} 9-then-30 counts and review ticks
+/// users/{uid}/worship/{yyyy-mm-dd} worship items ticked that day (what to track: users/{uid}.worship)
 class Repo implements DataRepo {
   Repo(this.uid);
   final String uid;
@@ -29,6 +34,7 @@ class Repo implements DataRepo {
   DocumentReference<Map<String, dynamic>> get _user => _db.collection('users').doc(uid);
   CollectionReference<Map<String, dynamic>> get _pages => _user.collection('pages');
   CollectionReference<Map<String, dynamic>> get _days => _user.collection('days');
+  CollectionReference<Map<String, dynamic>> get _worship => _user.collection('worship');
 
   @override
   Stream<Map<String, dynamic>?> userDoc() => _user.snapshots().map((s) => s.data());
@@ -48,6 +54,21 @@ class Repo implements DataRepo {
         .map((q) => {for (final d in q.docs) d.id: DayLog.fromMap(d.data())});
   }
 
+  /// The last 90 days of worship ticks.
+  @override
+  Stream<Map<String, WorshipLog>> worshipDays() {
+    final from = dateKey(DateTime.now().subtract(const Duration(days: 90)));
+    return _worship
+        .where(FieldPath.documentId, isGreaterThanOrEqualTo: from)
+        .snapshots()
+        .map((q) => {for (final d in q.docs) d.id: WorshipLog.fromMap(d.data())});
+  }
+
+  @override
+  Future<void> saveWorship(WorshipSettings w) => _user.set({'worship': w.toMap()}, SetOptions(merge: true));
+  @override
+  Future<void> saveWorshipDay(String key, WorshipLog d) => _worship.doc(key).set(d.toMap());
+
   @override
   Future<void> savePlan(Plan plan) => _user.set({'plan': plan.toMap()}, SetOptions(merge: true));
   @override
@@ -66,7 +87,7 @@ class Repo implements DataRepo {
   /// Deletes every document of this user (used before deleting the account).
   @override
   Future<void> deleteAll() async {
-    for (final col in [_pages, _days]) {
+    for (final col in [_pages, _days, _worship]) {
       final q = await col.get();
       for (var i = 0; i < q.docs.length; i += 400) {
         final batch = _db.batch();
