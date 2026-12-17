@@ -1708,6 +1708,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On iPhone, web pages can\'t send notifications. Tap a reminder below, then \"Add All\": it becomes a daily alert in your Calendar. Times are rounded to 5 minutes.'**
   String get calendarHint;
+
+  /// No description provided for @worship.
+  ///
+  /// In en, this message translates to:
+  /// **'Worship'**
+  String get worship;
+
+  /// No description provided for @wGroupPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers'**
+  String get wGroupPrayers;
+
+  /// No description provided for @wGroupSunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah prayers'**
+  String get wGroupSunnah;
+
+  /// No description provided for @wGroupFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting'**
+  String get wGroupFasting;
+
+  /// No description provided for @wGroupAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar'**
+  String get wGroupAdhkar;
+
+  /// No description provided for @wGroupQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get wGroupQuran;
+
+  /// No description provided for @wGroupCharity.
+  ///
+  /// In en, this message translates to:
+  /// **'Charity'**
+  String get wGroupCharity;
+
+  /// No description provided for @wGroupCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'My own'**
+  String get wGroupCustom;
+
+  /// No description provided for @wFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr'**
+  String get wFajr;
+
+  /// No description provided for @wDhuhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr'**
+  String get wDhuhr;
+
+  /// No description provided for @wAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr'**
+  String get wAsr;
+
+  /// No description provided for @wMaghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib'**
+  String get wMaghrib;
+
+  /// No description provided for @wIsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha'**
+  String get wIsha;
+
+  /// No description provided for @wRawatib.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah rawatib'**
+  String get wRawatib;
+
+  /// No description provided for @wDuha.
+  ///
+  /// In en, this message translates to:
+  /// **'Duha prayer'**
+  String get wDuha;
+
+  /// No description provided for @wQiyam.
+  ///
+  /// In en, this message translates to:
+  /// **'Night prayer (qiyam)'**
+  String get wQiyam;
+
+  /// No description provided for @wWitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Witr'**
+  String get wWitr;
+
+  /// No description provided for @wFast.
+  ///
+  /// In en, this message translates to:
+  /// **'I fasted today'**
+  String get wFast;
+
+  /// No description provided for @wAdhkarMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning adhkar'**
+  String get wAdhkarMorning;
+
+  /// No description provided for @wAdhkarEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening adhkar'**
+  String get wAdhkarEvening;
+
+  /// No description provided for @wAdhkarSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar before sleep'**
+  String get wAdhkarSleep;
+
+  /// No description provided for @wAdhkarAfterPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar after the prayers'**
+  String get wAdhkarAfterPrayer;
+
+  /// No description provided for @wQuranReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran reading (wird)'**
+  String get wQuranReading;
+
+  /// No description provided for @wCharity.
+  ///
+  /// In en, this message translates to:
+  /// **'Charity (sadaqah)'**
+  String get wCharity;
+
+  /// No description provided for @wChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to track'**
+  String get wChoose;
+
+  /// No description provided for @wChooseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on what you want to tick each day. Add your own at the bottom. Your past ticks are kept.'**
+  String get wChooseHint;
+
+  /// No description provided for @wAddOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own'**
+  String get wAddOwn;
+
+  /// No description provided for @wOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: visiting family, du\'a for my parents'**
+  String get wOwnHint;
+
+  /// No description provided for @wRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get wRename;
+
+  /// No description provided for @wDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\" from your list?'**
+  String wDeleteConfirm(String name);
+
+  /// No description provided for @wNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not tracking anything yet. Choose what to tick each day.'**
+  String get wNothing;
+
+  /// No description provided for @wAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything ticked today, alhamdulillah.'**
+  String get wAllDone;
+
+  /// No description provided for @wPastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re ticking a past day.'**
+  String get wPastDay;
+
+  /// No description provided for @wBackToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to today'**
+  String get wBackToToday;
+
+  /// No description provided for @wPrevDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get wPrevDay;
+
+  /// No description provided for @wNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get wNextDay;
+
+  /// No description provided for @wStreakHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A day counts when everything you track is ticked. Tap a day to open it.'**
+  String get wStreakHint;
+
+  /// No description provided for @help9Title.
+  ///
+  /// In en, this message translates to:
+  /// **'9. Worship'**
+  String get help9Title;
+
+  /// No description provided for @help9Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed.'**
+  String get help9Body;
 }
 
 class _AppLocalizationsDelegate

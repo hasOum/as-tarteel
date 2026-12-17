@@ -499,5 +499,51 @@
   "help8Title": "8. Reminders",
   "help8Body": "In the Android app, reminders arrive after each prayer at the times you set in Settings. On iPhone (web version), go to Settings and add each reminder to your iPhone Calendar.",
   "calendarTitle": "Add reminders to your iPhone Calendar",
-  "calendarHint": "On iPhone, web pages can't send notifications. Tap a reminder below, then \"Add All\": it becomes a daily alert in your Calendar. Times are rounded to 5 minutes."
+  "calendarHint": "On iPhone, web pages can't send notifications. Tap a reminder below, then \"Add All\": it becomes a daily alert in your Calendar. Times are rounded to 5 minutes.",
+  "worship": "Worship",
+  "wGroupPrayers": "Prayers",
+  "wGroupSunnah": "Sunnah prayers",
+  "wGroupFasting": "Fasting",
+  "wGroupAdhkar": "Adhkar",
+  "wGroupQuran": "Quran",
+  "wGroupCharity": "Charity",
+  "wGroupCustom": "My own",
+  "wFajr": "Fajr",
+  "wDhuhr": "Dhuhr",
+  "wAsr": "Asr",
+  "wMaghrib": "Maghrib",
+  "wIsha": "Isha",
+  "wRawatib": "Sunnah rawatib",
+  "wDuha": "Duha prayer",
+  "wQiyam": "Night prayer (qiyam)",
+  "wWitr": "Witr",
+  "wFast": "I fasted today",
+  "wAdhkarMorning": "Morning adhkar",
+  "wAdhkarEvening": "Evening adhkar",
+  "wAdhkarSleep": "Adhkar before sleep",
+  "wAdhkarAfterPrayer": "Adhkar after the prayers",
+  "wQuranReading": "Quran reading (wird)",
+  "wCharity": "Charity (sadaqah)",
+  "wChoose": "Choose what to track",
+  "wChooseHint": "Turn on what you want to tick each day. Add your own at the bottom. Your past ticks are kept.",
+  "wAddOwn": "Add your own",
+  "wOwnHint": "For example: visiting family, du'a for my parents",
+  "wRename": "Rename",
+  "wDeleteConfirm": "Delete \"{name}\" from your list?",
+  "@wDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wNothing": "You're not tracking anything yet. Choose what to tick each day.",
+  "wAllDone": "Everything ticked today, alhamdulillah.",
+  "wPastDay": "You're ticking a past day.",
+  "wBackToToday": "Back to today",
+  "wPrevDay": "Previous day",
+  "wNextDay": "Next day",
+  "wStreakHint": "A day counts when everything you track is ticked. Tap a day to open it.",
+  "help9Title": "9. Worship",
+  "help9Body": "Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed."
 }

@@ -948,4 +948,127 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get calendarHint =>
       'On iPhone, web pages can\'t send notifications. Tap a reminder below, then \"Add All\": it becomes a daily alert in your Calendar. Times are rounded to 5 minutes.';
+
+  @override
+  String get worship => 'Worship';
+
+  @override
+  String get wGroupPrayers => 'Prayers';
+
+  @override
+  String get wGroupSunnah => 'Sunnah prayers';
+
+  @override
+  String get wGroupFasting => 'Fasting';
+
+  @override
+  String get wGroupAdhkar => 'Adhkar';
+
+  @override
+  String get wGroupQuran => 'Quran';
+
+  @override
+  String get wGroupCharity => 'Charity';
+
+  @override
+  String get wGroupCustom => 'My own';
+
+  @override
+  String get wFajr => 'Fajr';
+
+  @override
+  String get wDhuhr => 'Dhuhr';
+
+  @override
+  String get wAsr => 'Asr';
+
+  @override
+  String get wMaghrib => 'Maghrib';
+
+  @override
+  String get wIsha => 'Isha';
+
+  @override
+  String get wRawatib => 'Sunnah rawatib';
+
+  @override
+  String get wDuha => 'Duha prayer';
+
+  @override
+  String get wQiyam => 'Night prayer (qiyam)';
+
+  @override
+  String get wWitr => 'Witr';
+
+  @override
+  String get wFast => 'I fasted today';
+
+  @override
+  String get wAdhkarMorning => 'Morning adhkar';
+
+  @override
+  String get wAdhkarEvening => 'Evening adhkar';
+
+  @override
+  String get wAdhkarSleep => 'Adhkar before sleep';
+
+  @override
+  String get wAdhkarAfterPrayer => 'Adhkar after the prayers';
+
+  @override
+  String get wQuranReading => 'Quran reading (wird)';
+
+  @override
+  String get wCharity => 'Charity (sadaqah)';
+
+  @override
+  String get wChoose => 'Choose what to track';
+
+  @override
+  String get wChooseHint =>
+      'Turn on what you want to tick each day. Add your own at the bottom. Your past ticks are kept.';
+
+  @override
+  String get wAddOwn => 'Add your own';
+
+  @override
+  String get wOwnHint => 'For example: visiting family, du\'a for my parents';
+
+  @override
+  String get wRename => 'Rename';
+
+  @override
+  String wDeleteConfirm(String name) {
+    return 'Delete \"$name\" from your list?';
+  }
+
+  @override
+  String get wNothing =>
+      'You\'re not tracking anything yet. Choose what to tick each day.';
+
+  @override
+  String get wAllDone => 'Everything ticked today, alhamdulillah.';
+
+  @override
+  String get wPastDay => 'You\'re ticking a past day.';
+
+  @override
+  String get wBackToToday => 'Back to today';
+
+  @override
+  String get wPrevDay => 'Previous day';
+
+  @override
+  String get wNextDay => 'Next day';
+
+  @override
+  String get wStreakHint =>
+      'A day counts when everything you track is ticked. Tap a day to open it.';
+
+  @override
+  String get help9Title => '9. Worship';
+
+  @override
+  String get help9Body =>
+      'Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed.';
 }

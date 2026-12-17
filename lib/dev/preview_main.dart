@@ -11,6 +11,7 @@ import '../data/quran.dart';
 import '../logic/schedule.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
+import '../models/worship.dart';
 import '../screens/home_shell.dart';
 import '../screens/onboarding_screen.dart';
 import '../services/repo.dart';
@@ -18,13 +19,15 @@ import '../state/app_state.dart';
 import '../theme.dart';
 
 class MemoryRepo implements DataRepo {
-  MemoryRepo({Plan? plan, Map<int, PageState>? pages, Map<String, DayLog>? days})
+  MemoryRepo({Plan? plan, Map<int, PageState>? pages, Map<String, DayLog>? days, Map<String, WorshipLog>? worship})
       : _user = plan == null ? null : {'plan': plan.toMap()},
         _pages = pages ?? {},
-        _days = days ?? {};
+        _days = days ?? {},
+        _worship = worship ?? {};
   Map<String, dynamic>? _user;
   final Map<int, PageState> _pages;
   final Map<String, DayLog> _days;
+  final Map<String, WorshipLog> _worship;
 
   @override
   Stream<Map<String, dynamic>?> userDoc() => Stream.value(_user);
@@ -44,6 +47,12 @@ class MemoryRepo implements DataRepo {
   Future<void> savePage(String id, PageState s) async => _pages[int.tryParse(id) ?? 0] = s;
   @override
   Future<void> saveDay(String key, DayLog d) async => _days[key] = d;
+  @override
+  Stream<Map<String, WorshipLog>> worshipDays() => Stream.value(_worship);
+  @override
+  Future<void> saveWorship(WorshipSettings w) async => _user = {...?_user, 'worship': w.toMap()};
+  @override
+  Future<void> saveWorshipDay(String key, WorshipLog d) async => _worship[key] = d;
   @override
   Future<void> deleteAll() async {}
 }
@@ -70,11 +79,17 @@ void main() {
   }
   final t = sched.days[9];
   days[t.key] = DayLog(items: {for (final p in t.newPages) p: const PageCount(counts: {'l': 3, 'r': 3, 'c': 2, 'dh': 4})}, minor: true);
+  // Sample worship ticks for the last week.
+  final worship = <String, WorshipLog>{
+    for (var i = 1; i <= 6; i++)
+      dateKey(addDays(now, -i)): WorshipLog({'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'adhkarMorning', if (i.isEven) 'adhkarEvening', if (i != 3) 'quranReading', if (i == 1 || i == 4) 'fast'}),
+    dateKey(now): const WorshipLog({'fajr', 'dhuhr', 'adhkarMorning'}),
+  };
   final state = AppState(
     uid: 'preview',
     name: 'Yassmine',
     email: 'preview@example.com',
-    repo: MemoryRepo(plan: onboarding ? null : plan, pages: pages, days: days),
+    repo: MemoryRepo(plan: onboarding ? null : plan, pages: pages, days: days, worship: worship),
   );
   runApp(ChangeNotifierProvider<LocaleState>(
     create: (_) => LocaleState()..set(lang),

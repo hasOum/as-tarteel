@@ -953,4 +953,126 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get calendarHint =>
       'على الآيفون لا تستطيع صفحات الويب إرسال الإشعارات. اضغط على تذكير بالأسفل ثم «إضافة الكل»: يصير تنبيهًا يوميًّا في تقويمك. تُقرَّب الأوقات إلى 5 دقائق.';
+
+  @override
+  String get worship => 'العبادات';
+
+  @override
+  String get wGroupPrayers => 'الصلوات';
+
+  @override
+  String get wGroupSunnah => 'السنن والنوافل';
+
+  @override
+  String get wGroupFasting => 'الصيام';
+
+  @override
+  String get wGroupAdhkar => 'الأذكار';
+
+  @override
+  String get wGroupQuran => 'القرآن';
+
+  @override
+  String get wGroupCharity => 'الصدقة';
+
+  @override
+  String get wGroupCustom => 'عباداتي الخاصة';
+
+  @override
+  String get wFajr => 'الفجر';
+
+  @override
+  String get wDhuhr => 'الظهر';
+
+  @override
+  String get wAsr => 'العصر';
+
+  @override
+  String get wMaghrib => 'المغرب';
+
+  @override
+  String get wIsha => 'العشاء';
+
+  @override
+  String get wRawatib => 'السنن الرواتب';
+
+  @override
+  String get wDuha => 'صلاة الضحى';
+
+  @override
+  String get wQiyam => 'قيام الليل';
+
+  @override
+  String get wWitr => 'الوتر';
+
+  @override
+  String get wFast => 'صمتُ اليوم';
+
+  @override
+  String get wAdhkarMorning => 'أذكار الصباح';
+
+  @override
+  String get wAdhkarEvening => 'أذكار المساء';
+
+  @override
+  String get wAdhkarSleep => 'أذكار النوم';
+
+  @override
+  String get wAdhkarAfterPrayer => 'الأذكار بعد الصلوات';
+
+  @override
+  String get wQuranReading => 'وِرد القراءة';
+
+  @override
+  String get wCharity => 'الصدقة';
+
+  @override
+  String get wChoose => 'اختر ما تتابعه';
+
+  @override
+  String get wChooseHint =>
+      'فعّل ما تريد أن تؤشّر عليه كل يوم، وأضف عباداتك الخاصة في الأسفل. يبقى ما أشّرت عليه سابقًا محفوظًا.';
+
+  @override
+  String get wAddOwn => 'أضف عبادة';
+
+  @override
+  String get wOwnHint => 'مثال: صلة الرحم، الدعاء للوالدين';
+
+  @override
+  String get wRename => 'إعادة التسمية';
+
+  @override
+  String wDeleteConfirm(String name) {
+    return 'هل تحذف «$name» من قائمتك؟';
+  }
+
+  @override
+  String get wNothing => 'لا تتابع شيئًا بعد. اختر ما تؤشّر عليه كل يوم.';
+
+  @override
+  String get wAllDone => 'أتممت كل شيء اليوم، الحمد لله.';
+
+  @override
+  String get wPastDay => 'تؤشّر على يوم مضى.';
+
+  @override
+  String get wBackToToday => 'العودة إلى اليوم';
+
+  @override
+  String get wPrevDay => 'اليوم السابق';
+
+  @override
+  String get wNextDay => 'اليوم التالي';
+
+  @override
+  String get wStreakHint =>
+      'يُحسب اليوم إذا أشّرت على كل ما تتابعه. اضغط على يوم لفتحه.';
+
+  @override
+  String get help9Title => '9. العبادات';
+
+  @override
+  String get help9Body =>
+      'أشّر على صلواتك وصيامك وأذكارك ووِرد القراءة والصدقة كل يوم في تبويب العبادات. اختر ما تتابعه بالزر في الأعلى، وأضف عباداتك الخاصة. استعمل الأسهم أو اضغط على يوم من الأسبوع لتؤشّر على يوم فاتك.';
 }
