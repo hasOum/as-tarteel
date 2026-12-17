@@ -9,7 +9,16 @@ import os
 import sys
 
 out, app_url = sys.argv[1], sys.argv[2]
-ids = {"fajr": "remFajr", "dhuhr": "remDhuhr", "asr": "remAsr", "maghrib": "remMaghrib", "night": "remNight"}
+ids = {
+    "fajr": ("remFajr", "remBody"),
+    "dhuhr": ("remDhuhr", "remBody"),
+    "asr": ("remAsr", "remBody"),
+    "maghrib": ("remMaghrib", "remBody"),
+    "night": ("remNight", "remBody"),
+    "adhkarMorning": ("remAdhkarMorning", "remBodyAdhkar"),
+    "adhkarEvening": ("remAdhkarEvening", "remBodyAdhkar"),
+    "wird": ("remWird", "remBodyWird"),
+}
 
 
 def esc(s):
@@ -19,11 +28,10 @@ def esc(s):
 count = 0
 for lang in ("en", "ar"):
     arb = json.load(open(f"lib/l10n/app_{lang}.arb", encoding="utf-8"))
-    body = arb["remBody"]
     folder = os.path.join(out, "cal", lang)
     os.makedirs(folder, exist_ok=True)
-    for rid, key in ids.items():
-        title = arb[key]
+    for rid, (key, body_key) in ids.items():
+        title, body = arb[key], arb[body_key]
         for m in range(0, 24 * 60, 5):
             hhmm = f"{m // 60:02d}{m % 60:02d}"
             lines = [

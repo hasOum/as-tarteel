@@ -1075,4 +1075,347 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get help9Body =>
       'أشّر على صلواتك وصيامك وأذكارك ووِرد القراءة والصدقة كل يوم في تبويب العبادات. اختر ما تتابعه بالزر في الأعلى، وأضف عباداتك الخاصة. استعمل الأسهم أو اضغط على يوم من الأسبوع لتؤشّر على يوم فاتك.';
+
+  @override
+  String get appearance => 'فاتح أو داكن';
+
+  @override
+  String get themeAuto => 'تلقائي';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get textSize => 'حجم الخط';
+
+  @override
+  String get sizeSmall => 'صغير';
+
+  @override
+  String get sizeNormal => 'عادي';
+
+  @override
+  String get sizeLarge => 'كبير';
+
+  @override
+  String get sizeLarger => 'أكبر';
+
+  @override
+  String get sizeLargest => 'الأكبر';
+
+  @override
+  String get boldText => 'خط عريض';
+
+  @override
+  String get quranTextSize => 'حجم خط المصحف';
+
+  @override
+  String get methodMwl => 'رابطة العالم الإسلامي';
+
+  @override
+  String get methodMorocco => 'المغرب (وزارة الأوقاف)';
+
+  @override
+  String get methodEgypt => 'الهيئة المصرية العامة للمساحة';
+
+  @override
+  String get methodMakkah => 'أم القرى، مكة المكرمة';
+
+  @override
+  String get methodKarachi => 'جامعة العلوم الإسلامية، كراتشي';
+
+  @override
+  String get methodIsna => 'أمريكا الشمالية (ISNA)';
+
+  @override
+  String get methodFrance => 'فرنسا (اتحاد المنظمات الإسلامية)';
+
+  @override
+  String get methodGulf => 'منطقة الخليج';
+
+  @override
+  String get methodAlgeria => 'الجزائر';
+
+  @override
+  String get methodTunisia => 'تونس';
+
+  @override
+  String placeSaved(String name) {
+    return 'تم ضبط مواقيت الصلاة لـ$name';
+  }
+
+  @override
+  String get myLocation => 'موقعي';
+
+  @override
+  String get locationFailed =>
+      'موقعك غير متاح. اسمح للترتيل بالوصول إلى الموقع، أو اختر مدينتك من القائمة.';
+
+  @override
+  String get prayerPlace => 'مكان الصلاة';
+
+  @override
+  String get useMyLocation => 'استعمل موقعي';
+
+  @override
+  String get searchCity => 'ابحث عن مدينة';
+
+  @override
+  String get prayerTimesTitle => 'مواقيت الصلاة';
+
+  @override
+  String get prayerTimesHint =>
+      'تظهر في الصفحة الرئيسية، مع تنبيهات إن شئت. موقعك يبقى على هذا الهاتف.';
+
+  @override
+  String get notSet => 'غير محدد';
+
+  @override
+  String get prayerMethod => 'طريقة الحساب';
+
+  @override
+  String get hanafiAsr => 'العصر المتأخر (الحنفي)';
+
+  @override
+  String get prayerAlerts => 'تنبيه عند كل صلاة';
+
+  @override
+  String get prayerAlertsHint => 'إشعار عند دخول وقت الصلاة.';
+
+  @override
+  String get followPrayers => 'تذكيرات الحفظ بعد الصلاة';
+
+  @override
+  String followPrayersHint(int n) {
+    return 'تأتي تذكيرات الفجر والظهر والعصر والمغرب بعد الصلاة بـ$n دقيقة كل يوم.';
+  }
+
+  @override
+  String minutesN(int n) {
+    return '$n د';
+  }
+
+  @override
+  String get prayerAlertsWeb =>
+      'تنبيهات الصلاة تحتاج تطبيق أندرويد. على الآيفون تظهر المواقيت في الصفحة الرئيسية.';
+
+  @override
+  String get prayerTimesNote =>
+      'مواقيت محسوبة. قارنها بمسجدك واختر طريقة حساب أخرى إن لزم.';
+
+  @override
+  String get remAdhkarMorning => 'أذكار الصباح';
+
+  @override
+  String get remAdhkarEvening => 'أذكار المساء';
+
+  @override
+  String get remWird => 'وِردك اليومي';
+
+  @override
+  String get remBodyAdhkar => 'افتح الترتيل لتؤشّر عليها.';
+
+  @override
+  String get remBodyWird => 'اقرأ وِردك اليومي وأشّر عليه في الترتيل.';
+
+  @override
+  String prayerAlertTitle(String name) {
+    return 'حان وقت $name';
+  }
+
+  @override
+  String get prayerAlertBody => 'أشّر عليها في الترتيل بعد أن تصلّي.';
+
+  @override
+  String get widgetTitle => 'الترتيل · اليوم';
+
+  @override
+  String get widgetNoTasks => 'لا شيء مقرّر اليوم';
+
+  @override
+  String widgetWorship(int done, int total) {
+    return 'العبادات: $done من $total';
+  }
+
+  @override
+  String get widgetOpenApp => 'افتح التطبيق لترى اليوم';
+
+  @override
+  String get weeklySummary => 'ملخص الأسبوع';
+
+  @override
+  String get sameAsLastWeek => 'مثل الأسبوع الماضي';
+
+  @override
+  String moreThanLastWeek(String diff) {
+    return '$diff عن الأسبوع الماضي';
+  }
+
+  @override
+  String lessThanLastWeek(String diff) {
+    return '$diff عن الأسبوع الماضي';
+  }
+
+  @override
+  String get statMemorized => 'صفحات حُفظت';
+
+  @override
+  String get statReviewed => 'صفحات رُوجعت';
+
+  @override
+  String get statWorship => 'العبادات المنجزة';
+
+  @override
+  String get streaksTitle => 'الأيام المتتالية';
+
+  @override
+  String get planStreak => 'الحفظ والمراجعة';
+
+  @override
+  String get worshipStreak => 'العبادات';
+
+  @override
+  String daysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يومًا',
+      few: '$n أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planDaysThisWeek => 'أيام الخطة المكتملة (7 أيام)';
+
+  @override
+  String get suggestedTitle => 'مراجعة مقترحة';
+
+  @override
+  String get suggestedHint =>
+      'اختيرت لك: الصفحات الضعيفة أولًا، ثم التي لم تُراجع منذ مدة. اضغط على اللون لتحدّد قوة الصفحة.';
+
+  @override
+  String get suggestedSetting =>
+      'صفحات إضافية كل يوم، تُختار حسب قوة كل صفحة وآخر مرة راجعتها.';
+
+  @override
+  String get reasonRed => 'ضعيفة';
+
+  @override
+  String get reasonYellow => 'تحتاج تثبيتًا';
+
+  @override
+  String get reasonGreen => 'قوية';
+
+  @override
+  String get reasonNone => 'لم تُلوَّن بعد';
+
+  @override
+  String get reasonNever => 'لا مراجعة مسجّلة';
+
+  @override
+  String reasonDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'آخر مراجعة قبل $n يومًا',
+      few: 'آخر مراجعة قبل $n أيام',
+      two: 'آخر مراجعة قبل يومين',
+      one: 'رُوجعت أمس',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String howStrong(int page) {
+    return 'ما مدى قوة الصفحة $page؟';
+  }
+
+  @override
+  String get worshipToday => 'الصلوات والعبادات اليوم';
+
+  @override
+  String get setCityForTimes => 'حدّد مدينتك لمواقيت الصلاة';
+
+  @override
+  String get thisWeek => 'هذا الأسبوع';
+
+  @override
+  String get notSyncedYet => 'محفوظ على هذا الهاتف';
+
+  @override
+  String get notSyncedYetLong =>
+      'أنت غير متصل. ما أشّرت عليه محفوظ على هذا الهاتف وسيُزامَن عند عودة الإنترنت.';
+
+  @override
+  String get off => 'متوقف';
+
+  @override
+  String get addWidget => 'أضف الأداة إلى الشاشة الرئيسية';
+
+  @override
+  String get addWidgetHint =>
+      'شاهد تقدّم اليوم وأشّر على صلواتك دون فتح التطبيق.';
+
+  @override
+  String get addWidgetManual =>
+      'اضغط مطولًا على الشاشة الرئيسية، واختر الأدوات (Widgets)، ثم الترتيل.';
+
+  @override
+  String afterPrayer(int n) {
+    return 'بعد الصلاة بـ$n دقيقة';
+  }
+
+  @override
+  String get welcomeTitle => 'مرحبًا';
+
+  @override
+  String get welcomeStep1 => 'اللغة والقراءة';
+
+  @override
+  String get welcomeStep1Hint =>
+      'اجعل التطبيق مريحًا للقراءة. يمكنك تغيير ذلك متى شئت من الإعدادات.';
+
+  @override
+  String get welcomeStep2 => 'ما تريد متابعته';
+
+  @override
+  String get welcomeStep2Hint =>
+      'اختر العبادات التي تريد التأشير عليها كل يوم.';
+
+  @override
+  String get welcomeStep3 => 'مواقيت الصلاة';
+
+  @override
+  String get welcomeStep3Hint =>
+      'اختياري: حدّد مدينتك لترى مواقيت الصلاة وتصلك التنبيهات.';
+
+  @override
+  String get welcomeNext => 'التالي: خطة الحفظ';
+
+  @override
+  String get welcomeRemindersPhone =>
+      'تذكيرات الحفظ والمراجعة اليومية مفعّلة. غيّرها من الإعدادات.';
+
+  @override
+  String get welcomeRemindersWeb =>
+      'على الآيفون، أضف تذكيرات يومية إلى التقويم من الإعدادات.';
+
+  @override
+  String get welcomeTrackLater =>
+      'يمكنك إضافة عباداتك الخاصة لاحقًا في تبويب العبادات.';
+
+  @override
+  String get help10Title => '10. التفضيلات ومواقيت الصلاة وأسبوعك';
+
+  @override
+  String get help10Body =>
+      'في الإعدادات: الوضع الفاتح أو الداكن، حجم الخط وحجم خط المصحف، مواقيت الصلاة لمدينتك (مع تنبيهات على أندرويد)، وعدد الصفحات الإضافية المقترحة كل يوم. تعرض الصفحة الرئيسية صلوات اليوم وعباداته والمراجعة المقترحة وملخص الأسبوع. كل شيء يعمل دون إنترنت ويُزامَن لاحقًا. على أندرويد، أضف أداة الشاشة الرئيسية لتؤشّر على صلواتك دون فتح التطبيق.';
 }

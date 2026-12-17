@@ -1,34 +1,13 @@
 import 'dart:async';
-import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/quran.dart';
 import '../logic/schedule.dart';
+import '../logic/smart_review.dart';
 import '../models/models.dart';
 import '../models/worship.dart';
 import '../services/repo.dart';
-
-/// The chosen language, kept on the device (works before sign-in too).
-class LocaleState extends ChangeNotifier {
-  Locale? _locale;
-  Locale? get locale => _locale;
-
-  Future<void> load() async {
-    final p = await SharedPreferences.getInstance();
-    final c = p.getString('locale');
-    if (c != null) _locale = Locale(c);
-    notifyListeners();
-  }
-
-  Future<void> set(String code) async {
-    _locale = Locale(code);
-    notifyListeners();
-    final p = await SharedPreferences.getInstance();
-    await p.setString('locale', code);
-  }
-}
 
 /// Everything about the signed-in user's progress, kept in sync with Firestore.
 class AppState extends ChangeNotifier {
@@ -49,7 +28,7 @@ class AppState extends ChangeNotifier {
         notifyListeners();
       }, onError: _onError),
     ];
-    this.repo.saveProfile(name, email);
+    _save(() => this.repo.saveProfile(name, email));
   }
 
   final String uid;
@@ -71,6 +50,32 @@ class AppState extends ChangeNotifier {
   String? error;
 
   bool get loaded => _userLoaded && _pagesLoaded;
+
+  /// Changes saved on this device that the server hasn't confirmed after a few seconds (for example while offline).
+  int _slowWrites = 0;
+  bool get syncing => _slowWrites > 0;
+
+  /// Saves in the background: the change is already shown, and Firestore keeps it on the device
+  /// until it reaches the server, so the app never waits for the network.
+  Future<void> _save(Future<void> Function() write) {
+    var slow = false;
+    final timer = Timer(const Duration(seconds: 3), () {
+      if (_disposed) return;
+      slow = true;
+      _slowWrites++;
+      notifyListeners();
+    });
+    Future<void>(write).catchError((Object e) {
+      error = '$e';
+    }).whenComplete(() {
+      timer.cancel();
+      if (slow && !_disposed) {
+        _slowWrites--;
+        notifyListeners();
+      }
+    });
+    return Future.value();
+  }
   Plan? get plan => _plan;
   Schedule? get schedule => _schedule;
   Riwayah get riwayah => _plan?.riwayah ?? Riwayah.hafs;
@@ -91,7 +96,8 @@ class AppState extends ChangeNotifier {
     worship = WorshipSettings.fromMap(w is Map ? Map<String, dynamic>.from(w) : null);
     final r = _userData['reminders'];
     if (r is List && r.isNotEmpty) {
-      reminders = r.map((e) => Reminder.fromMap(Map<String, dynamic>.from(e as Map))).toList();
+      final saved = r.map((e) => Reminder.fromMap(Map<String, dynamic>.from(e as Map))).toList();
+      reminders = Reminder.withDefaults(saved);
     }
     notifyListeners();
   }
@@ -122,24 +128,69 @@ class AppState extends ChangeNotifier {
           if (page(p).weak) p,
       ];
 
+  /// Pages already memorized: the review portion and the new pages marked done.
+  List<int> get knownPages => [
+        ...?_plan?.reviewPages,
+        for (final p in _plan?.newPages ?? const <int>[])
+          if (page(p).done) p,
+      ];
+
+  /// Pages the app suggests strengthening today (see [suggestReview]), chosen from the days before today
+  /// so that ticking one keeps it in the list.
+  List<ReviewSuggestion> suggestions(int count) {
+    final sched = _schedule;
+    final day = today;
+    if (sched == null || day == null || count <= 0) return const [];
+    final states = {for (var p = 1; p <= 604; p++) p: page(p)};
+    final before = {...days}..remove(todayKey);
+    final seen = lastReviewed(sched, before, states)..removeWhere((_, d) => !d.isBefore(dayOnly(now)));
+    return suggestReview(
+      known: knownPages,
+      pages: states,
+      seen: seen,
+      today: now,
+      skip: {...day.newPages, ...day.minor, ...day.major, ...day.weekPages},
+      count: count,
+    );
+  }
+
+  /// Ticks a suggested page as reviewed today (or unticks it).
+  Future<void> setReviewed(int p, bool v) {
+    final d = todayLog;
+    final items = {...d.items};
+    if (v) {
+      items[p] = (items[p] ?? const PageCount()).withOk(true);
+    } else {
+      final c = items[p];
+      if (c != null && c.total == 0) {
+        items.remove(p);
+      } else if (c != null) {
+        items[p] = c.withOk(false);
+      }
+    }
+    return setLog(todayKey, d.copyWith(items: items));
+  }
+
+  bool reviewedToday(int p) => todayLog.items[p]?.ok ?? false;
+
   // ---------- writes (optimistic: update locally, then save) ----------
   Future<void> setPlan(Plan p) async {
     _setPlanLocal(p);
     notifyListeners();
-    await repo.savePlan(p);
+    await _save(() => repo.savePlan(p));
   }
 
   Future<void> setPage(int p, PageState s) async {
     final id = pageId(riwayah, p);
     _pages = {..._pages, id: s};
     notifyListeners();
-    await repo.savePage(id, s);
+    await _save(() => repo.savePage(id, s));
   }
 
   Future<void> setLog(String key, DayLog d) async {
     days = {...days, key: d};
     notifyListeners();
-    await repo.saveDay(key, d);
+    await _save(() => repo.saveDay(key, d));
   }
 
   Future<void> setCount(String key, int p, String step, int value) {
@@ -194,13 +245,13 @@ class AppState extends ChangeNotifier {
   Future<void> setReminders(List<Reminder> r) async {
     reminders = r;
     notifyListeners();
-    await repo.saveReminders(r);
+    await _save(() => repo.saveReminders(r));
   }
 
   Future<void> setReciter(Riwayah r, String id) async {
     _userData = {..._userData, 'reciter_${riwayahCode(r)}': id};
     notifyListeners();
-    await repo.saveReciter('reciter_${riwayahCode(r)}', id);
+    await _save(() => repo.saveReciter('reciter_${riwayahCode(r)}', id));
   }
 
   // ---------- worship ----------
@@ -210,14 +261,14 @@ class AppState extends ChangeNotifier {
     final d = worshipLog(key).set(id, v);
     worshipDays = {...worshipDays, key: d};
     notifyListeners();
-    await repo.saveWorshipDay(key, d);
+    await _save(() => repo.saveWorshipDay(key, d));
   }
 
   Future<void> setWorship(WorshipSettings w) async {
     worship = w;
     _userData = {..._userData, 'worship': w.toMap()};
     notifyListeners();
-    await repo.saveWorship(w);
+    await _save(() => repo.saveWorship(w));
   }
 
   /// Days in a row (ending today, or yesterday if today isn't finished yet) with every tracked item ticked.
@@ -234,8 +285,11 @@ class AppState extends ChangeNotifier {
     return n;
   }
 
+  bool _disposed = false;
+
   @override
   void dispose() {
+    _disposed = true;
     for (final s in _subs) {
       s.cancel();
     }

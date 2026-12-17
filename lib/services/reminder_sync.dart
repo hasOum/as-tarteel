@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../logic/prayer_times.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
+import '../state/prefs.dart';
 import 'notifications.dart';
 
 Map<String, String> reminderTitles(AppLocalizations t) => {
@@ -12,16 +14,67 @@ Map<String, String> reminderTitles(AppLocalizations t) => {
       'asr': t.remAsr,
       'maghrib': t.remMaghrib,
       'night': t.remNight,
+      'adhkarMorning': t.remAdhkarMorning,
+      'adhkarEvening': t.remAdhkarEvening,
+      'wird': t.remWird,
     };
 
+Map<String, String> prayerNames(AppLocalizations t) =>
+    {'fajr': t.wFajr, 'dhuhr': t.wDhuhr, 'asr': t.wAsr, 'maghrib': t.wMaghrib, 'isha': t.wIsha};
+
+/// How many days of prayer-time alerts are scheduled ahead (they are renewed each time the app opens).
+const prayerDaysAhead = 6;
+
+/// Every notification to schedule: the reminders (at their own time, or after the prayer when they
+/// follow the prayer times) and, if turned on, an alert at each prayer time.
+List<PlannedNote> plannedNotes(AppLocalizations t, List<Reminder> reminders, Prefs prefs, DateTime now) {
+  final titles = reminderTitles(t);
+  final names = prayerNames(t);
+  final notes = <PlannedNote>[];
+  final days = [
+    for (var i = 0; i < prayerDaysAhead; i++) prefs.prayerTimes(DateTime(now.year, now.month, now.day + i)),
+  ].whereType<PrayerTimes>().toList();
+  final follow = prefs.followPrayers && days.isNotEmpty;
+
+  String body(String id) => switch (id) {
+        'adhkarMorning' || 'adhkarEvening' => t.remBodyAdhkar,
+        'wird' => t.remBodyWird,
+        _ => t.remBody,
+      };
+
+  for (var i = 0; i < reminders.length; i++) {
+    final r = reminders[i];
+    if (!r.enabled) continue;
+    final title = titles[r.id] ?? t.appTitle;
+    if (follow && Reminder.prayerIds.contains(r.id)) {
+      for (var d = 0; d < days.length; d++) {
+        final at = days[d].prayers[r.id]!.add(Duration(minutes: prefs.followOffset));
+        notes.add(PlannedNote.once(1000 + d * 20 + i, title, body(r.id), at));
+      }
+    } else {
+      notes.add(PlannedNote.daily(100 + i, title, body(r.id), r.hour, r.minute));
+    }
+  }
+  if (prefs.prayerAlerts) {
+    for (var d = 0; d < days.length; d++) {
+      var k = 0;
+      for (final e in days[d].prayers.entries) {
+        notes.add(PlannedNote.once(2000 + d * 20 + k++, t.prayerAlertTitle(names[e.key]!), t.prayerAlertBody, e.value));
+      }
+    }
+  }
+  return notes;
+}
+
 /// Schedules the user's reminders on this phone. Called when the app opens and whenever
-/// reminders change. Returns false if notifications aren't allowed.
+/// reminders or prayer settings change. Returns false if notifications aren't allowed.
 Future<bool> syncReminders(BuildContext context, {bool ask = false, List<Reminder>? reminders}) async {
   if (!Notifications.supported) return false;
   final t = AppLocalizations.of(context);
+  final prefs = context.read<Prefs>();
   final r = reminders ?? context.read<AppState>().reminders;
   var ok = true;
-  if (ask && r.any((e) => e.enabled)) ok = await Notifications.requestPermission();
-  await Notifications.schedule(r, reminderTitles(t), t.remBody);
+  if (ask && (r.any((e) => e.enabled) || prefs.prayerAlerts)) ok = await Notifications.requestPermission();
+  await Notifications.schedule(plannedNotes(t, r, prefs, DateTime.now()));
   return ok;
 }

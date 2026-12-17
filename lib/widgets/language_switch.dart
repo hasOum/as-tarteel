@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../state/app_state.dart';
+import '../state/prefs.dart';
 
 /// EN | ع toggle.
 class LanguageSwitch extends StatelessWidget {
@@ -26,7 +26,7 @@ class LanguageSwitch extends StatelessWidget {
         side: BorderSide(color: fg.withValues(alpha: .6)),
         visualDensity: VisualDensity.compact,
       ),
-      onSelectionChanged: (s) => context.read<LocaleState>().set(s.first),
+      onSelectionChanged: (s) => context.read<Prefs>().setLanguage(s.first),
     );
   }
 }

@@ -9,7 +9,12 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../logic/weekly.dart';
+import '../state/prefs.dart';
+import '../widgets/prayer_prefs.dart';
 import 'help_screen.dart';
+import 'summary_screen.dart';
+import 'worship_screen.dart' show worshipItemName;
 import 'home_shell.dart';
 import 'onboarding_screen.dart';
 import '../widgets/portion.dart';
@@ -22,7 +27,6 @@ class TodayScreen extends StatefulWidget {
 
 class _TodayScreenState extends State<TodayScreen> {
   int? _newActive;
-  int? _weakActive;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,7 @@ class _TodayScreenState extends State<TodayScreen> {
     final done = tasks.where((e) => e.$2).length;
     final status = day.status(log, s.now);
     final before = day.index < 0;
-    final weak = s.weakPages.where((p) => !day.newPages.contains(p)).take(3).toList();
+    final prefs = context.watch<Prefs>();
 
     return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
       // ---------- header ----------
@@ -174,39 +178,15 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
         ),
 
-      // ---------- weak pages (optional) ----------
-      if (weak.isNotEmpty && !before)
-        Builder(builder: (_) {
-          final active = weak.contains(_weakActive) ? _weakActive! : weak.first;
-          return Card(
-            child: ExpansionTile(
-              shape: const Border(),
-              leading: const Icon(Icons.fitness_center, color: AppColors.yellow),
-              title: Text(t.strengthen, style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(t.strengthenHint),
-              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              children: [
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Wrap(spacing: 8, children: [
-                    for (final p in weak)
-                      ChoiceChip(
-                        label: Text(t.pageN(p)),
-                        selected: p == active,
-                        selectedColor: AppColors.of(s.page(p).color).withValues(alpha: .35),
-                        onSelected: (_) => setState(() => _weakActive = p),
-                      ),
-                  ]),
-                ),
-                const SizedBox(height: 8),
-                PageCounter(dayKey: s.todayKey, page: active),
-              ],
-            ),
-          );
-        }),
+      // ---------- suggested review (chosen by strength) ----------
+      if (!before && prefs.suggestCount > 0) _suggestions(context, t, s, prefs.suggestCount, ar),
+
+      // ---------- worship and prayer times ----------
+      _worship(context, t, s, prefs),
 
       // ---------- streak ----------
       _streak(context, t, s, ar),
+      _week(context, t, s),
 
       // ---------- my muraja'ah and my hifz ----------
       _box(
@@ -263,18 +243,178 @@ class _TodayScreenState extends State<TodayScreen> {
             Icon(icon, color: AppColors.gold),
             const SizedBox(width: 8),
             Expanded(child: Text(title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
-            TextButton.icon(
+          ]),
+          const SizedBox(height: 4),
+          for (final (i, l) in lines.indexed)
+            Text(l, style: i == 0 ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w500) : TextStyle(color: theme.hintColor)),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => ChangeNotifierProvider.value(value: s, child: OnboardingScreen(initial: s.plan, mode: mode)),
               )),
               icon: const Icon(Icons.edit_outlined, size: 18),
               label: Text(button),
             ),
-          ]),
-          const SizedBox(height: 4),
-          for (final (i, l) in lines.indexed)
-            Text(l, style: i == 0 ? const TextStyle(fontSize: 16, fontWeight: FontWeight.w500) : TextStyle(color: theme.hintColor)),
+          ),
         ]),
+      ),
+    );
+  }
+
+  Widget _suggestions(BuildContext context, AppLocalizations t, AppState s, int count, bool ar) {
+    final list = s.suggestions(count);
+    if (list.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final done = list.where((e) => s.reviewedToday(e.page)).length;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 8, 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const Icon(Icons.auto_fix_high, color: AppColors.gold),
+            const SizedBox(width: 8),
+            Expanded(child: Text(t.suggestedTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: Text('$done / ${list.length}', textDirection: TextDirection.ltr, style: TextStyle(color: theme.hintColor, fontWeight: FontWeight.w700)),
+            ),
+          ]),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8, top: 2, bottom: 4),
+            child: Text(t.suggestedHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+          ),
+          for (final r in list)
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.trailing,
+              value: s.reviewedToday(r.page),
+              onChanged: (v) => s.setReviewed(r.page, v ?? false),
+              secondary: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => _recolor(context, t, s, r.page),
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: r.color == PageColor.none ? theme.dividerColor : AppColors.of(r.color),
+                  child: Icon(Icons.palette_outlined, size: 16, color: r.color == PageColor.none ? theme.hintColor : AppColors.onColor(r.color)),
+                ),
+              ),
+              title: InkWell(
+                onTap: () => HomeShell.openMushaf(context, r.page),
+                child: Text('${t.pageN(r.page)} · ${Quran.pageLabel(s.riwayah, r.page, arabic: ar)} ›',
+                    style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500)),
+              ),
+              subtitle: Text(_reason(t, r.color, r.daysSince)),
+            ),
+        ]),
+      ),
+    );
+  }
+
+  String _reason(AppLocalizations t, PageColor c, int? days) {
+    final color = switch (c) {
+      PageColor.red => t.reasonRed,
+      PageColor.yellow => t.reasonYellow,
+      PageColor.green => t.reasonGreen,
+      PageColor.none => t.reasonNone,
+    };
+    return '$color · ${days == null ? t.reasonNever : t.reasonDays(days)}';
+  }
+
+  Future<void> _recolor(BuildContext context, AppLocalizations t, AppState s, int p) async {
+    final c = await showModalBottomSheet<PageColor>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(t.howStrong(p), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+          const SizedBox(height: 8),
+          for (final (c, label) in [(PageColor.green, t.reasonGreen), (PageColor.yellow, t.reasonYellow), (PageColor.red, t.reasonRed)])
+            ListTile(
+              leading: CircleAvatar(radius: 12, backgroundColor: AppColors.of(c)),
+              title: Text(label),
+              onTap: () => Navigator.pop(ctx, c),
+            ),
+        ]),
+      ),
+    );
+    if (c != null) await s.setPage(p, s.page(p).copyWith(color: c));
+  }
+
+  Widget _worship(BuildContext context, AppLocalizations t, AppState s, Prefs prefs) {
+    final theme = Theme.of(context);
+    final items = s.worship.tracked;
+    final log = s.worshipLog(s.todayKey);
+    final times = prefs.prayerTimes(s.now);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const Icon(Icons.mosque, color: AppColors.gold),
+            const SizedBox(width: 8),
+            Expanded(child: Text(t.worshipToday, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
+            if (items.isNotEmpty) Text('${log.count(items)} / ${items.length}', textDirection: TextDirection.ltr, style: TextStyle(color: theme.hintColor, fontWeight: FontWeight.w700)),
+          ]),
+          const SizedBox(height: 10),
+          if (times != null)
+            PrayerTimesRow(times: times, now: s.now)
+          else
+            OutlinedButton.icon(
+              onPressed: () => pickPrayerPlace(context),
+              icon: const Icon(Icons.place_outlined),
+              label: Text(t.setCityForTimes),
+            ),
+          if (items.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final i in items)
+                FilterChip(
+                  label: Text(worshipItemName(t, i)),
+                  selected: log.has(i.id),
+                  onSelected: (v) => s.setWorshipTick(s.todayKey, i.id, v),
+                ),
+            ]),
+          ],
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(onPressed: () => HomeShell.goTo(context, HomeShell.worship), child: Text('${t.worship} ›')),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _week(BuildContext context, AppLocalizations t, AppState s) {
+    final theme = Theme.of(context);
+    final w = weekStats(s.schedule, s.days, s.worshipDays, s.worship.tracked, s.now, s.now);
+    Widget n(String v, String label) => Expanded(
+          child: Column(children: [
+            Text(v, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: theme.colorScheme.primary)),
+            Text(label, textAlign: TextAlign.center, style: TextStyle(color: theme.hintColor, fontSize: 12)),
+          ]),
+        );
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => ChangeNotifierProvider.value(value: s, child: const SummaryScreen()),
+        )),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Expanded(child: Text(t.thisWeek, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
+              Text('${t.weeklySummary} ›', style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500)),
+            ]),
+            const SizedBox(height: 10),
+            Row(children: [
+              n('${w.hifz}', t.statMemorized),
+              n('${w.review}', t.statReviewed),
+              if (s.worship.tracked.isNotEmpty) n('${w.worshipPercent}%', t.statWorship),
+            ]),
+          ]),
+        ),
       ),
     );
   }

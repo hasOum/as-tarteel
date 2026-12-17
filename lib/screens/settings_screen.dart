@@ -9,7 +9,11 @@ import '../services/notifications.dart';
 import '../services/reminder_sync.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../state/app_state.dart';
+import '../services/home_widget_sync.dart';
+import '../state/prefs.dart';
+import '../widgets/display_prefs.dart';
 import '../widgets/language_switch.dart';
+import '../widgets/prayer_prefs.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -102,6 +106,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final s = context.watch<AppState>();
     final theme = Theme.of(context);
     final titles = reminderTitles(t);
+    final prefs = context.watch<Prefs>();
     return Scaffold(
       appBar: AppBar(title: Text(t.settings)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
@@ -121,6 +126,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ]),
         ),
+        const Card(child: Padding(padding: EdgeInsets.symmetric(vertical: 8), child: DisplayPrefs())),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              ListTile(
+                leading: const Icon(Icons.auto_fix_high),
+                title: Text(t.suggestedTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(t.suggestedSetting),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Wrap(spacing: 8, children: [
+                  for (final n in [0, 3, 5, 10])
+                    ChoiceChip(
+                      label: Text(n == 0 ? t.off : t.pagesN(n)),
+                      selected: prefs.suggestCount == n,
+                      onSelected: (_) => prefs.setSuggestCount(n),
+                    ),
+                ]),
+              ),
+            ]),
+          ),
+        ),
+        const Card(child: Padding(padding: EdgeInsets.symmetric(vertical: 8), child: PrayerPrefs())),
+        if (HomeWidgetSync.supported)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.widgets_outlined),
+              title: Text(t.addWidget, style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(t.addWidgetHint),
+              onTap: () async {
+                final ok = await HomeWidgetSync.pin();
+                if (!ok && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.addWidgetManual)));
+                }
+              },
+            ),
+          ),
         Card(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
@@ -140,7 +184,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       _apply(context, s, list);
                     },
                     title: Text(titles[r.id] ?? r.id),
-                    subtitle: InkWell(
+                    subtitle: prefs.followPrayers && prefs.place != null && Reminder.prayerIds.contains(r.id)
+                        ? Text(t.afterPrayer(prefs.followOffset), style: TextStyle(color: theme.colorScheme.primary))
+                        : InkWell(
                       onTap: () async {
                         final picked = await showTimePicker(context: context, initialTime: time);
                         if (picked == null || !context.mounted) return;

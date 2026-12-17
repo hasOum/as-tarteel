@@ -1071,4 +1071,343 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get help9Body =>
       'Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed.';
+
+  @override
+  String get appearance => 'Light or dark';
+
+  @override
+  String get themeAuto => 'Auto';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get sizeSmall => 'Small';
+
+  @override
+  String get sizeNormal => 'Normal';
+
+  @override
+  String get sizeLarge => 'Large';
+
+  @override
+  String get sizeLarger => 'Larger';
+
+  @override
+  String get sizeLargest => 'Largest';
+
+  @override
+  String get boldText => 'Bold text';
+
+  @override
+  String get quranTextSize => 'Quran text size';
+
+  @override
+  String get methodMwl => 'Muslim World League';
+
+  @override
+  String get methodMorocco => 'Morocco (Ministry of Habous)';
+
+  @override
+  String get methodEgypt => 'Egypt';
+
+  @override
+  String get methodMakkah => 'Umm al-Qura, Makkah';
+
+  @override
+  String get methodKarachi => 'Karachi';
+
+  @override
+  String get methodIsna => 'North America (ISNA)';
+
+  @override
+  String get methodFrance => 'France (UOIF)';
+
+  @override
+  String get methodGulf => 'Gulf region';
+
+  @override
+  String get methodAlgeria => 'Algeria';
+
+  @override
+  String get methodTunisia => 'Tunisia';
+
+  @override
+  String placeSaved(String name) {
+    return 'Prayer times set for $name';
+  }
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationFailed =>
+      'Your location isn\'t available. Allow location for As Tarteel, or choose your city below.';
+
+  @override
+  String get prayerPlace => 'Where you pray';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get searchCity => 'Search a city';
+
+  @override
+  String get prayerTimesTitle => 'Prayer times';
+
+  @override
+  String get prayerTimesHint =>
+      'Shown on the home page, with alerts if you want them. Your location stays on this phone.';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get prayerMethod => 'Calculation';
+
+  @override
+  String get hanafiAsr => 'Later Asr (Hanafi)';
+
+  @override
+  String get prayerAlerts => 'Alert at each prayer time';
+
+  @override
+  String get prayerAlertsHint => 'A notification when it\'s time to pray.';
+
+  @override
+  String get followPrayers => 'Hifz reminders after the prayer';
+
+  @override
+  String followPrayersHint(int n) {
+    return 'The Fajr, Dhuhr, Asr and Maghrib reminders come $n minutes after the prayer, every day.';
+  }
+
+  @override
+  String minutesN(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get prayerAlertsWeb =>
+      'Prayer alerts need the Android app. On iPhone, the times show on the home page.';
+
+  @override
+  String get prayerTimesNote =>
+      'Calculated times. Check them against your local mosque and choose another calculation if needed.';
+
+  @override
+  String get remAdhkarMorning => 'Morning adhkar';
+
+  @override
+  String get remAdhkarEvening => 'Evening adhkar';
+
+  @override
+  String get remWird => 'Your daily wird';
+
+  @override
+  String get remBodyAdhkar => 'Open As Tarteel to tick them.';
+
+  @override
+  String get remBodyWird =>
+      'Read your daily portion and tick it in As Tarteel.';
+
+  @override
+  String prayerAlertTitle(String name) {
+    return 'Time for $name';
+  }
+
+  @override
+  String get prayerAlertBody => 'Tick it in As Tarteel once you\'ve prayed.';
+
+  @override
+  String get widgetTitle => 'As Tarteel · Today';
+
+  @override
+  String get widgetNoTasks => 'Nothing due today';
+
+  @override
+  String widgetWorship(int done, int total) {
+    return 'Worship: $done of $total';
+  }
+
+  @override
+  String get widgetOpenApp => 'Open the app to see today';
+
+  @override
+  String get weeklySummary => 'Weekly summary';
+
+  @override
+  String get sameAsLastWeek => 'same as last week';
+
+  @override
+  String moreThanLastWeek(String diff) {
+    return '$diff vs last week';
+  }
+
+  @override
+  String lessThanLastWeek(String diff) {
+    return '$diff vs last week';
+  }
+
+  @override
+  String get statMemorized => 'Pages memorized';
+
+  @override
+  String get statReviewed => 'Pages reviewed';
+
+  @override
+  String get statWorship => 'Worship done';
+
+  @override
+  String get streaksTitle => 'Streaks';
+
+  @override
+  String get planStreak => 'Hifz and review';
+
+  @override
+  String get worshipStreak => 'Worship';
+
+  @override
+  String daysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planDaysThisWeek => 'Full days of your plan (7 days)';
+
+  @override
+  String get suggestedTitle => 'Suggested review';
+
+  @override
+  String get suggestedHint =>
+      'Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.';
+
+  @override
+  String get suggestedSetting =>
+      'Extra pages a day, picked by how strong each page is and when you last reviewed it.';
+
+  @override
+  String get reasonRed => 'Weak';
+
+  @override
+  String get reasonYellow => 'Needs work';
+
+  @override
+  String get reasonGreen => 'Strong';
+
+  @override
+  String get reasonNone => 'Not coloured yet';
+
+  @override
+  String get reasonNever => 'no review recorded';
+
+  @override
+  String reasonDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'last reviewed $n days ago',
+      one: 'reviewed yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String howStrong(int page) {
+    return 'How strong is page $page?';
+  }
+
+  @override
+  String get worshipToday => 'Prayers and worship today';
+
+  @override
+  String get setCityForTimes => 'Set your city for prayer times';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get notSyncedYet => 'Saved on this phone';
+
+  @override
+  String get notSyncedYetLong =>
+      'You\'re offline. Your ticks are saved on this phone and will sync when you\'re back online.';
+
+  @override
+  String get off => 'Off';
+
+  @override
+  String get addWidget => 'Add the widget to your home screen';
+
+  @override
+  String get addWidgetHint =>
+      'See today\'s progress and tick your prayers without opening the app.';
+
+  @override
+  String get addWidgetManual =>
+      'Touch and hold your home screen, choose Widgets, then As Tarteel.';
+
+  @override
+  String afterPrayer(int n) {
+    return '$n minutes after the prayer';
+  }
+
+  @override
+  String get welcomeTitle => 'Welcome';
+
+  @override
+  String get welcomeStep1 => 'Language and reading';
+
+  @override
+  String get welcomeStep1Hint =>
+      'Make the app comfortable to read. You can change this any time in Settings.';
+
+  @override
+  String get welcomeStep2 => 'What to track';
+
+  @override
+  String get welcomeStep2Hint =>
+      'Choose the worship you want to tick each day.';
+
+  @override
+  String get welcomeStep3 => 'Prayer times';
+
+  @override
+  String get welcomeStep3Hint =>
+      'Optional: set your city to see prayer times and get alerts.';
+
+  @override
+  String get welcomeNext => 'Next: my hifz plan';
+
+  @override
+  String get welcomeRemindersPhone =>
+      'Daily reminders for hifz and review are on. Change them in Settings.';
+
+  @override
+  String get welcomeRemindersWeb =>
+      'On iPhone, add daily reminders to your Calendar from Settings.';
+
+  @override
+  String get welcomeTrackLater =>
+      'You can add your own items later in the Worship tab.';
+
+  @override
+  String get help10Title => '10. Preferences, prayer times and your week';
+
+  @override
+  String get help10Body =>
+      'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.';
 }

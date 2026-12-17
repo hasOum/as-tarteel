@@ -8,14 +8,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../data/quran.dart';
+import '../logic/prayer_times.dart';
 import '../logic/schedule.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
 import '../models/worship.dart';
 import '../screens/home_shell.dart';
+import '../app.dart' show applyTextPrefs;
 import '../screens/onboarding_screen.dart';
+import '../screens/welcome_screen.dart';
 import '../services/repo.dart';
 import '../state/app_state.dart';
+import '../state/prefs.dart';
 import '../theme.dart';
 
 class MemoryRepo implements DataRepo {
@@ -91,15 +95,30 @@ void main() {
     email: 'preview@example.com',
     repo: MemoryRepo(plan: onboarding ? null : plan, pages: pages, days: days, worship: worship),
   );
-  runApp(ChangeNotifierProvider<LocaleState>(
-    create: (_) => LocaleState()..set(lang),
+  runApp(ChangeNotifierProvider<Prefs>(
+    create: (_) {
+      final p = Prefs();
+      p.load().then((_) async {
+        await p.setLanguage(lang);
+        const theme = String.fromEnvironment('THEME');
+        if (theme.isNotEmpty) await p.setThemeMode(ThemeMode.values.byName(theme));
+        const scale = String.fromEnvironment('TEXT_SCALE');
+        if (scale.isNotEmpty) await p.setTextScale(double.parse(scale));
+        if (!onboarding) await p.setWelcomed();
+        if (p.place == null) await p.setPlace(const PrayerPlace('Casablanca', 33.5731, -7.5898));
+      });
+      return p;
+    },
     child: ChangeNotifierProvider.value(
       value: state,
       child: Builder(builder: (context) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: buildTheme(Brightness.light),
-          locale: context.watch<LocaleState>().locale ?? const Locale(lang),
+          darkTheme: buildTheme(Brightness.dark),
+          themeMode: context.watch<Prefs>().themeMode,
+          builder: applyTextPrefs,
+          locale: context.watch<Prefs>().locale ?? const Locale(lang),
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [
             AppLocalizations.delegate,
@@ -111,7 +130,7 @@ void main() {
             builder: (_, s, _) => !s.loaded
                 ? const Scaffold(body: Center(child: CircularProgressIndicator()))
                 : s.plan == null
-                    ? const OnboardingScreen()
+                    ? (context.watch<Prefs>().welcomed ? const OnboardingScreen() : const WelcomeScreen())
                     : const HomeShell(),
           ),
         );

@@ -545,5 +545,181 @@
   "wNextDay": "Next day",
   "wStreakHint": "A day counts when everything you track is ticked. Tap a day to open it.",
   "help9Title": "9. Worship",
-  "help9Body": "Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed."
+  "help9Body": "Tick your daily prayers, fasting, adhkar, Quran reading and charity in the Worship tab. Choose what you track with the button at the top, and add your own items. Use the arrows or tap a day of the week to tick a day you missed.",
+  "appearance": "Light or dark",
+  "themeAuto": "Auto",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "textSize": "Text size",
+  "sizeSmall": "Small",
+  "sizeNormal": "Normal",
+  "sizeLarge": "Large",
+  "sizeLarger": "Larger",
+  "sizeLargest": "Largest",
+  "boldText": "Bold text",
+  "quranTextSize": "Quran text size",
+  "methodMwl": "Muslim World League",
+  "methodMorocco": "Morocco (Ministry of Habous)",
+  "methodEgypt": "Egypt",
+  "methodMakkah": "Umm al-Qura, Makkah",
+  "methodKarachi": "Karachi",
+  "methodIsna": "North America (ISNA)",
+  "methodFrance": "France (UOIF)",
+  "methodGulf": "Gulf region",
+  "methodAlgeria": "Algeria",
+  "methodTunisia": "Tunisia",
+  "placeSaved": "Prayer times set for {name}",
+  "@placeSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "myLocation": "My location",
+  "locationFailed": "Your location isn't available. Allow location for As Tarteel, or choose your city below.",
+  "prayerPlace": "Where you pray",
+  "useMyLocation": "Use my location",
+  "searchCity": "Search a city",
+  "prayerTimesTitle": "Prayer times",
+  "prayerTimesHint": "Shown on the home page, with alerts if you want them. Your location stays on this phone.",
+  "notSet": "Not set",
+  "prayerMethod": "Calculation",
+  "hanafiAsr": "Later Asr (Hanafi)",
+  "prayerAlerts": "Alert at each prayer time",
+  "prayerAlertsHint": "A notification when it's time to pray.",
+  "followPrayers": "Hifz reminders after the prayer",
+  "followPrayersHint": "The Fajr, Dhuhr, Asr and Maghrib reminders come {n} minutes after the prayer, every day.",
+  "@followPrayersHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesN": "{n} min",
+  "@minutesN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerAlertsWeb": "Prayer alerts need the Android app. On iPhone, the times show on the home page.",
+  "prayerTimesNote": "Calculated times. Check them against your local mosque and choose another calculation if needed.",
+  "remAdhkarMorning": "Morning adhkar",
+  "remAdhkarEvening": "Evening adhkar",
+  "remWird": "Your daily wird",
+  "remBodyAdhkar": "Open As Tarteel to tick them.",
+  "remBodyWird": "Read your daily portion and tick it in As Tarteel.",
+  "prayerAlertTitle": "Time for {name}",
+  "@prayerAlertTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAlertBody": "Tick it in As Tarteel once you've prayed.",
+  "widgetTitle": "As Tarteel · Today",
+  "widgetNoTasks": "Nothing due today",
+  "widgetWorship": "Worship: {done} of {total}",
+  "@widgetWorship": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetOpenApp": "Open the app to see today",
+  "weeklySummary": "Weekly summary",
+  "sameAsLastWeek": "same as last week",
+  "moreThanLastWeek": "{diff} vs last week",
+  "@moreThanLastWeek": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "lessThanLastWeek": "{diff} vs last week",
+  "@lessThanLastWeek": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "statMemorized": "Pages memorized",
+  "statReviewed": "Pages reviewed",
+  "statWorship": "Worship done",
+  "streaksTitle": "Streaks",
+  "planStreak": "Hifz and review",
+  "worshipStreak": "Worship",
+  "daysN": "{n, plural, =1{1 day} other{{n} days}}",
+  "@daysN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planDaysThisWeek": "Full days of your plan (7 days)",
+  "suggestedTitle": "Suggested review",
+  "suggestedHint": "Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.",
+  "suggestedSetting": "Extra pages a day, picked by how strong each page is and when you last reviewed it.",
+  "reasonRed": "Weak",
+  "reasonYellow": "Needs work",
+  "reasonGreen": "Strong",
+  "reasonNone": "Not coloured yet",
+  "reasonNever": "no review recorded",
+  "reasonDays": "{n, plural, =1{reviewed yesterday} other{last reviewed {n} days ago}}",
+  "@reasonDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "howStrong": "How strong is page {page}?",
+  "@howStrong": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "worshipToday": "Prayers and worship today",
+  "setCityForTimes": "Set your city for prayer times",
+  "thisWeek": "This week",
+  "notSyncedYet": "Saved on this phone",
+  "notSyncedYetLong": "You're offline. Your ticks are saved on this phone and will sync when you're back online.",
+  "off": "Off",
+  "addWidget": "Add the widget to your home screen",
+  "addWidgetHint": "See today's progress and tick your prayers without opening the app.",
+  "addWidgetManual": "Touch and hold your home screen, choose Widgets, then As Tarteel.",
+  "afterPrayer": "{n} minutes after the prayer",
+  "@afterPrayer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeTitle": "Welcome",
+  "welcomeStep1": "Language and reading",
+  "welcomeStep1Hint": "Make the app comfortable to read. You can change this any time in Settings.",
+  "welcomeStep2": "What to track",
+  "welcomeStep2Hint": "Choose the worship you want to tick each day.",
+  "welcomeStep3": "Prayer times",
+  "welcomeStep3Hint": "Optional: set your city to see prayer times and get alerts.",
+  "welcomeNext": "Next: my hifz plan",
+  "welcomeRemindersPhone": "Daily reminders for hifz and review are on. Change them in Settings.",
+  "welcomeRemindersWeb": "On iPhone, add daily reminders to your Calendar from Settings.",
+  "welcomeTrackLater": "You can add your own items later in the Worship tab.",
+  "help10Title": "10. Preferences, prayer times and your week",
+  "help10Body": "In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today's prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app."
 }

@@ -4,7 +4,6 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../models/models.dart';
 
 /// Daily local reminders (Android and iPhone; not on the web).
 class Notifications {
@@ -69,27 +68,45 @@ class Notifications {
     return (await _plugin.pendingNotificationRequests()).length;
   }
 
-  /// Replaces all scheduled reminders with [reminders]. [titles] maps reminder id to its text.
-  static Future<void> schedule(List<Reminder> reminders, Map<String, String> titles, String body) async {
+  /// Replaces all scheduled reminders with [notes].
+  static Future<void> schedule(List<PlannedNote> notes) async {
     if (!supported) return;
     await init();
     await _plugin.cancelAll();
-    const details = _details;
-    for (var i = 0; i < reminders.length; i++) {
-      final r = reminders[i];
-      if (!r.enabled) continue;
-      final now = tz.TZDateTime.now(tz.local);
-      var at = tz.TZDateTime(tz.local, now.year, now.month, now.day, r.hour, r.minute);
-      if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
+    final now = tz.TZDateTime.now(tz.local);
+    for (final n in notes) {
+      final tz.TZDateTime at;
+      if (n.at != null) {
+        at = tz.TZDateTime.from(n.at!, tz.local);
+        if (!at.isAfter(now)) continue;
+      } else {
+        var d = tz.TZDateTime(tz.local, now.year, now.month, now.day, n.hour, n.minute);
+        if (!d.isAfter(now)) d = d.add(const Duration(days: 1));
+        at = d;
+      }
       await _plugin.zonedSchedule(
-        id: 100 + i,
+        id: n.id,
         scheduledDate: at,
-        notificationDetails: details,
+        notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        title: titles[r.id] ?? 'As Tarteel',
-        body: body,
-        matchDateTimeComponents: DateTimeComponents.time,
+        title: n.title,
+        body: n.body,
+        matchDateTimeComponents: n.at == null ? DateTimeComponents.time : null,
       );
     }
   }
+}
+
+/// One notification: every day at [hour]:[minute], or once at [at].
+class PlannedNote {
+  const PlannedNote.daily(this.id, this.title, this.body, this.hour, this.minute) : at = null;
+  const PlannedNote.once(this.id, this.title, this.body, DateTime this.at)
+      : hour = 0,
+        minute = 0;
+  final int id;
+  final String title;
+  final String body;
+  final int hour;
+  final int minute;
+  final DateTime? at;
 }
