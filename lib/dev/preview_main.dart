@@ -79,11 +79,20 @@ void main() {
   }
   final t = sched.days[9];
   days[t.key] = DayLog(items: {for (final p in t.newPages) p: const PageCount(counts: {'l': 3, 'r': 3, 'c': 2, 'dh': 4})}, minor: true);
-  // Sample worship ticks for the last week.
+  // Sample worship ticks for the last two weeks.
+  const prayers = {'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'};
   final worship = <String, WorshipLog>{
-    for (var i = 1; i <= 6; i++)
-      dateKey(addDays(now, -i)): WorshipLog({'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'adhkarMorning', if (i.isEven) 'adhkarEvening', if (i != 3) 'quranReading', if (i == 1 || i == 4) 'fast'}),
-    dateKey(now): const WorshipLog({'fajr', 'dhuhr', 'adhkarMorning'}),
+    for (var i = 1; i <= 13; i++)
+      if (i != 9)
+        dateKey(addDays(now, -i)): WorshipLog({
+          ...prayers.skip(i % 4 == 0 ? 2 : 0),
+          'adhkarMorning',
+          if (i.isEven) 'adhkarEvening',
+          if (i != 3) 'quranReading',
+          if (i % 3 == 0) ...{'sunnahFajr', 'witr'},
+          if (Worship.fastDay(addDays(now, -i)) != null && i < 8) 'fast',
+        }),
+    dateKey(now): const WorshipLog({'fajr', 'dhuhr', 'adhkarMorning', 'sunnahFajr'}),
   };
   final state = AppState(
     uid: 'preview',

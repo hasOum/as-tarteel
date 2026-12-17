@@ -220,20 +220,6 @@ class AppState extends ChangeNotifier {
     await repo.saveWorship(w);
   }
 
-  /// Days in a row (ending today, or yesterday if today isn't finished yet) with every tracked item ticked.
-  int get worshipStreak {
-    final items = worship.tracked;
-    if (items.isEmpty) return 0;
-    bool full(DateTime d) => worshipLog(dateKey(d)).count(items) == items.length;
-    var d = full(now) ? now : addDays(now, -1);
-    var n = 0;
-    while (n < 90 && full(d)) {
-      n++;
-      d = addDays(d, -1);
-    }
-    return n;
-  }
-
   @override
   void dispose() {
     for (final s in _subs) {

@@ -5,178 +5,133 @@ import 'package:provider/provider.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
 import '../models/worship.dart';
+import '../services/prayer_times.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/worship_common.dart';
+import 'worship_choose_screen.dart';
+import 'worship_stats_screen.dart';
 
-String worshipGroupName(AppLocalizations t, WorshipGroup g) => switch (g) {
-  WorshipGroup.prayers => t.wGroupPrayers,
-  WorshipGroup.sunnah => t.wGroupSunnah,
-  WorshipGroup.fasting => t.wGroupFasting,
-  WorshipGroup.adhkar => t.wGroupAdhkar,
-  WorshipGroup.quran => t.wGroupQuran,
-  WorshipGroup.charity => t.wGroupCharity,
-  WorshipGroup.custom => t.wGroupCustom,
-};
-
-IconData worshipGroupIcon(WorshipGroup g) => switch (g) {
-  WorshipGroup.prayers => Icons.mosque,
-  WorshipGroup.sunnah => Icons.nights_stay_outlined,
-  WorshipGroup.fasting => Icons.no_food_outlined,
-  WorshipGroup.adhkar => Icons.auto_awesome_outlined,
-  WorshipGroup.quran => Icons.menu_book_outlined,
-  WorshipGroup.charity => Icons.volunteer_activism_outlined,
-  WorshipGroup.custom => Icons.star_outline,
-};
-
-String worshipItemName(AppLocalizations t, WorshipItem i) => switch (i.id) {
-  'fajr' => t.wFajr,
-  'dhuhr' => t.wDhuhr,
-  'asr' => t.wAsr,
-  'maghrib' => t.wMaghrib,
-  'isha' => t.wIsha,
-  'rawatib' => t.wRawatib,
-  'duha' => t.wDuha,
-  'qiyam' => t.wQiyam,
-  'witr' => t.wWitr,
-  'fast' => t.wFast,
-  'adhkarMorning' => t.wAdhkarMorning,
-  'adhkarEvening' => t.wAdhkarEvening,
-  'adhkarSleep' => t.wAdhkarSleep,
-  'adhkarAfterPrayer' => t.wAdhkarAfterPrayer,
-  'quranReading' => t.wQuranReading,
-  'charity' => t.wCharity,
-  _ => i.name ?? i.id,
-};
-
-/// The Worship tab: tick daily prayers, fasting, adhkar, Quran reading, charity and your own items.
-class WorshipScreen extends StatefulWidget {
+/// The Worship tab: Tracking (tick the day) and Statistics.
+class WorshipScreen extends StatelessWidget {
   const WorshipScreen({super.key});
-  @override
-  State<WorshipScreen> createState() => _WorshipScreenState();
-}
-
-class _WorshipScreenState extends State<WorshipScreen> {
-  /// Days before today being shown (0 = today).
-  int _back = 0;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final s = context.watch<AppState>();
-    final ar = isArabic(context);
     final theme = Theme.of(context);
-    final date = addDays(s.now, -_back);
-    final key = dateKey(date);
-    final log = s.worshipLog(key);
-    final items = s.worship.tracked;
-    final done = log.count(items);
-    final groups = <WorshipGroup, List<WorshipItem>>{};
-    for (final i in items) {
-      (groups[i.group] ??= []).add(i);
-    }
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      children: [
-        // ---------- header ----------
-        Card(
-          color: AppColors.deep,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 10, 8, 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    IconButton(
-                      tooltip: t.wPrevDay,
-                      color: Colors.white,
-                      onPressed: _back < 89 ? () => setState(() => _back++) : null,
-                      icon: const Icon(Icons.chevron_left),
-                    ),
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            _back == 0 ? t.today : intl.DateFormat.EEEE(ar ? 'ar' : 'en').format(date),
-                            style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700),
-                          ),
-                          Text(
-                            intl.DateFormat.yMMMMd(ar ? 'ar' : 'en').format(date),
-                            style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: t.wNextDay,
-                      color: Colors.white,
-                      disabledColor: Colors.white24,
-                      onPressed: _back > 0 ? () => setState(() => _back--) : null,
-                      icon: const Icon(Icons.chevron_right),
-                    ),
-                  ],
-                ),
-                if (items.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 10),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(6),
-                          child: LinearProgressIndicator(
-                            value: done / items.length,
-                            minHeight: 8,
-                            color: AppColors.gold,
-                            backgroundColor: Colors.white24,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          done == items.length ? t.wAllDone : t.tasksDone(done, items.length),
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  ),
-                if (_back > 0)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(t.wPastDay, style: const TextStyle(color: Colors.white70)),
-                        ),
-                        TextButton(
-                          style: TextButton.styleFrom(foregroundColor: AppColors.gold),
-                          onPressed: () => setState(() => _back = 0),
-                          child: Text(t.wBackToToday),
-                        ),
-                      ],
-                    ),
-                  ),
+    return DefaultTabController(
+      length: 2,
+      child: Column(
+        children: [
+          Material(
+            color: theme.colorScheme.surface,
+            child: TabBar(
+              labelColor: theme.colorScheme.primary,
+              indicatorColor: AppColors.gold,
+              indicatorWeight: 3,
+              labelStyle: const TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w700, fontSize: 16),
+              tabs: [
+                Tab(text: t.wTracking),
+                Tab(text: t.wStats),
               ],
             ),
           ),
-        ),
+          const Expanded(child: TabBarView(children: [WorshipTracking(), WorshipStatsView()])),
+        ],
+      ),
+    );
+  }
+}
 
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => ChangeNotifierProvider.value(value: s, child: const WorshipChooseScreen()),
-              ),
+class WorshipTracking extends StatefulWidget {
+  const WorshipTracking({super.key});
+  @override
+  State<WorshipTracking> createState() => _WorshipTrackingState();
+}
+
+class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAliveClientMixin {
+  /// Days before today being shown (0 = today).
+  int _back = 0;
+
+  @override
+  bool get wantKeepAlive => true;
+
+  void _openChoose(AppState s) => Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => ChangeNotifierProvider.value(value: s, child: const WorshipChooseScreen()),
+    ),
+  );
+
+  Future<void> _locate(AppState s) async {
+    final t = AppLocalizations.of(context);
+    final p = await locateMe();
+    if (!mounted) return;
+    if (p == null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.wLocationFailed)));
+    } else {
+      await s.setWorship(s.worship.copyWith(place: p));
+    }
+  }
+
+  Future<void> _addOwn(AppState s) async {
+    final t = AppLocalizations.of(context);
+    final c = TextEditingController();
+    final n = await showDialog<String>(
+      context: context,
+      builder: (dctx) => AlertDialog(
+        title: Text(t.wAddOwn),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(hintText: t.wOwnHint),
+          onSubmitted: (v) => Navigator.pop(dctx, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dctx), child: Text(t.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(dctx, c.text), child: Text(t.add)),
+        ],
+      ),
+    );
+    c.dispose();
+    if (n != null && n.trim().isNotEmpty) await s.setWorship(s.worship.add(n.trim()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final t = AppLocalizations.of(context);
+    final s = context.watch<AppState>();
+    final w = s.worship;
+    final date = addDays(s.now, -_back);
+    final key = dateKey(date);
+    final log = s.worshipLog(key);
+    final excused = w.excused(key);
+    final groups = <WorshipGroup, List<WorshipItem>>{};
+    for (final i in w.tracked) {
+      (groups[i.group] ??= []).add(i);
+    }
+    void tick(WorshipItem i) => s.setWorshipTick(key, i.id, !log.has(i.id));
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+      children: [
+        _header(context, t, s, date),
+        if (_back > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(t.wPastDay, style: TextStyle(color: Theme.of(context).hintColor)),
+                ),
+                TextButton(onPressed: () => setState(() => _back = 0), child: Text(t.wBackToToday)),
+              ],
             ),
-            icon: const Icon(Icons.tune, size: 18),
-            label: Text(t.wChoose),
           ),
-        ),
-
-        if (items.isEmpty)
+        if (w.tracked.isEmpty)
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -184,357 +139,483 @@ class _WorshipScreenState extends State<WorshipScreen> {
             ),
           ),
 
-        // ---------- one card per group (the five prayers as a row of ticks) ----------
-        for (final MapEntry(key: g, value: list) in groups.entries)
-          if (list.length == 1 && g != WorshipGroup.prayers)
-            // A group with one item: one compact row.
-            Card(
-              child: CheckboxListTile(
-                contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 12),
-                value: log.has(list.single.id),
-                onChanged: (v) => s.setWorshipTick(key, list.single.id, v ?? false),
-                secondary: Icon(worshipGroupIcon(g), color: AppColors.gold),
-                title: Text(worshipItemName(t, list.single), style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: worshipGroupName(t, g) == worshipItemName(t, list.single) ? null : Text(worshipGroupName(t, g)),
-              ),
-            )
-          else
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(worshipGroupIcon(g), color: AppColors.gold),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(worshipGroupName(t, g), style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                        ),
-                        if (list.length > 1)
-                          Text(
-                            '${log.count(list)}/${list.length}',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: log.count(list) == list.length ? AppColors.green : theme.hintColor,
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    if (g == WorshipGroup.prayers)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6, bottom: 8),
-                        child: Row(
-                          children: [
-                            for (final i in list)
-                              Expanded(
-                                child: _PrayerTick(
-                                  label: worshipItemName(t, i),
-                                  value: log.has(i.id),
-                                  onTap: () => s.setWorshipTick(key, i.id, !log.has(i.id)),
-                                ),
-                              ),
-                          ],
-                        ),
-                      )
-                    else
-                      for (final i in list)
-                        CheckboxListTile(
-                          contentPadding: EdgeInsets.zero,
-                          value: log.has(i.id),
-                          onChanged: (v) => s.setWorshipTick(key, i.id, v ?? false),
-                          title: Text(worshipItemName(t, i), style: const TextStyle(fontWeight: FontWeight.w500)),
-                          controlAffinity: ListTileControlAffinity.leading,
-                        ),
-                  ],
+        for (final g in WorshipGroup.values)
+          if (g == WorshipGroup.custom || groups[g] != null) ...[
+            _groupHeader(context, t, s, g, groups[g] ?? const [], log, date, excused),
+            if (g == WorshipGroup.prayers)
+              _prayers(context, t, s, groups[g]!, log, date, excused, tick)
+            else
+              for (final i in groups[g] ?? const <WorshipItem>[])
+                _ItemCard(
+                  icon: worshipItemIcon(i),
+                  title: worshipItemName(t, i),
+                  subtitle: i.group == WorshipGroup.fasting ? fastDayName(t, Worship.fastDay(date)) : worshipItemSub(t, i),
+                  value: log.has(i.id),
+                  paused: excused && i.pausedByExcuse,
+                  pausedLabel: t.wExcused,
+                  onTap: () => tick(i),
                 ),
-              ),
-            ),
+          ],
 
-        // ---------- streak and week ----------
-        if (items.isNotEmpty) _week(context, t, s, ar),
+        const SizedBox(height: 12),
+        _weights(context, t, s),
+        _excuse(context, t, s, key),
       ],
     );
   }
 
-  Widget _week(BuildContext context, AppLocalizations t, AppState s, bool ar) {
-    final theme = Theme.of(context);
-    final wd = intl.DateFormat.E(ar ? 'ar' : 'en');
-    final items = s.worship.tracked;
+  // ---------- header: the day, its progress and the week ----------
+  Widget _header(BuildContext context, AppLocalizations t, AppState s, DateTime date) {
+    final ar = isArabic(context);
+    final lang = ar ? 'ar' : 'en';
+    final w = s.worship;
+    final score = w.score(date, s.worshipLog(dateKey(date)));
+    final first = MaterialLocalizations.of(context).firstDayOfWeekIndex; // 0 = Sunday
+    final weekStart = addDays(date, -((date.weekday % 7 - first) % 7));
+    final today = dayOnly(s.now);
     return Card(
+      color: AppColors.deep,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(t.streakTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 4),
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: '${s.worshipStreak} ',
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: theme.colorScheme.primary),
-                  ),
-                  TextSpan(
-                    text: t.daysInARow,
-                    style: TextStyle(color: theme.hintColor),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
             Row(
               children: [
-                for (var i = 6; i >= 0; i--)
-                  Builder(
-                    builder: (_) {
-                      final date = addDays(s.now, -i);
-                      final n = s.worshipLog(dateKey(date)).count(items);
-                      final frac = n / items.length;
-                      final c = frac >= 1
-                          ? AppColors.green
-                          : frac > 0
-                          ? AppColors.yellow
-                          : (i == 0 ? AppColors.gold : theme.colorScheme.outline);
-                      return Expanded(
-                        child: InkResponse(
-                          onTap: () => setState(() => _back = i),
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                width: 30,
-                                height: 30,
-                                child: Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    CircularProgressIndicator(
-                                      value: frac,
-                                      strokeWidth: 4,
-                                      color: c,
-                                      backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                                    ),
-                                    if (frac >= 1) Icon(Icons.check, size: 16, color: c),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                wd.format(date),
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: i == _back ? theme.colorScheme.primary : theme.hintColor,
-                                  fontWeight: i == _back ? FontWeight.w700 : null,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.clip,
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _back == 0 ? '${t.today} · ${intl.DateFormat.EEEE(lang).format(date)}' : intl.DateFormat.EEEE(lang).format(date),
+                        style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        intl.DateFormat.yMMMMd(lang).format(date),
+                        style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
+                      ),
+                      Row(
+                        children: [
+                          const Icon(Icons.calendar_month_outlined, size: 15, color: Colors.white70),
+                          const SizedBox(width: 4),
+                          Text(hijriText(t, date), style: const TextStyle(color: Colors.white70)),
+                        ],
+                      ),
+                    ],
                   ),
+                ),
+                ScoreRing(
+                  value: score ?? 0,
+                  size: 64,
+                  stroke: 6,
+                  child: Text(
+                    score == null ? '–' : pct(score),
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(t.wStreakHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+            const Divider(color: Colors.white24, height: 22),
+            Row(
+              children: [
+                _weekArrow(Icons.chevron_left, t.wPrevWeek, _back + 7 <= 89 ? () => setState(() => _back += 7) : null),
+                for (var i = 0; i < 7; i++) Expanded(child: _weekDay(context, s, addDays(weekStart, i), today, date, lang)),
+                _weekArrow(Icons.chevron_right, t.wNextWeek, _back > 0 ? () => setState(() => _back = (_back - 7).clamp(0, 89)) : null),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
+
+  Widget _weekArrow(IconData icon, String tip, VoidCallback? onTap) => SizedBox(
+    width: 28,
+    child: IconButton(
+      padding: EdgeInsets.zero,
+      tooltip: tip,
+      color: Colors.white,
+      disabledColor: Colors.white24,
+      onPressed: onTap,
+      icon: Icon(icon),
+    ),
+  );
+
+  Widget _weekDay(BuildContext context, AppState s, DateTime d, DateTime today, DateTime selected, String lang) {
+    final future = d.isAfter(today);
+    final key = dateKey(d);
+    final sel = d == dayOnly(selected);
+    final excused = s.worship.excused(key);
+    final log = s.worshipLog(key);
+    final score = log.done.isEmpty ? null : s.worship.score(d, log);
+    final fast = Worship.fastDay(d) != null;
+    final c = future ? Colors.white38 : (sel ? AppColors.gold : Colors.white);
+    return InkResponse(
+      onTap: future ? null : () => setState(() => _back = daysBetween(d, today)),
+      child: Column(
+        children: [
+          Text(
+            shortWeekday(d, lang),
+            maxLines: 1,
+            overflow: TextOverflow.clip,
+            style: TextStyle(color: c, fontSize: 12, fontWeight: sel ? FontWeight.w700 : null),
+          ),
+          const SizedBox(height: 4),
+          SizedBox(
+            height: 26,
+            width: 32,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: [
+                excused
+                    ? const Icon(Icons.nightlight_round, color: Colors.white54, size: 20)
+                    : ScoreRing(
+                        value: score ?? 0,
+                        size: 24,
+                        stroke: 3,
+                        color: (score ?? 0) >= 1 ? AppColors.green : AppColors.gold,
+                        track: Colors.white24,
+                        child: (score ?? 0) >= 1 ? const Icon(Icons.check, size: 13, color: Colors.white) : null,
+                      ),
+                if (fast)
+                  PositionedDirectional(
+                    top: -4,
+                    end: -2,
+                    child: Icon(Icons.brightness_3, size: 11, color: future ? Colors.white38 : AppColors.gold),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            '${d.day}',
+            style: TextStyle(color: c, fontWeight: FontWeight.w700, fontSize: 13),
+          ),
+          const SizedBox(height: 2),
+          Container(
+            height: 3,
+            width: 18,
+            decoration: BoxDecoration(color: sel ? AppColors.gold : Colors.transparent, borderRadius: BorderRadius.circular(2)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ---------- sections ----------
+  Widget _groupHeader(
+    BuildContext context,
+    AppLocalizations t,
+    AppState s,
+    WorshipGroup g,
+    List<WorshipItem> items,
+    WorshipLog log,
+    DateTime date,
+    bool excused,
+  ) {
+    final counted = items.where((i) => !(excused && i.pausedByExcuse)).toList();
+    final fast = Worship.fastDay(date);
+    return SectionHeader(
+      worshipGroupName(t, g),
+      count: counted.length > 1 ? '${log.count(counted)}/${counted.length}' : null,
+      extra: [
+        if (g == WorshipGroup.fasting && fast != null && !excused)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            decoration: BoxDecoration(color: AppColors.gold.withValues(alpha: .18), borderRadius: BorderRadius.circular(99)),
+            child: Text(
+              fastDayName(t, fast),
+              style: const TextStyle(color: Color(0xFF8A6D10), fontWeight: FontWeight.w700, fontSize: 12),
+            ),
+          ),
+        if (g == WorshipGroup.custom) ...[
+          IconButton.filled(
+            style: IconButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: const Color(0xFF14231D)),
+            tooltip: t.wAddOwn,
+            onPressed: () => _addOwn(s),
+            icon: const Icon(Icons.add),
+          ),
+          IconButton(tooltip: t.wChoose, onPressed: () => _openChoose(s), icon: const Icon(Icons.tune)),
+        ],
+      ],
+    );
+  }
+
+  Widget _prayers(
+    BuildContext context,
+    AppLocalizations t,
+    AppState s,
+    List<WorshipItem> items,
+    WorshipLog log,
+    DateTime date,
+    bool excused,
+    void Function(WorshipItem) tick,
+  ) {
+    final place = s.worship.place;
+    final times = place == null ? null : prayerTimes(place, date);
+    final hm = intl.DateFormat.Hm(isArabic(context) ? 'ar' : 'en');
+    return Column(
+      children: [
+        Row(
+          children: [
+            for (final (n, i) in items.indexed)
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.only(start: n == 0 ? 0 : 6),
+                  child: _PrayerTile(
+                    label: worshipItemName(t, i),
+                    icon: worshipItemIcon(i),
+                    time: times?[i.id] == null ? null : hm.format(times![i.id]!),
+                    value: log.has(i.id),
+                    paused: excused,
+                    onTap: () => tick(i),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        if (excused)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Row(
+              children: [
+                const Icon(Icons.nightlight_round, size: 16, color: AppColors.gold),
+                const SizedBox(width: 6),
+                Text(t.wExcused, style: TextStyle(color: Theme.of(context).hintColor)),
+              ],
+            ),
+          ),
+        if (place == null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(onPressed: () => _locate(s), icon: const Icon(Icons.schedule, size: 18), label: Text(t.wShowTimes)),
+          ),
+      ],
+    );
+  }
+
+  Widget _weights(BuildContext context, AppLocalizations t, AppState s) {
+    final w = s.worship.weights;
+    final total = w.values.fold(0, (a, b) => a + b);
+    final theme = Theme.of(context);
+    return Card(
+      child: ExpansionTile(
+        shape: const Border(),
+        leading: const Icon(Icons.percent, color: AppColors.gold),
+        title: Text(t.wHowCounted, style: const TextStyle(fontWeight: FontWeight.w700)),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(t.wWeightsHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final c in WorshipCategory.values)
+                Chip(
+                  label: Text(
+                    '${worshipCategoryName(t, c)}  ${total == 0 ? 0 : (w[c]! * 100 / total).round()}%',
+                    style: const TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          TextButton.icon(
+            onPressed: () => _editWeights(context, t, s),
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: Text(t.wEdit),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _editWeights(BuildContext context, AppLocalizations t, AppState s) async {
+    var w = Map<WorshipCategory, int>.from(s.worship.weights);
+    final saved = await showDialog<Map<WorshipCategory, int>>(
+      context: context,
+      builder: (dctx) => StatefulBuilder(
+        builder: (dctx, set) {
+          final total = w.values.fold(0, (a, b) => a + b);
+          return AlertDialog(
+            title: Text(t.wHowCounted),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final c in WorshipCategory.values) ...[
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(worshipCategoryName(t, c), style: const TextStyle(fontWeight: FontWeight.w500)),
+                        ),
+                        Text('${total == 0 ? 0 : (w[c]! * 100 / total).round()}%', style: const TextStyle(fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                    Slider(value: w[c]!.toDouble(), min: 0, max: 100, divisions: 20, onChanged: (v) => set(() => w[c] = v.round())),
+                  ],
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => set(() => w = Map.of(Worship.defaultWeights)), child: Text(t.wReset)),
+              TextButton(onPressed: () => Navigator.pop(dctx), child: Text(t.cancel)),
+              FilledButton(onPressed: () => Navigator.pop(dctx, w), child: Text(t.save)),
+            ],
+          );
+        },
+      ),
+    );
+    if (saved != null) await s.setWorship(s.worship.copyWith(weights: saved));
+  }
+
+  Widget _excuse(BuildContext context, AppLocalizations t, AppState s, String key) {
+    final w = s.worship;
+    final on = w.excused(key);
+    final range = w.excuses.where((r) => r.covers(key)).firstOrNull;
+    final lang = isArabic(context) ? 'ar' : 'en';
+    return Card(
+      child: SwitchListTile(
+        secondary: const Icon(Icons.nightlight_round, color: AppColors.gold),
+        title: Text(t.wExcuse, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(
+          on && range != null
+              ? '${t.wExcuseSince(intl.DateFormat.MMMMd(lang).format(parseDateKey(range.from)))} · ${t.wExcuseSub}'
+              : t.wExcuseSub,
+        ),
+        value: on,
+        onChanged: (v) => s.setWorship(w.setExcuse(key, v)),
+      ),
+    );
+  }
 }
 
-/// A big round tick with the prayer's name under it.
-class _PrayerTick extends StatelessWidget {
-  const _PrayerTick({required this.label, required this.value, required this.onTap});
+/// One prayer: name, icon and time; filled green once prayed.
+class _PrayerTile extends StatelessWidget {
+  const _PrayerTile({
+    required this.label,
+    required this.icon,
+    required this.time,
+    required this.value,
+    required this.paused,
+    required this.onTap,
+  });
   final String label;
+  final IconData icon;
+  final String? time;
   final bool value;
+  final bool paused;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final primary = theme.colorScheme.primary;
+    final dark = theme.brightness == Brightness.dark;
+    final fg = value ? Colors.white : (paused ? theme.disabledColor : theme.colorScheme.onSurface);
     return Semantics(
-      checked: value,
       button: true,
+      checked: value,
       label: label,
       excludeSemantics: true,
-      child: InkResponse(
-        onTap: onTap,
-        radius: 30,
-        child: Column(
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 150),
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: value ? AppColors.green : Colors.transparent,
-                border: Border.all(color: value ? AppColors.green : primary, width: 2),
-              ),
-              child: value ? const Icon(Icons.check, color: Colors.white) : null,
+      child: Material(
+        color: value ? AppColors.green : (dark ? const Color(0xFF13221C) : Colors.white),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: value ? AppColors.green : (dark ? const Color(0xFF24362E) : const Color(0xFFDDE7E1))),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: paused ? null : onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Column(
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 13),
+                ),
+                const SizedBox(height: 6),
+                Icon(
+                  value ? Icons.check_circle : icon,
+                  color: value ? Colors.white : (paused ? theme.disabledColor : AppColors.gold),
+                  size: 26,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  time ?? ' ',
+                  style: TextStyle(color: fg, fontSize: 13, fontWeight: FontWeight.w500),
+                ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.w500),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// Choose which items to track, and add, rename or delete your own.
-class WorshipChooseScreen extends StatefulWidget {
-  const WorshipChooseScreen({super.key});
-  @override
-  State<WorshipChooseScreen> createState() => _WorshipChooseScreenState();
-}
-
-class _WorshipChooseScreenState extends State<WorshipChooseScreen> {
-  final _name = TextEditingController();
-
-  @override
-  void dispose() {
-    _name.dispose();
-    super.dispose();
-  }
-
-  void _add(AppState s) {
-    final n = _name.text.trim();
-    if (n.isEmpty) return;
-    s.setWorship(s.worship.add(n));
-    _name.clear();
-  }
-
-  Future<void> _rename(BuildContext context, AppState s, WorshipItem i) async {
-    final t = AppLocalizations.of(context);
-    final c = TextEditingController(text: i.name);
-    final n = await showDialog<String>(
-      context: context,
-      builder: (dctx) => AlertDialog(
-        title: Text(t.wRename),
-        content: TextField(controller: c, autofocus: true, onSubmitted: (v) => Navigator.pop(dctx, v)),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dctx), child: Text(t.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(dctx, c.text), child: Text(t.save)),
-        ],
-      ),
-    );
-    c.dispose();
-    if (n != null && n.trim().isNotEmpty) s.setWorship(s.worship.rename(i.id, n.trim()));
-  }
-
-  Future<void> _delete(BuildContext context, AppState s, WorshipItem i) async {
-    final t = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (dctx) => AlertDialog(
-        content: Text(t.wDeleteConfirm(i.name ?? '')),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dctx, false), child: Text(t.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(dctx, true), child: Text(t.delete)),
-        ],
-      ),
-    );
-    if (ok == true) s.setWorship(s.worship.remove(i.id));
-  }
+/// One tickable item: icon, title, optional subtitle, and a round tick.
+class _ItemCard extends StatelessWidget {
+  const _ItemCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onTap,
+    this.paused = false,
+    this.pausedLabel,
+  });
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final bool paused;
+  final String? pausedLabel;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final s = context.watch<AppState>();
-    final w = s.worship;
     final theme = Theme.of(context);
-    final groups = <WorshipGroup, List<WorshipItem>>{};
-    for (final i in w.all) {
-      (groups[i.group] ??= []).add(i);
-    }
-    return Scaffold(
-      appBar: AppBar(title: Text(t.wChoose)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(t.wChooseHint, style: TextStyle(color: theme.hintColor)),
-          const SizedBox(height: 8),
-          for (final MapEntry(key: g, value: list) in groups.entries)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(worshipGroupIcon(g), color: AppColors.gold),
-                        const SizedBox(width: 8),
-                        Text(worshipGroupName(t, g), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                      ],
-                    ),
-                    for (final i in list)
-                      Row(
-                        children: [
-                          Expanded(
-                            child: SwitchListTile(
-                              contentPadding: EdgeInsets.zero,
-                              value: w.on.contains(i.id),
-                              onChanged: (v) => s.setWorship(w.toggle(i.id, v)),
-                              title: Text(worshipItemName(t, i)),
-                            ),
-                          ),
-                          if (i.custom) ...[
-                            IconButton(tooltip: t.wRename, icon: const Icon(Icons.edit_outlined), onPressed: () => _rename(context, s, i)),
-                            IconButton(tooltip: t.delete, icon: const Icon(Icons.delete_outline), onPressed: () => _delete(context, s, i)),
-                          ],
-                        ],
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      clipBehavior: Clip.antiAlias,
+      child: Semantics(
+        button: true,
+        checked: value,
+        child: InkWell(
+          onTap: paused ? null : onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                Icon(icon, color: paused ? theme.disabledColor : AppColors.gold, size: 26),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: paused ? theme.disabledColor : null),
                       ),
-                  ],
+                      if (paused && pausedLabel != null)
+                        Text(pausedLabel!, style: TextStyle(color: theme.hintColor, fontSize: 13))
+                      else if (subtitle != null)
+                        Text(subtitle!, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(worshipGroupIcon(WorshipGroup.custom), color: AppColors.gold),
-                      const SizedBox(width: 8),
-                      Text(t.wAddOwn, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _name,
-                          textCapitalization: TextCapitalization.sentences,
-                          decoration: InputDecoration(hintText: t.wOwnHint),
-                          onSubmitted: (_) => _add(s),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      FilledButton(onPressed: () => _add(s), child: Text(t.add)),
-                    ],
-                  ),
-                ],
-              ),
+                const SizedBox(width: 8),
+                if (!paused) TickCircle(value: value),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
