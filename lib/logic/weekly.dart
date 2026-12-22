@@ -51,6 +51,10 @@ DayStats dayStats(Schedule? schedule, DayLog log, WorshipLog worship, WorshipSet
 class WeekStats {
   WeekStats(this.days);
   final List<DayStats> days;
+
+  /// The first [n] days only: a week in progress is counted up to today.
+  WeekStats first(int n) => WeekStats(days.take(n).toList());
+
   int get hifz => days.fold(0, (a, d) => a + d.hifz);
   int get review => days.fold(0, (a, d) => a + d.review);
   int get planDays => days.where((d) => d.planDone).length;

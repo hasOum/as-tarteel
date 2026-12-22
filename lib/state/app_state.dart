@@ -22,6 +22,7 @@ class AppState extends ChangeNotifier {
       }, onError: _onError),
       this.repo.days().listen((d) {
         days = {...days, ...d};
+        _daysLoaded = true;
         notifyListeners();
       }, onError: _onError),
       this.repo.worshipDays().listen((d) {
@@ -48,9 +49,10 @@ class AppState extends ChangeNotifier {
   Map<String, dynamic> _userData = {};
   bool _userLoaded = false;
   bool _pagesLoaded = false;
+  bool _daysLoaded = false;
   String? error;
 
-  bool get loaded => _userLoaded && _pagesLoaded;
+  bool get loaded => _userLoaded && _pagesLoaded && (_daysLoaded || error != null);
 
   /// Changes saved on this device that the server hasn't confirmed after a few seconds (for example while offline).
   int _slowWrites = 0;
@@ -77,8 +79,65 @@ class AppState extends ChangeNotifier {
     });
     return Future.value();
   }
-  Plan? get plan => _plan;
-  Schedule? get schedule => _schedule;
+
+  /// The first day of the plan with something ticked, among the days loaded, or null.
+  DateTime? get firstTick {
+    final p = _plan;
+    if (p == null) return null;
+    final from = dateKey(p.start);
+    String? first;
+    for (final e in days.entries) {
+      if (e.value.any && e.key.compareTo(from) >= 0 && (first == null || e.key.compareTo(first) < 0)) first = e.key;
+    }
+    return first == null ? null : parseDateKey(first);
+  }
+
+  /// Whether the user has ticked anything in this plan. Only the last [loggedDays] days of ticks are loaded,
+  /// so an older plan counts as begun.
+  bool get begun {
+    final p = _plan;
+    if (p == null || !_daysLoaded) return true;
+    return daysBetween(p.start, now) >= loggedDays || firstTick != null;
+  }
+
+  /// Until the first tick, day one is always today: a plan set up and not begun has no missed days.
+  /// The start date is saved with the first tick (see [setLog]).
+  void _slideStart() {
+    final p = _plan;
+    if (p == null || daysBetween(p.start, now) <= 0 || begun) return;
+    _setPlanLocal(p.copyWith(start: dayOnly(now), earlier: const []));
+  }
+
+  Plan? get plan {
+    _slideStart();
+    return _plan;
+  }
+
+  Schedule? get schedule {
+    _slideStart();
+    return _schedule;
+  }
+
+  /// The week of the plan today is in: its number, its first day, and how many of its days have come.
+  /// Weeks count from the user's own day one. Before the plan starts, there is no week yet (null).
+  ({int number, DateTime start, int elapsed})? get planWeek {
+    final p = plan;
+    if (p == null) return null;
+    final i = daysBetween(p.start, now);
+    if (i < 0) return null;
+    return (number: i ~/ 7 + 1, start: addDays(p.start, i ~/ 7 * 7), elapsed: i % 7 + 1);
+  }
+
+  /// The first day of the week to show: the plan's week, or the last 7 days before the plan starts.
+  DateTime get weekStart => planWeek?.start ?? addDays(dayOnly(now), -6);
+
+  /// The status of a day of the plan. Days before the first tick aren't missed.
+  DayStatus statusOf(DayPlan d) {
+    final st = d.status(days[d.key], now);
+    if (st != DayStatus.missed) return st;
+    final first = firstTick;
+    return first == null || d.date.isBefore(first) ? DayStatus.unrecorded : st;
+  }
   Riwayah get riwayah => _plan?.riwayah ?? Riwayah.hafs;
 
   void _onError(Object e) {
@@ -112,8 +171,8 @@ class AppState extends ChangeNotifier {
   String get todayKey => dateKey(now);
   DayLog log(String key) => days[key] ?? DayLog.empty;
   DayLog get todayLog => log(todayKey);
-  DayPlan? get today => _schedule?.dayFor(now);
-  int get streak => _schedule?.streak(days, now) ?? 0;
+  DayPlan? get today => schedule?.dayFor(now);
+  int get streak => schedule?.streak(days, now) ?? 0;
 
   String reciterId(Riwayah r) => (_userData['reciter_${riwayahCode(r)}'] as String?) ?? '';
 
@@ -202,8 +261,11 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setLog(String key, DayLog d) async {
+    final p = plan;
+    final first = p != null && !begun && d.any;
     days = {...days, key: d};
     notifyListeners();
+    if (first) await _save(() => repo.savePlan(p)); // day one is now fixed
     await _save(() => repo.saveDay(key, d));
   }
 
@@ -240,9 +302,11 @@ class AppState extends ChangeNotifier {
   }
 
   /// Starts a fresh schedule today with what is left: finished new pages join the review.
-  Future<void> restartFromToday() async {
-    final p = _plan;
-    final s = _schedule;
+  /// [edited] is the plan to restart with (the current one by default); with [testWeek] it begins by
+  /// checking and colouring the pages already memorized.
+  Future<void> restartFromToday({Plan? edited, bool testWeek = false}) async {
+    final p = edited ?? plan;
+    final s = schedule;
     if (p == null || s == null) return;
     final finished = <int>{
       for (final d in s.days)
@@ -256,7 +320,7 @@ class AppState extends ChangeNotifier {
       start: dayOnly(now),
       reviewPages: ({...p.reviewPages, ...finished}.toList()..sort()),
       newPages: p.newPages.where((pg) => !finished.contains(pg)).toList(),
-      testWeek: false,
+      testWeek: testWeek,
       earlier: const [],
     ));
   }

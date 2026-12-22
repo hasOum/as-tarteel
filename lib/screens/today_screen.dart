@@ -86,6 +86,24 @@ class _TodayScreenState extends State<TodayScreen> {
         ),
       ),
 
+      // ---------- day one: how to begin ----------
+      if (!s.begun && s.plan!.reviewPages.isNotEmpty)
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.stepBegin, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+              Text(t.beginTodayHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+              const SizedBox(height: 8),
+              BeginChoice(
+                testWeek: s.plan!.testWeek,
+                hasNew: s.plan!.newPages.isNotEmpty,
+                onChanged: (v) => s.setPlan(s.plan!.copyWith(testWeek: v)),
+              ),
+            ]),
+          ),
+        ),
+
       // ---------- test week ----------
       if (day.kind == DayKind.test || day.kind == DayKind.retest)
         Card(
@@ -103,6 +121,12 @@ class _TodayScreenState extends State<TodayScreen> {
                 icon: const Icon(Icons.palette_outlined),
                 label: Text(t.openPages),
               ),
+              if (s.begun)
+                TextButton.icon(
+                  onPressed: () => _endCheck(context, t, s),
+                  icon: const Icon(Icons.skip_next_outlined),
+                  label: Text(t.endCheck),
+                ),
             ]),
           ),
         ),
@@ -239,6 +263,22 @@ class _TodayScreenState extends State<TodayScreen> {
         ),
       ),
     ]);
+  }
+
+  /// Ends the checking days early: memorization and murajaa start today.
+  Future<void> _endCheck(BuildContext context, AppLocalizations t, AppState s) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dctx) => AlertDialog(
+        title: Text(t.endCheck),
+        content: Text(t.endCheckConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dctx, false), child: Text(t.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(dctx, true), child: Text(t.letsStart)),
+        ],
+      ),
+    );
+    if (ok == true) await s.restartFromToday();
   }
 
   Widget _box(BuildContext context,
@@ -398,7 +438,8 @@ class _TodayScreenState extends State<TodayScreen> {
 
   Widget _week(BuildContext context, AppLocalizations t, AppState s) {
     final theme = Theme.of(context);
-    final w = weekStats(s.schedule, s.days, s.worshipDays, s.worship, s.now, s.now);
+    final w = weekStats(s.schedule, s.days, s.worshipDays, s.worship, addDays(s.weekStart, 6), s.now).first(s.planWeek?.elapsed ?? 7);
+    final number = s.planWeek?.number;
     Widget n(String v, String label) => Expanded(
           child: Column(children: [
             Text(v, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: theme.colorScheme.primary)),
@@ -415,7 +456,7 @@ class _TodayScreenState extends State<TodayScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Expanded(child: Text(t.thisWeek, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
+              Expanded(child: Text(number == null ? t.thisWeek : t.weekN(number), style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700))),
               Text('${t.weeklySummary} ›', style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500)),
             ]),
             const SizedBox(height: 10),
@@ -446,11 +487,11 @@ class _TodayScreenState extends State<TodayScreen> {
           ])),
           const SizedBox(height: 10),
           Row(children: [
-            for (var i = 6; i >= 0; i--)
+            for (var i = 0; i < 7; i++) // the plan's week, from day one
               Builder(builder: (_) {
-                final date = addDays(s.now, -i);
+                final date = addDays(s.weekStart, i);
                 final dp = sched.dayFor(date);
-                final st = dp.index < 0 ? DayStatus.upcoming : dp.status(s.days[dateKey(date)], s.now);
+                final st = dp.index < 0 ? DayStatus.upcoming : s.statusOf(dp);
                 return Expanded(
                   child: Column(children: [
                     Icon(statusIcon(st), color: statusColor(st, theme.colorScheme), size: 26),

@@ -70,8 +70,6 @@
   "reviewPerDayHint": "20 pages ≈ 1 juz",
   "daysPerWeek": "Memorization days a week",
   "daysPerWeekHint": "The other days are for the weekly review.",
-  "testWeekTitle": "Start with a test week",
-  "testWeekHint": "Recite what you know from memory and colour each page green, yellow or red.",
   "finishOn": "{n} days · last new page on {date}",
   "@finishOn": {
     "placeholders": {
@@ -477,7 +475,7 @@
   "help4Title": "4. Minor and major review",
   "help4Body": "Minor review: your latest memorized pages (20, or the number you choose), every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.",
   "help5Title": "5. Schedule",
-  "help5Body": "Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule.",
+  "help5Body": "Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.",
   "help6Title": "6. Page colours",
   "help6Body": "Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you've mostly forgotten it. Write your mistakes and similar verses in its notes. Yellow and red pages appear on the Today page to strengthen.",
   "help7Title": "7. Mushaf",
@@ -692,8 +690,8 @@
   },
   "widgetOpenApp": "Open the app to see today",
   "weeklySummary": "Weekly summary",
-  "sameAsLastWeek": "same as last week",
-  "moreThanLastWeek": "{diff} vs last week",
+  "sameAsLastWeek": "same as this day last week",
+  "moreThanLastWeek": "{diff} vs this day last week",
   "@moreThanLastWeek": {
     "placeholders": {
       "diff": {
@@ -701,7 +699,7 @@
       }
     }
   },
-  "lessThanLastWeek": "{diff} vs last week",
+  "lessThanLastWeek": "{diff} vs this day last week",
   "@lessThanLastWeek": {
     "placeholders": {
       "diff": {
@@ -723,7 +721,7 @@
       }
     }
   },
-  "planDaysThisWeek": "Full days of your plan (7 days)",
+  "planDaysThisWeek": "Full days of your plan this week",
   "suggestedTitle": "Suggested review",
   "suggestedHint": "Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.",
   "suggestedSetting": "Extra pages a day, picked by how strong each page is and when you last reviewed it.",
@@ -914,5 +912,18 @@
         "type": "int"
       }
     }
-  }
+  },
+  "stepBegin": "How do you want to begin?",
+  "stepBeginHint": "Your choice for day one. You can change it until your first tick.",
+  "beginTodayHint": "Day one is the day you make your first tick. Until then, nothing counts as missed.",
+  "beginEditHint": "Changing this starts a new schedule today. What you've finished is kept.",
+  "beginNow": "Start memorizing and murajaa now",
+  "beginNowHint": "New pages and review from day one.",
+  "beginNowReview": "Start murajaa now",
+  "beginNowReviewHint": "Your daily review from day one.",
+  "beginCheck": "Check and colour my pages first",
+  "beginCheckHint": "For a week, recite what you know and colour each page green, yellow or red. Then the plan begins.",
+  "notBegun": "Ready to begin",
+  "endCheck": "Finish checking and start the plan",
+  "endCheckConfirm": "Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one."
 }

@@ -15,9 +15,9 @@ import '../widgets/portion.dart';
 
 enum SetupMode { all, review, hifz }
 
-enum _Step { intro, riwayah, review, hifz, pace }
+enum _Step { intro, riwayah, review, hifz, begin, pace }
 
-/// The setup: intro, riwayah, what you review, what you memorize, your pace.
+/// The setup: intro, riwayah, what you review, what you memorize, how you begin, your pace.
 /// Also edits an existing plan ([initial]): all of it, only the review part, or only the hifz part.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, this.initial, this.mode = SetupMode.all});
@@ -30,9 +30,9 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   int _i = 0;
-  late final List<_Step> _steps = switch (widget.mode) {
-    SetupMode.all => [if (widget.initial == null) _Step.intro, _Step.riwayah, _Step.review, _Step.hifz, _Step.pace],
-    SetupMode.review => [_Step.review, _Step.pace],
+  List<_Step> get _steps => switch (widget.mode) {
+    SetupMode.all => [if (widget.initial == null) _Step.intro, _Step.riwayah, _Step.review, _Step.hifz, if (_review.isNotEmpty) _Step.begin, _Step.pace],
+    SetupMode.review => [_Step.review, if (_review.isNotEmpty) _Step.begin, _Step.pace],
     SetupMode.hifz => [_Step.hifz, _Step.pace],
   };
   bool get _showReview => widget.mode != SetupMode.hifz;
@@ -113,6 +113,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _ => [for (final n in [5, 10, 20, 40, 60, 100]) (n, t.pagesN(n))],
       };
 
+  /// A plan starts today or later; a plan already running can keep its own start date.
+  DateTime get _firstStart {
+    final today = dayOnly(DateTime.now());
+    final s = widget.initial?.start;
+    return s != null && s.isBefore(today) ? s : today;
+  }
+
+  bool get _begun => widget.initial != null && context.read<AppState>().begun;
+
+  /// Choosing another way to begin, once the plan has begun, starts a new schedule today.
+  bool get _restarts => _begun && _review.isNotEmpty && _testWeek != widget.initial!.testWeek;
+
   Plan get _plan {
     final old = widget.initial;
     return old == null ? _edited : editPlan(old, _edited, DateTime.now());
@@ -120,7 +132,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Plan get _edited => Plan(
         riwayah: _riwayah,
-        start: _start,
+        start: _restarts ? dayOnly(DateTime.now()) : _start,
         reviewPages: _reviewPages,
         newPages: _newPages,
         newPerDay: _newPerDay,
@@ -138,7 +150,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _finish() async {
     final nav = Navigator.of(context);
-    await context.read<AppState>().setPlan(_plan);
+    final s = context.read<AppState>();
+    if (_restarts) {
+      await s.restartFromToday(edited: _plan, testWeek: _testWeek);
+    } else {
+      await s.setPlan(_plan);
+    }
     if (widget.initial != null && nav.canPop()) nav.pop();
   }
 
@@ -154,6 +171,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _Step.riwayah => (t.stepRiwayah, ''),
       _Step.review => (t.stepReview, t.stepReviewHint),
       _Step.hifz => (t.stepNew, t.stepNewHint),
+      _Step.begin => (t.stepBegin, _begun ? t.beginEditHint : t.stepBeginHint),
       _Step.pace => (t.stepPace, ''),
     };
     return Scaffold(
@@ -229,6 +247,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     }),
                   ),
                 ),
+              ]),
+            _Step.begin => ListView(padding: const EdgeInsets.all(16), children: [
+                BeginChoice(testWeek: _testWeek, hasNew: _new.isNotEmpty, onChanged: (v) => setState(() => _testWeek = v)),
               ]),
             _Step.pace => _paceStep(t, ar),
           },
@@ -435,7 +456,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             title: Text(t.startDate),
             subtitle: Text(fmt.format(_start)),
             onTap: () async {
-              final d = await showDatePicker(context: context, initialDate: _start, firstDate: DateTime(2024), lastDate: DateTime(2035));
+              final d = await showDatePicker(context: context, initialDate: _start, firstDate: _firstStart, lastDate: DateTime(2035));
               if (d != null) setState(() => _start = d);
             },
           ),
@@ -458,13 +479,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ],
             if (_showReview && _review.isNotEmpty)
               choice<int>(t.reviewPerDay, t.reviewPerDayHint, _reviewChoices(t), _reviewPerDay, (v) => setState(() => _reviewPerDay = v)),
-            if (_showReview && _review.isNotEmpty)
-              SwitchListTile(
-                value: _testWeek,
-                onChanged: (v) => setState(() => _testWeek = v),
-                title: Text(t.testWeekTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(t.testWeekHint),
-              ),
           ]),
         ),
       ),
@@ -472,6 +486,49 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         PlanWordsCard(plan: plan, schedule: sched)
       else
         Padding(padding: const EdgeInsets.all(8), child: Text(t.needSomething, style: TextStyle(color: Theme.of(context).colorScheme.error))),
+    ]);
+  }
+}
+
+/// The two ways to begin: check and colour the pages already memorized, or go straight to the plan.
+class BeginChoice extends StatelessWidget {
+  const BeginChoice({super.key, required this.testWeek, required this.hasNew, required this.onChanged});
+  final bool testWeek;
+  final bool hasNew; // there are new pages to memorize, not only a review
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    Widget option(bool v, IconData icon, String title, String hint) {
+      final on = testWeek == v;
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Material(
+          color: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: on ? AppColors.gold : theme.dividerColor, width: on ? 2.5 : 1),
+          ),
+          child: Semantics(
+            selected: on,
+            child: ListTile(
+              leading: Icon(icon, color: AppColors.gold),
+              title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(hint),
+              trailing: Icon(on ? Icons.radio_button_checked : Icons.radio_button_unchecked, color: AppColors.gold),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              onTap: on ? null : () => onChanged(v),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(children: [
+      option(false, Icons.play_circle_outline, hasNew ? t.beginNow : t.beginNowReview, hasNew ? t.beginNowHint : t.beginNowReviewHint),
+      option(true, Icons.palette_outlined, t.beginCheck, t.beginCheckHint),
     ]);
   }
 }

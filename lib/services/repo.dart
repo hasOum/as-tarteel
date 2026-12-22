@@ -22,6 +22,9 @@ abstract class DataRepo {
 
 /// Reads and writes one user's data in Firestore.
 ///
+/// How many days of logs are loaded.
+const loggedDays = 90;
+
 /// users/{uid}                 plan, reminders, reciter
 /// users/{uid}/pages/{id}      colour, done, note (id: page for Hafs, w+page for Warsh)
 /// users/{uid}/days/{yyyy-mm-dd} 9-then-30 counts and review ticks
@@ -47,7 +50,7 @@ class Repo implements DataRepo {
   /// The last 90 days of logs (enough for the streak and the week strip).
   @override
   Stream<Map<String, DayLog>> days() {
-    final from = dateKey(DateTime.now().subtract(const Duration(days: 90)));
+    final from = dateKey(DateTime.now().subtract(const Duration(days: loggedDays)));
     return _days
         .where(FieldPath.documentId, isGreaterThanOrEqualTo: from)
         .snapshots()
@@ -57,7 +60,7 @@ class Repo implements DataRepo {
   /// The last 90 days of worship ticks.
   @override
   Stream<Map<String, WorshipLog>> worshipDays() {
-    final from = dateKey(DateTime.now().subtract(const Duration(days: 90)));
+    final from = dateKey(DateTime.now().subtract(const Duration(days: loggedDays)));
     return _worship
         .where(FieldPath.documentId, isGreaterThanOrEqualTo: from)
         .snapshots()

@@ -2,7 +2,8 @@ import '../models/models.dart';
 
 enum DayKind { test, retest, hifz, weekly, review }
 
-enum DayStatus { upcoming, today, done, partial, missed }
+/// [unrecorded]: a past day before the user's first tick, so not a missed one.
+enum DayStatus { upcoming, today, done, partial, missed, unrecorded }
 
 class Task {
   final String kind; // test, page, weekly, minor, major

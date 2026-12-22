@@ -205,13 +205,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get daysPerWeekHint => 'باقي الأيام للمراجعة الأسبوعية.';
 
   @override
-  String get testWeekTitle => 'ابدأ بأسبوع اختبار';
-
-  @override
-  String get testWeekHint =>
-      'سمّع محفوظك غيبًا ولوّن كل صفحة بالأخضر أو الأصفر أو الأحمر.';
-
-  @override
   String finishOn(int n, String date) {
     return '$n يومًا · آخر صفحة جديدة يوم $date';
   }
@@ -914,7 +907,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help5Body =>
-      'كل أيام خطتك بمهامها: الأخضر = تمّ، الأصفر = تمّ جزئيًّا، الأحمر = فات. اضغط على يوم مضى لتؤشّر ما أتممته متأخرًا. وإن فاتتك أيام، فزر «أعد الجدولة من اليوم» يعطي الصفحات الباقية جدولًا جديدًا.';
+      'كل أيام خطتك بمهامها: الأخضر = تمّ، الأصفر = تمّ جزئيًّا، الأحمر = فات. اضغط على يوم مضى لتؤشّر ما أتممته متأخرًا. وإن فاتتك أيام، فزر «أعد الجدولة من اليوم» يعطي الصفحات الباقية جدولًا جديدًا. يومك الأول هو يوم أول مهمة تؤشّر عليها، فلا تُحسب الأيام التي قبله فائتة.';
 
   @override
   String get help6Title => '6. ألوان الصفحات';
@@ -1405,16 +1398,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get weeklySummary => 'ملخص الأسبوع';
 
   @override
-  String get sameAsLastWeek => 'مثل الأسبوع الماضي';
+  String get sameAsLastWeek => 'مثل هذا اليوم من الأسبوع الماضي';
 
   @override
   String moreThanLastWeek(String diff) {
-    return '$diff عن الأسبوع الماضي';
+    return '$diff عن هذا اليوم من الأسبوع الماضي';
   }
 
   @override
   String lessThanLastWeek(String diff) {
-    return '$diff عن الأسبوع الماضي';
+    return '$diff عن هذا اليوم من الأسبوع الماضي';
   }
 
   @override
@@ -1450,7 +1443,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get planDaysThisWeek => 'أيام الخطة المكتملة (7 أيام)';
+  String get planDaysThisWeek => 'أيام الخطة المكتملة هذا الأسبوع';
 
   @override
   String get suggestedTitle => 'مراجعة مقترحة';
@@ -1752,4 +1745,48 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0 $prayer';
   }
+
+  @override
+  String get stepBegin => 'كيف تريد أن تبدأ؟';
+
+  @override
+  String get stepBeginHint =>
+      'اختيارك لليوم الأول. يمكنك تغييره إلى أن تؤشّر على أول مهمة.';
+
+  @override
+  String get beginTodayHint =>
+      'يومك الأول هو يوم أول مهمة تؤشّر عليها. وقبل ذلك لا يُحسب عليك أي يوم فائت.';
+
+  @override
+  String get beginEditHint =>
+      'تغيير هذا الاختيار يبدأ جدولًا جديدًا من اليوم، ويبقى ما أتممته محفوظًا.';
+
+  @override
+  String get beginNow => 'أبدأ الحفظ والمراجعة الآن';
+
+  @override
+  String get beginNowHint => 'صفحات جديدة ومراجعة من اليوم الأول.';
+
+  @override
+  String get beginNowReview => 'أبدأ المراجعة الآن';
+
+  @override
+  String get beginNowReviewHint => 'مراجعتك اليومية من اليوم الأول.';
+
+  @override
+  String get beginCheck => 'أختبر محفوظي وألوّن صفحاته أولًا';
+
+  @override
+  String get beginCheckHint =>
+      'أسبوع تسمّع فيه محفوظك وتلوّن كل صفحة بالأخضر أو الأصفر أو الأحمر، ثم تبدأ الخطة.';
+
+  @override
+  String get notBegun => 'جاهز للبدء';
+
+  @override
+  String get endCheck => 'أنهِ الاختبار وابدأ الخطة';
+
+  @override
+  String get endCheckConfirm =>
+      'يبدأ الحفظ والمراجعة من اليوم. تبقى ألوان صفحاتك محفوظة، ويبدأ الجدول من يومه الأول.';
 }

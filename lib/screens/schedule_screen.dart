@@ -41,8 +41,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     final theme = Theme.of(context);
     final fmt = intl.DateFormat.MMMEd(ar ? 'ar' : 'en');
 
-    final statuses = [for (final d in sched.days) d.status(s.days[d.key], s.now)];
-    final past = [for (var i = 0; i < sched.days.length; i++) if (daysBetween(sched.days[i].date, s.now) >= 0) i];
+    final statuses = [for (final d in sched.days) s.statusOf(d)];
+    final past = [for (var i = 0; i < sched.days.length; i++) if (daysBetween(sched.days[i].date, s.now) >= 0 && statuses[i] != DayStatus.unrecorded) i];
     final doneCount = past.where((i) => statuses[i] == DayStatus.done).length;
     final missed = past.where((i) => statuses[i] == DayStatus.missed || statuses[i] == DayStatus.partial).length;
 
@@ -70,7 +70,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(plan.riwayah == Riwayah.warsh ? t.warsh : t.hafs, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                Text(t.progressDays(doneCount, past.length),
+                Text(s.begun ? t.progressDays(doneCount, past.length) : t.notBegun,
                     style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
                 ClipRRect(
@@ -211,7 +211,7 @@ class _DaySheetState extends State<_DaySheet> {
     final log = s.log(d.key);
     final ar = isArabic(context);
     final editable = daysBetween(d.date, s.now) >= 0;
-    final st = d.status(log, s.now);
+    final st = s.statusOf(d);
     void set(DayLog l) => s.setLog(d.key, l);
 
     return DraggableScrollableSheet(

@@ -206,13 +206,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get daysPerWeekHint => 'The other days are for the weekly review.';
 
   @override
-  String get testWeekTitle => 'Start with a test week';
-
-  @override
-  String get testWeekHint =>
-      'Recite what you know from memory and colour each page green, yellow or red.';
-
-  @override
   String finishOn(int n, String date) {
     return '$n days · last new page on $date';
   }
@@ -901,7 +894,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help5Body =>
-      'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule.';
+      'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.';
 
   @override
   String get help6Title => '6. Page colours';
@@ -1390,16 +1383,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklySummary => 'Weekly summary';
 
   @override
-  String get sameAsLastWeek => 'same as last week';
+  String get sameAsLastWeek => 'same as this day last week';
 
   @override
   String moreThanLastWeek(String diff) {
-    return '$diff vs last week';
+    return '$diff vs this day last week';
   }
 
   @override
   String lessThanLastWeek(String diff) {
-    return '$diff vs last week';
+    return '$diff vs this day last week';
   }
 
   @override
@@ -1432,7 +1425,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get planDaysThisWeek => 'Full days of your plan (7 days)';
+  String get planDaysThisWeek => 'Full days of your plan this week';
 
   @override
   String get suggestedTitle => 'Suggested review';
@@ -1714,4 +1707,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String repAfter(int n, String prayer) {
     return '$n $prayer';
   }
+
+  @override
+  String get stepBegin => 'How do you want to begin?';
+
+  @override
+  String get stepBeginHint =>
+      'Your choice for day one. You can change it until your first tick.';
+
+  @override
+  String get beginTodayHint =>
+      'Day one is the day you make your first tick. Until then, nothing counts as missed.';
+
+  @override
+  String get beginEditHint =>
+      'Changing this starts a new schedule today. What you\'ve finished is kept.';
+
+  @override
+  String get beginNow => 'Start memorizing and murajaa now';
+
+  @override
+  String get beginNowHint => 'New pages and review from day one.';
+
+  @override
+  String get beginNowReview => 'Start murajaa now';
+
+  @override
+  String get beginNowReviewHint => 'Your daily review from day one.';
+
+  @override
+  String get beginCheck => 'Check and colour my pages first';
+
+  @override
+  String get beginCheckHint =>
+      'For a week, recite what you know and colour each page green, yellow or red. Then the plan begins.';
+
+  @override
+  String get notBegun => 'Ready to begin';
+
+  @override
+  String get endCheck => 'Finish checking and start the plan';
+
+  @override
+  String get endCheckConfirm =>
+      'Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one.';
 }

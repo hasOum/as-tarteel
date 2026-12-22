@@ -91,8 +91,11 @@ void main() {
     expect(const PageCount(method: RepMethod.none, ok: true).complete, isTrue);
   });
 
+  /// A plan already begun: something was ticked on its first day.
+  Map<String, DayLog> firstDay(Plan plan) => {dateKey(plan.start): const DayLog(minor: true)};
+
   Future<AppState> state(Plan plan) async {
-    final s = AppState(uid: 'test', repo: MemoryRepo(plan: plan));
+    final s = AppState(uid: 'test', repo: MemoryRepo(plan: plan, days: firstDay(plan)));
     await Future<void>.delayed(Duration.zero);
     return s;
   }
@@ -118,11 +121,95 @@ void main() {
     s.dispose();
   });
 
+  group('day one', () {
+    final today = dayOnly(DateTime.now());
+    final late = Plan(start: addDays(today, -6), reviewPages: const [600, 601], newPages: fresh, testWeek: true);
+    Future<(AppState, MemoryRepo)> open(Plan plan, [Map<String, DayLog>? days]) async {
+      final repo = MemoryRepo(plan: plan, days: days);
+      final s = AppState(uid: 'test', repo: repo);
+      await Future<void>.delayed(Duration.zero);
+      return (s, repo);
+    }
+
+    test('a plan with nothing ticked starts today, with no missed days', () async {
+      final (s, repo) = await open(late);
+      expect(s.begun, isFalse);
+      expect(s.plan!.start, today);
+      expect(s.today!.index, 0);
+      expect(s.schedule!.days.map(s.statusOf), isNot(contains(DayStatus.missed)));
+      // The first tick fixes day one.
+      await s.setLog(s.todayKey, const DayLog(test: true));
+      await Future<void>.delayed(Duration.zero);
+      expect(s.begun, isTrue);
+      expect(Plan.fromMap(Map<String, dynamic>.from((await repo.userDoc().first)!['plan'] as Map)).start, today);
+      s.dispose();
+    });
+
+    test('a plan already begun keeps its days; only days after the first tick can be missed', () async {
+      final (s, _) = await open(late, {dateKey(addDays(today, -4)): const DayLog(test: true)});
+      expect(s.begun, isTrue);
+      expect(s.plan!.start, addDays(today, -6));
+      expect(s.schedule!.days.take(6).map(s.statusOf),
+          [DayStatus.unrecorded, DayStatus.unrecorded, DayStatus.done, DayStatus.missed, DayStatus.missed, DayStatus.missed]);
+      s.dispose();
+    });
+
+    test('weeks count from the day the user begins', () async {
+      final (fresh, _) = await open(late);
+      expect(fresh.planWeek, (number: 1, start: today, elapsed: 1));
+      fresh.dispose();
+      final plan = late.copyWith(start: addDays(today, -9));
+      final (s, _) = await open(plan, {dateKey(plan.start): const DayLog(test: true)});
+      expect(s.planWeek, (number: 2, start: addDays(today, -2), elapsed: 3));
+      s.dispose();
+    });
+
+    test('a future start date, and a plan older than the loaded days, are left alone', () async {
+      final (a, _) = await open(late.copyWith(start: addDays(today, 3)));
+      expect(a.plan!.start, addDays(today, 3));
+      a.dispose();
+      final (b, _) = await open(late.copyWith(start: addDays(today, -200)));
+      expect(b.plan!.start, addDays(today, -200));
+      b.dispose();
+    });
+  });
+
+  testWidgets('setup asks how to begin when there are pages already memorized', (tester) async {
+    final today = dayOnly(DateTime.now());
+    final plan = Plan(start: addDays(today, -3), reviewPages: const [600, 601], newPages: fresh);
+    final s = AppState(uid: 'test', repo: MemoryRepo(plan: plan, days: {dateKey(addDays(today, -3)): const DayLog(major: true)}));
+    await tester.binding.setSurfaceSize(const Size(390, 1600));
+    await tester.pumpWidget(ChangeNotifierProvider.value(
+      value: s,
+      child: MaterialApp(
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: OnboardingScreen(initial: plan, mode: SetupMode.review),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    final t = lookupAppLocalizations(const Locale('en'));
+    await tester.tap(find.textContaining(t.next).first);
+    await tester.pumpAndSettle();
+    expect(find.text(t.stepBegin), findsOneWidget);
+    await tester.tap(find.text(t.beginCheck));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.next));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.save));
+    await tester.pumpAndSettle();
+    // The plan had begun, so another way to begin is a new schedule from today.
+    expect(s.plan!.testWeek, isTrue);
+    expect(s.plan!.start, today);
+    expect(s.today!.kind, DayKind.test);
+    s.dispose();
+  });
+
   for (final lang in ['en', 'ar']) {
     testWidgets('editing the pace: half a page, own numbers, days ($lang)', (tester) async {
       final today = dayOnly(DateTime.now());
       final plan = Plan(start: addDays(today, -10), reviewPages: const [604], newPages: fresh);
-      final s = AppState(uid: 'test', repo: MemoryRepo(plan: plan));
+      final s = AppState(uid: 'test', repo: MemoryRepo(plan: plan, days: firstDay(plan)));
       await tester.binding.setSurfaceSize(const Size(390, 2400));
       await tester.pumpWidget(ChangeNotifierProvider.value(
         value: s,

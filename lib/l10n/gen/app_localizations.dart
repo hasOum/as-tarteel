@@ -473,18 +473,6 @@ abstract class AppLocalizations {
   /// **'The other days are for the weekly review.'**
   String get daysPerWeekHint;
 
-  /// No description provided for @testWeekTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Start with a test week'**
-  String get testWeekTitle;
-
-  /// No description provided for @testWeekHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Recite what you know from memory and colour each page green, yellow or red.'**
-  String get testWeekHint;
-
   /// No description provided for @finishOn.
   ///
   /// In en, this message translates to:
@@ -1616,7 +1604,7 @@ abstract class AppLocalizations {
   /// No description provided for @help5Body.
   ///
   /// In en, this message translates to:
-  /// **'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule.'**
+  /// **'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.'**
   String get help5Body;
 
   /// No description provided for @help6Title.
@@ -2510,19 +2498,19 @@ abstract class AppLocalizations {
   /// No description provided for @sameAsLastWeek.
   ///
   /// In en, this message translates to:
-  /// **'same as last week'**
+  /// **'same as this day last week'**
   String get sameAsLastWeek;
 
   /// No description provided for @moreThanLastWeek.
   ///
   /// In en, this message translates to:
-  /// **'{diff} vs last week'**
+  /// **'{diff} vs this day last week'**
   String moreThanLastWeek(String diff);
 
   /// No description provided for @lessThanLastWeek.
   ///
   /// In en, this message translates to:
-  /// **'{diff} vs last week'**
+  /// **'{diff} vs this day last week'**
   String lessThanLastWeek(String diff);
 
   /// No description provided for @statMemorized.
@@ -2570,7 +2558,7 @@ abstract class AppLocalizations {
   /// No description provided for @planDaysThisWeek.
   ///
   /// In en, this message translates to:
-  /// **'Full days of your plan (7 days)'**
+  /// **'Full days of your plan this week'**
   String get planDaysThisWeek;
 
   /// No description provided for @suggestedTitle.
@@ -2956,6 +2944,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} {prayer}'**
   String repAfter(int n, String prayer);
+
+  /// No description provided for @stepBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to begin?'**
+  String get stepBegin;
+
+  /// No description provided for @stepBeginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice for day one. You can change it until your first tick.'**
+  String get stepBeginHint;
+
+  /// No description provided for @beginTodayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Day one is the day you make your first tick. Until then, nothing counts as missed.'**
+  String get beginTodayHint;
+
+  /// No description provided for @beginEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing this starts a new schedule today. What you\'ve finished is kept.'**
+  String get beginEditHint;
+
+  /// No description provided for @beginNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Start memorizing and murajaa now'**
+  String get beginNow;
+
+  /// No description provided for @beginNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New pages and review from day one.'**
+  String get beginNowHint;
+
+  /// No description provided for @beginNowReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Start murajaa now'**
+  String get beginNowReview;
+
+  /// No description provided for @beginNowReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily review from day one.'**
+  String get beginNowReviewHint;
+
+  /// No description provided for @beginCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and colour my pages first'**
+  String get beginCheck;
+
+  /// No description provided for @beginCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a week, recite what you know and colour each page green, yellow or red. Then the plan begins.'**
+  String get beginCheckHint;
+
+  /// No description provided for @notBegun.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to begin'**
+  String get notBegun;
+
+  /// No description provided for @endCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish checking and start the plan'**
+  String get endCheck;
+
+  /// No description provided for @endCheckConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one.'**
+  String get endCheckConfirm;
 }
 
 class _AppLocalizationsDelegate

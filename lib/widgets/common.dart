@@ -25,6 +25,7 @@ String statusName(AppLocalizations t, DayStatus s) => switch (s) {
       DayStatus.missed => t.statusMissed,
       DayStatus.today => t.statusToday,
       DayStatus.upcoming => t.statusUpcoming,
+      DayStatus.unrecorded => t.wNotRecorded,
     };
 
 Color statusColor(DayStatus s, ColorScheme cs) => switch (s) {
@@ -32,7 +33,7 @@ Color statusColor(DayStatus s, ColorScheme cs) => switch (s) {
       DayStatus.partial => AppColors.yellow,
       DayStatus.missed => AppColors.red,
       DayStatus.today => AppColors.gold,
-      DayStatus.upcoming => cs.outline,
+      DayStatus.upcoming || DayStatus.unrecorded => cs.outline,
     };
 
 IconData statusIcon(DayStatus s) => switch (s) {
@@ -41,6 +42,7 @@ IconData statusIcon(DayStatus s) => switch (s) {
       DayStatus.missed => Icons.cancel_outlined,
       DayStatus.today => Icons.radio_button_checked,
       DayStatus.upcoming => Icons.radio_button_unchecked,
+      DayStatus.unrecorded => Icons.remove_circle_outline,
     };
 
 /// Runs of consecutive pages, sorted: [440, 441, 442, 511] -> [(440, 442), (511, 511)].
