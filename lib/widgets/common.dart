@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +6,7 @@ import '../logic/schedule.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import 'gradients.dart';
 
 bool isArabic(BuildContext context) => Localizations.localeOf(context).languageCode == 'ar';
 
@@ -75,12 +74,16 @@ String rangeText(AppLocalizations t, List<int> pages) {
 String shortRange(AppLocalizations t, List<int> pages) => pages.isEmpty ? '' : _runs(t, pages, max: 2);
 
 class StatusChip extends StatelessWidget {
-  const StatusChip(this.status, {super.key});
+  const StatusChip(this.status, {super.key, this.onDark = false});
   final DayStatus status;
+
+  /// Lighter colours, for the green cards.
+  final bool onDark;
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final c = statusColor(status, Theme.of(context).colorScheme);
+    final base = statusColor(status, Theme.of(context).colorScheme);
+    final c = onDark ? Color.lerp(base, Colors.white, .6)! : base;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(color: c.withValues(alpha: .15), borderRadius: BorderRadius.circular(99)),
@@ -117,7 +120,15 @@ class PageCounter extends StatelessWidget {
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        SizedBox(width: 92, height: 92, child: CustomPaint(painter: _Ring(total / 30, theme.colorScheme.surfaceContainerHighest))),
+        SizedBox(width: 92, height: 92, child: CustomPaint(
+            painter: GradientRingPainter(
+              value: total / 30,
+              from: AppColors.green,
+              to: const Color(0xFF7FD1AE),
+              track: theme.colorScheme.surfaceContainerHighest,
+              stroke: 10,
+            ),
+          )),
         const SizedBox(width: 16),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -149,8 +160,8 @@ class PageCounter extends StatelessWidget {
           width: double.infinity,
           child: FilledButton.icon(
             style: item.complete
-                ? FilledButton.styleFrom(backgroundColor: AppColors.green)
-                : FilledButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: const Color(0xFF14231D)),
+                ? filledStyle(AppColors.green)
+                : goldButtonStyle(),
             onPressed: () => s.setPageDone(dayKey, page, !item.ok),
             icon: Icon(item.complete ? Icons.check_circle : Icons.check),
             label: Text(item.complete ? t.memorized : t.markMemorized),
@@ -195,7 +206,7 @@ class _StepRow extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: value >= i ? primary : Colors.transparent,
+                    gradient: value >= i ? AppGradients.solid(theme.brightness, primary) : null,
                     border: Border.all(color: primary, width: 2),
                   ),
                   child: Text('$i',
@@ -216,30 +227,6 @@ class _StepRow extends StatelessWidget {
       ]),
     );
   }
-}
-
-class _Ring extends CustomPainter {
-  _Ring(this.progress, this.track);
-  final double progress;
-  final Color track;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const stroke = 10.0;
-    final r = (Offset.zero & size).deflate(stroke / 2);
-    canvas.drawArc(r, 0, math.pi * 2, false, Paint()
-      ..color = track
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke);
-    canvas.drawArc(r, -math.pi / 2, math.pi * 2 * progress.clamp(0, 1), false, Paint()
-      ..color = AppColors.green
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = stroke);
-  }
-
-  @override
-  bool shouldRepaint(_Ring old) => old.progress != progress || old.track != track;
 }
 
 /// A tickable task row (minor review, major review, test, weekly review).

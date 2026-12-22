@@ -7,6 +7,7 @@ import '../services/prayer_times.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/gradients.dart';
 import '../widgets/worship_common.dart';
 
 
@@ -103,8 +104,8 @@ class _WorshipChooseScreenState extends State<WorshipChooseScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.wChoose)),
-      body: ListView(
+      appBar: AppBar(flexibleSpace: const GradientBar(), title: Text(t.wChoose)),
+      body: GradientBody(child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(t.wChooseHint, style: TextStyle(color: theme.hintColor)),
@@ -220,7 +221,7 @@ class _WorshipChooseScreenState extends State<WorshipChooseScreen> {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }

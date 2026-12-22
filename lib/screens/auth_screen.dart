@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../theme.dart';
+import '../widgets/gradients.dart';
 import '../widgets/language_switch.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -108,17 +109,17 @@ class _AuthScreenState extends State<AuthScreen> {
     final t = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return Scaffold(
-      body: ListView(
+      body: GradientBody(child: ListView(
         padding: EdgeInsets.zero,
         children: [
           Container(
-            color: AppColors.deep,
+            decoration: const BoxDecoration(gradient: AppGradients.deep),
             padding: EdgeInsets.fromLTRB(24, MediaQuery.paddingOf(context).top + 18, 24, 34),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Align(alignment: AlignmentDirectional.centerEnd, child: LanguageSwitch(onDark: true)),
               const SizedBox(height: 18),
               const Text('الترتيل', style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 44, color: Colors.white, height: 1.3)),
-              const Text('As Tarteel', style: TextStyle(color: AppColors.gold, fontSize: 18, fontWeight: FontWeight.w700)),
+              const Text('As Tarteel', style: TextStyle(color: AppColors.goldLight, fontSize: 18, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               Text(t.tagline, style: const TextStyle(color: Colors.white70, fontSize: 16)),
             ]),
@@ -208,7 +209,7 @@ class _AuthScreenState extends State<AuthScreen> {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }
