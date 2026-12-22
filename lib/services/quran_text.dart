@@ -30,7 +30,7 @@ class TajweedAyah {
   const TajweedAyah(this.id, this.surah, this.number, this.runs);
 }
 
-/// Quran text bundled with the app (King Fahd Complex data), for Hafs and Warsh,
+/// Quran text bundled with the app (King Fahd Complex data), for Hafs, Warsh and Qalun,
 /// and the Hafs text with tajweed colours (Tanzil text + github.com/cpfair/quran-tajweed, CC BY 4.0).
 class QuranText {
   static Map<int, List<TajweedAyah>>? _tajweed;
@@ -61,7 +61,11 @@ class QuranText {
 
   static final Map<Riwayah, Map<int, List<Ayah>>> _byPage = {};
 
-  static String fontFamily(Riwayah r) => r == Riwayah.warsh ? 'KFGQPCWarsh' : 'KFGQPCHafs';
+  static String fontFamily(Riwayah r) => switch (r) {
+        Riwayah.hafs => 'KFGQPCHafs',
+        Riwayah.warsh => 'KFGQPCWarsh',
+        Riwayah.qalun => 'KFGQPCQalun',
+      };
 
   static Future<List<Ayah>> page(Riwayah r, int page) async {
     final data = _byPage[r] ??= await _load(r);
@@ -97,7 +101,21 @@ class QuranText {
     Reciter('w.jazairi', 'Yassine Al-Jazairi', 'ياسين الجزائري', 'https://cdn.mp3quran.net/audio/yassen-jazairi/r1/{s}.mp3'),
   ];
 
-  static List<Reciter> reciters(Riwayah r) => r == Riwayah.warsh ? warshReciters : hafsReciters;
+  // Qalun: whole surahs, like Warsh (the "Rewayat Qalon A'n Nafi'" recordings of mp3quran.net).
+  static const qalunReciters = [
+    Reciter('q.husary', 'Mahmoud Khalil Al-Husary (Qalun)', 'محمود خليل الحصري (قالون)', 'https://cdn.mp3quran.net/audio/mahmoud-husary/r5/{s}.mp3'),
+    Reciter('q.hudhaifi', 'Ali Al-Hudhaifi (Qalun)', 'علي الحذيفي (قالون)', 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r2/{s}.mp3'),
+    Reciter('q.dokali', 'Al-Dokali Mohammad Al-Alim', 'الدوكالي محمد العالم', 'https://cdn.mp3quran.net/audio/dokali-alim/r1/{s}.mp3'),
+    Reciter('q.tarabulsi', 'Ahmad Al-Tarabulsi', 'أحمد الطرابلسي', 'https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/{s}.mp3'),
+    Reciter('q.abusnaina', 'Muhammad Abu Sneina', 'محمد أبو سنينة', 'https://cdn.mp3quran.net/audio/muhammad-abusnaina/r1/{s}.mp3'),
+    Reciter('q.kshidan', 'Ibrahim Kshidan', 'إبراهيم كشيدان', 'https://cdn.mp3quran.net/audio/ibrahim-kshidan/r1/{s}.mp3'),
+  ];
+
+  static List<Reciter> reciters(Riwayah r) => switch (r) {
+        Riwayah.hafs => hafsReciters,
+        Riwayah.warsh => warshReciters,
+        Riwayah.qalun => qalunReciters,
+      };
 
   static Reciter reciter(Riwayah r, String? id) =>
       reciters(r).firstWhere((x) => x.id == id, orElse: () => reciters(r).first);

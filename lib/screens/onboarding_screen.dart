@@ -6,6 +6,7 @@ import '../data/quran.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/schedule.dart';
 import '../models/models.dart';
+import '../services/quran_text.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -274,7 +275,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _riwayahStep(AppLocalizations t) {
-    Widget card(Riwayah r, String title, String hint, String sample) {
+    Widget card(Riwayah r, String hint, String sample) {
       final on = _riwayah == r;
       return Card(
         shape: RoundedRectangleBorder(
@@ -291,13 +292,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const SizedBox(width: 14),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                  Text(riwayahName(t, r), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   Text(hint, style: TextStyle(color: Theme.of(context).hintColor)),
                   const SizedBox(height: 8),
                   Directionality(
                     textDirection: TextDirection.rtl,
                     child: Text(sample,
-                        style: TextStyle(fontFamily: r == Riwayah.warsh ? 'KFGQPCWarsh' : 'KFGQPCHafs', fontSize: 22, height: 1.9)),
+                        style: TextStyle(fontFamily: QuranText.fontFamily(r), fontSize: 22, height: 1.9)),
                   ),
                 ]),
               ),
@@ -308,8 +309,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
 
     return ListView(padding: const EdgeInsets.all(16), children: [
-      card(Riwayah.hafs, t.hafs, t.hafsHint, 'مَٰلِكِ يَوۡمِ ٱلدِّينِ'),
-      card(Riwayah.warsh, t.warsh, t.warshHint, 'مَلِكِ يَوْمِ اِ۬لدِّينِۖ'),
+      card(Riwayah.hafs, t.hafsHint, 'مَٰلِكِ يَوۡمِ ٱلدِّينِ'),
+      card(Riwayah.warsh, t.warshHint, 'مَلِكِ يَوْمِ اِ۬لدِّينِۖ'),
+      card(Riwayah.qalun, t.qalunHint, 'مَلِكِ يَوْمِ اِ۬لدِّينِۖ'),
     ]);
   }
 

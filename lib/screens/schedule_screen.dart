@@ -66,7 +66,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(plan.riwayah == Riwayah.warsh ? t.warsh : t.hafs, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                Text(riwayahName(t, plan.riwayah), style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text(t.progressDays(doneCount, past.length),
                     style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),

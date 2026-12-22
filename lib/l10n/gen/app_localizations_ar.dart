@@ -129,6 +129,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get warshHint => 'يُقرأ بها في المغرب والمغرب العربي وغرب إفريقيا.';
 
   @override
+  String get qalun => 'قالون عن نافع';
+
+  @override
+  String get qalunHint => 'يُقرأ بها في ليبيا وتونس وبعض موريتانيا.';
+
+  @override
   String get setupTitle => 'إعداد خطتك';
 
   @override
@@ -535,11 +541,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get repeat => 'تكرار';
 
   @override
-  String get warshAudioNote => 'صوت رواية ورش يشغّل السورة كاملة.';
+  String get surahAudioNote => 'الصوت في هذه الرواية يشغّل السورة كاملة.';
 
   @override
   String get sourceNote =>
-      'النص والخطوط: مجمع الملك فهد لطباعة المصحف الشريف (حفص وورش). الصوت: islamic.network (حفص)، mp3quran.net (ورش).';
+      'النص والخطوط: مجمع الملك فهد لطباعة المصحف الشريف (حفص وورش وقالون). الصوت: islamic.network (حفص)، mp3quran.net (ورش وقالون).';
 
   @override
   String get remindersTitle => 'التذكيرات اليومية';
@@ -896,7 +902,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help1Body =>
-      'اختر روايتك (حفص أو ورش)، وما تحفظه من قبل (المراجعة)، وما تريد حفظه (الحفظ). يمكنك الاختيار بالسورة أو الجزء أو الحزب أو بنطاق الصفحات، ثم اختر إيقاعك. تغيّرها متى شئت بأزرار التعديل في صفحة اليوم.';
+      'اختر روايتك (حفص أو ورش أو قالون)، وما تحفظه من قبل (المراجعة)، وما تريد حفظه (الحفظ). يمكنك الاختيار بالسورة أو الجزء أو الحزب أو بنطاق الصفحات، ثم اختر إيقاعك. تغيّرها متى شئت بأزرار التعديل في صفحة اليوم.';
 
   @override
   String get help2Title => '2. اليوم';
@@ -938,7 +944,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help7Body =>
-      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش: تُشغَّل السورة كاملة.';
+      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش وقالون: تُشغَّل السورة كاملة.';
 
   @override
   String get help8Title => '8. التذكيرات';

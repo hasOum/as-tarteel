@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../data/quran.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/schedule.dart';
 import '../models/models.dart';
@@ -10,6 +11,12 @@ import '../state/app_state.dart';
 import '../theme.dart';
 
 bool isArabic(BuildContext context) => Localizations.localeOf(context).languageCode == 'ar';
+
+String riwayahName(AppLocalizations t, Riwayah r) => switch (r) {
+      Riwayah.hafs => t.hafs,
+      Riwayah.warsh => t.warsh,
+      Riwayah.qalun => t.qalun,
+    };
 
 String kindName(AppLocalizations t, DayKind k) => switch (k) {
       DayKind.test => t.kindTest,
