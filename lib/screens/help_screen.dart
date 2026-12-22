@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
-import '../theme.dart';
+import '../widgets/gradients.dart';
 
 /// "How the app works": the whole app explained in plain words.
 class HelpScreen extends StatelessWidget {
@@ -23,10 +23,9 @@ class HelpScreen extends StatelessWidget {
       (Icons.tune, t.help10Title, t.help10Body),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(t.howItWorks)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Card(
-          color: AppColors.deep,
+      appBar: AppBar(flexibleSpace: const GradientBar(), title: Text(t.howItWorks)),
+      body: GradientBody(child: ListView(padding: const EdgeInsets.all(16), children: [
+        GradientCard(
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Text(t.helpIntro, style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.6)),
@@ -37,7 +36,7 @@ class HelpScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                CircleAvatar(backgroundColor: AppColors.deep, foregroundColor: AppColors.gold, child: Icon(icon)),
+                GradientBadge(child: Icon(icon)),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -49,7 +48,7 @@ class HelpScreen extends StatelessWidget {
               ]),
             ),
           ),
-      ]),
+      ])),
     );
   }
 }

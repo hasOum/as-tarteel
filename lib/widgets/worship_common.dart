@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/worship.dart';
 import '../theme.dart';
+import 'gradients.dart';
 
 String worshipGroupName(AppLocalizations t, WorshipGroup g) => switch (g) {
   WorshipGroup.prayers => t.wGroupPrayers,
@@ -134,7 +135,7 @@ class TickCircle extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: value ? AppColors.green : Colors.transparent,
+        gradient: value ? AppGradients.shade(AppColors.green) : null,
         border: Border.all(color: value ? AppColors.green : primary.withValues(alpha: .6), width: 2),
       ),
       child: value ? Icon(Icons.check, color: Colors.white, size: size * .6) : null,
@@ -159,12 +160,14 @@ class ScoreRing extends StatelessWidget {
       alignment: Alignment.center,
       children: [
         Positioned.fill(
-          child: CircularProgressIndicator(
-            value: value.clamp(0, 1),
-            strokeWidth: stroke,
-            strokeCap: StrokeCap.round,
-            color: color ?? AppColors.gold,
-            backgroundColor: track ?? Colors.white24,
+          child: CustomPaint(
+            painter: GradientRingPainter(
+              value: value,
+              from: color ?? AppColors.gold,
+              to: color == null || color == AppColors.gold ? AppColors.goldLight : Color.lerp(color, Colors.white, .35)!,
+              track: track ?? Colors.white24,
+              stroke: stroke,
+            ),
           ),
         ),
         ?child,

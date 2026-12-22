@@ -8,6 +8,7 @@ import '../state/app_state.dart';
 import '../state/prefs.dart';
 import '../theme.dart';
 import '../widgets/display_prefs.dart';
+import '../widgets/gradients.dart';
 import '../widgets/language_switch.dart';
 import '../widgets/prayer_prefs.dart';
 import '../widgets/worship_common.dart' show worshipCategoryIcon, worshipGroupName, worshipItemName;
@@ -31,18 +32,17 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     final hints = [t.welcomeStep1Hint, t.welcomeStep2Hint, t.welcomeStep3Hint];
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const GradientBar(),
         title: Text(t.welcomeTitle),
         actions: const [Padding(padding: EdgeInsetsDirectional.only(end: 12), child: LanguageSwitch(onDark: true))],
       ),
-      body: Column(children: [
-        LinearProgressIndicator(value: (_i + 1) / 3, color: AppColors.gold, minHeight: 4),
+      body: GradientBody(child: Column(children: [
+        GradientProgress(value: (_i + 1) / 3, minHeight: 4, radius: 0, track: theme.colorScheme.surfaceContainerHighest),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
           child: Row(children: [
-            CircleAvatar(
+            GradientBadge(
               radius: 16,
-              backgroundColor: AppColors.deep,
-              foregroundColor: AppColors.gold,
               child: Text('${_i + 1}', style: const TextStyle(fontWeight: FontWeight.w700)),
             ),
             const SizedBox(width: 12),
@@ -96,7 +96,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             ]),
           ),
         ),
-      ]),
+      ])),
     );
   }
 

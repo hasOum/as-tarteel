@@ -10,6 +10,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/gradients.dart';
 
 /// The weekly summary: pages memorized, pages reviewed and worship in the plan's current week (weeks count from
 /// the user's day one), compared with the same days of the week before, and the streaks.
@@ -42,21 +43,20 @@ class SummaryScreen extends StatelessWidget {
             if (compare) Text(
               diff == 0 ? t.sameAsLastWeek : (diff > 0 ? t.moreThanLastWeek('+$diff$unit') : t.lessThanLastWeek('$diff$unit')),
               textAlign: TextAlign.center,
-              style: TextStyle(color: diff > 0 ? AppColors.gold : Colors.white60, fontSize: 12),
+              style: TextStyle(color: diff > 0 ? AppColors.goldLight : Colors.white60, fontSize: 12),
             ),
           ]),
         );
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.weeklySummary)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Card(
-          color: AppColors.deep,
+      appBar: AppBar(flexibleSpace: const GradientBar(), title: Text(t.weeklySummary)),
+      body: GradientBody(child: ListView(padding: const EdgeInsets.all(16), children: [
+        GradientCard(
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${pw == null ? '' : '${t.weekN(pw.number)} · '}${range.format(week.days.first.date)} – ${range.format(week.days.last.date)}',
-                  style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700)),
               const SizedBox(height: 12),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 stat('${sofar.hifz}', t.statMemorized, sofar.hifz - last.hifz),
@@ -117,7 +117,7 @@ class SummaryScreen extends StatelessWidget {
             ]),
           ),
         ),
-      ]),
+      ])),
     );
   }
 }
@@ -156,7 +156,8 @@ class _BarCard extends StatelessWidget {
                       width: 14,
                       height: values[i] <= 0 ? 2 : (values[i] / top * h).clamp(4, h),
                       decoration: BoxDecoration(
-                        color: values[i] <= 0 ? theme.dividerColor : color,
+                        color: values[i] <= 0 ? theme.dividerColor : null,
+                        gradient: values[i] <= 0 ? null : AppGradients.shade(color),
                         borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
                       ),
                     ),
