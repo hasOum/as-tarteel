@@ -12,6 +12,8 @@ import 'worship_screen.dart';
 import 'help_screen.dart';
 import '../services/home_widget_sync.dart';
 import '../services/reminder_sync.dart';
+import '../theme.dart';
+import '../widgets/gradients.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -62,6 +64,7 @@ class _HomeShellState extends State<HomeShell> {
     final titles = [t.today, t.schedule, t.pages, t.mushaf, t.worship];
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const GradientBar(),
         title: Text(titles[_tab], style: const TextStyle(fontWeight: FontWeight.w700)),
         actions: [
           if (context.watch<AppState>().syncing)
@@ -84,23 +87,27 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-      body: IndexedStack(index: _tab, children: [
+      body: GradientBody(child: IndexedStack(index: _tab, children: [
         const TodayScreen(),
         const ScheduleScreen(),
         const PagesScreen(),
         MushafScreen(key: _mushafKey),
         const WorshipScreen(),
-      ]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: _go,
-        destinations: [
-          NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today), label: t.today),
-          NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month), label: t.schedule),
-          NavigationDestination(icon: const Icon(Icons.grid_view_outlined), selectedIcon: const Icon(Icons.grid_view), label: t.pages),
-          NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: t.mushaf),
-          NavigationDestination(icon: const Icon(Icons.mosque_outlined), selectedIcon: const Icon(Icons.mosque), label: t.worship),
-        ],
+      ])),
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(gradient: AppGradients.nav(Theme.of(context).brightness)),
+        child: NavigationBar(
+          backgroundColor: Colors.transparent,
+          selectedIndex: _tab,
+          onDestinationSelected: _go,
+          destinations: [
+            NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today), label: t.today),
+            NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month), label: t.schedule),
+            NavigationDestination(icon: const Icon(Icons.grid_view_outlined), selectedIcon: const Icon(Icons.grid_view), label: t.pages),
+            NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: t.mushaf),
+            NavigationDestination(icon: const Icon(Icons.mosque_outlined), selectedIcon: const Icon(Icons.mosque), label: t.worship),
+          ],
+        ),
       ),
     );
   }

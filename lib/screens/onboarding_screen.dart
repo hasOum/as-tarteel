@@ -9,6 +9,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/gradients.dart';
 import '../widgets/language_switch.dart';
 import '../widgets/plan_words.dart';
 import '../widgets/portion.dart';
@@ -137,6 +138,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     };
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const GradientBar(),
         title: Text(switch (widget.mode) {
           SetupMode.review => t.editReview,
           SetupMode.hifz => t.editHifz,
@@ -144,8 +146,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         }),
         actions: const [Padding(padding: EdgeInsetsDirectional.only(end: 12), child: LanguageSwitch(onDark: true))],
       ),
-      body: Column(children: [
-        LinearProgressIndicator(value: (_i + 1) / _steps.length, color: AppColors.gold, minHeight: 4),
+      body: GradientBody(child: Column(children: [
+        GradientProgress(value: (_i + 1) / _steps.length, minHeight: 4, radius: 0, track: Theme.of(context).colorScheme.surfaceContainerHighest),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -237,7 +239,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ]),
           ),
         ),
-      ]),
+      ])),
     );
   }
 
@@ -266,7 +268,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       for (final (icon, text) in items)
         Card(
           child: ListTile(
-            leading: CircleAvatar(backgroundColor: AppColors.deep, foregroundColor: AppColors.gold, child: Icon(icon)),
+            leading: GradientBadge(child: Icon(icon)),
             title: Text(text),
           ),
         ),
@@ -398,18 +400,17 @@ class PlanWordsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    return Card(
-      color: AppColors.deep,
+    return GradientCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(t.planInWords, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 16)),
+          Text(t.planInWords, style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700, fontSize: 16)),
           const SizedBox(height: 6),
           for (final line in planInWords(t, plan, schedule, arabic: isArabic(context)))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('•  ', style: TextStyle(color: AppColors.gold)),
+                const Text('•  ', style: TextStyle(color: AppColors.goldLight)),
                 Expanded(child: Text(line, style: const TextStyle(color: Colors.white, height: 1.5))),
               ]),
             ),

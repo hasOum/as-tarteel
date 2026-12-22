@@ -157,6 +157,7 @@ class _Tile extends StatelessWidget {
     final fg = c == PageColor.none ? theme.colorScheme.onSurface : AppColors.onColor(c);
     return Material(
       color: c == PageColor.none ? theme.cardTheme.color : AppColors.of(c),
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
@@ -167,16 +168,19 @@ class _Tile extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: () => showPageSheet(context, page),
-        child: Stack(children: [
-          Center(child: Text('$page', style: TextStyle(fontWeight: FontWeight.w700, color: fg))),
-          if (st.done) PositionedDirectional(top: 3, start: 5, child: Text('✓', style: TextStyle(fontSize: 11, color: fg))),
-          if (st.note.isNotEmpty)
-            PositionedDirectional(
-              bottom: 5,
-              end: 6,
-              child: Container(width: 6, height: 6, decoration: BoxDecoration(color: fg.withValues(alpha: .8), shape: BoxShape.circle)),
-            ),
-        ]),
+        child: Ink(
+          decoration: BoxDecoration(gradient: c == PageColor.none ? null : AppGradients.shade(AppColors.of(c))),
+          child: Stack(children: [
+            Center(child: Text('$page', style: TextStyle(fontWeight: FontWeight.w700, color: fg))),
+            if (st.done) PositionedDirectional(top: 3, start: 5, child: Text('✓', style: TextStyle(fontSize: 11, color: fg))),
+            if (st.note.isNotEmpty)
+              PositionedDirectional(
+                bottom: 5,
+                end: 6,
+                child: Container(width: 6, height: 6, decoration: BoxDecoration(color: fg.withValues(alpha: .8), shape: BoxShape.circle)),
+              ),
+          ]),
+        ),
       ),
     );
   }

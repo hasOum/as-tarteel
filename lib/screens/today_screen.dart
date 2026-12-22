@@ -10,6 +10,7 @@ import '../models/worship.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/gradients.dart';
 import '../logic/weekly.dart';
 import '../state/prefs.dart';
 import '../widgets/prayer_prefs.dart';
@@ -45,8 +46,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
     return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
       // ---------- header ----------
-      Card(
-        color: AppColors.deep,
+      GradientCard(
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -54,10 +54,10 @@ class _TodayScreenState extends State<TodayScreen> {
               Expanded(
                 child: Text(
                   before ? t.statusUpcoming : '${t.weekN(day.week)} · ${t.dayN(day.index + 1)}',
-                  style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700),
+                  style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700),
                 ),
               ),
-              if (!before && tasks.isNotEmpty) StatusChip(status),
+              if (!before && tasks.isNotEmpty) StatusChip(status, onDark: true),
             ]),
             const SizedBox(height: 6),
             Text(
@@ -69,15 +69,7 @@ class _TodayScreenState extends State<TodayScreen> {
             Text(intl.DateFormat.yMMMMEEEEd(ar ? 'ar' : 'en').format(s.now), style: const TextStyle(color: Colors.white70)),
             if (tasks.isNotEmpty) ...[
               const SizedBox(height: 12),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: LinearProgressIndicator(
-                  value: done / tasks.length,
-                  minHeight: 8,
-                  color: AppColors.gold,
-                  backgroundColor: Colors.white24,
-                ),
-              ),
+              GradientProgress(value: done / tasks.length),
               const SizedBox(height: 6),
               Text(done == tasks.length ? t.allDone : t.tasksDone(done, tasks.length),
                   style: const TextStyle(color: Colors.white)),

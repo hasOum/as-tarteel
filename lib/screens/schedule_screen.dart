@@ -9,6 +9,7 @@ import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/gradients.dart';
 
 const _headerH = 44.0;
 const _rowH = 78.0;
@@ -61,34 +62,25 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
         sliver: SliverToBoxAdapter(
-          child: Card(
-            color: AppColors.deep,
+          child: GradientCard(
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(plan.riwayah == Riwayah.warsh ? t.warsh : t.hafs, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                Text(plan.riwayah == Riwayah.warsh ? t.warsh : t.hafs, style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text(t.progressDays(doneCount, past.length),
                     style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: LinearProgressIndicator(
-                    value: sched.days.isEmpty ? 0 : doneCount / sched.days.length,
-                    minHeight: 8,
-                    color: AppColors.gold,
-                    backgroundColor: Colors.white24,
-                  ),
-                ),
+                GradientProgress(value: sched.days.isEmpty ? 0 : doneCount / sched.days.length),
                 const SizedBox(height: 8),
                 Text('${t.startDate}: ${intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(plan.start)}',
                     style: const TextStyle(color: Colors.white70)),
                 if (missed > 0) ...[
                   const SizedBox(height: 10),
-                  Text(t.missedDays(missed), style: const TextStyle(color: Color(0xFFFFB4AB), fontWeight: FontWeight.w700)),
+                  Text(t.missedDays(missed), style: const TextStyle(color: Color(0xFFFFCDC6), fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   FilledButton.icon(
-                    style: FilledButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: const Color(0xFF14231D)),
+                    style: goldButtonStyle(),
                     onPressed: () => _confirmRestart(context, s),
                     icon: const Icon(Icons.restart_alt),
                     label: Text(t.restart),
