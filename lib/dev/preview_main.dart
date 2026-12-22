@@ -63,6 +63,7 @@ class MemoryRepo implements DataRepo {
 void main() {
   const lang = String.fromEnvironment('LANG_CODE', defaultValue: 'ar');
   const onboarding = bool.fromEnvironment('ONBOARDING');
+  const notBegun = bool.fromEnvironment('NOT_BEGUN'); // a plan set up days ago with nothing ticked
   final now = DateTime.now();
   final riwayah = riwayahFromCode(const String.fromEnvironment('RIWAYAH', defaultValue: 'hafs'));
   final known = Quran.pagesOfSurahs(riwayah, [for (var s = 78; s <= 114; s++) s]);
@@ -101,7 +102,7 @@ void main() {
     uid: 'preview',
     name: 'Yassmine',
     email: 'preview@example.com',
-    repo: MemoryRepo(plan: onboarding ? null : plan, pages: pages, days: days, worship: worship),
+    repo: MemoryRepo(plan: onboarding ? null : plan, pages: pages, days: notBegun ? {} : days, worship: worship),
   );
   runApp(ChangeNotifierProvider<Prefs>(
     create: (_) {

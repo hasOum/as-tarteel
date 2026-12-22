@@ -9,6 +9,7 @@ import '../services/prayer_times.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/gradients.dart';
 import '../widgets/worship_common.dart';
 import 'worship_choose_screen.dart';
 import 'worship_stats_screen.dart';
@@ -173,8 +174,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
     final first = MaterialLocalizations.of(context).firstDayOfWeekIndex; // 0 = Sunday
     final weekStart = addDays(date, -((date.weekday % 7 - first) % 7));
     final today = dayOnly(s.now);
-    return Card(
-      color: AppColors.deep,
+    return GradientCard(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
         child: Column(
@@ -187,7 +187,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
                     children: [
                       Text(
                         _back == 0 ? '${t.today} · ${intl.DateFormat.EEEE(lang).format(date)}' : intl.DateFormat.EEEE(lang).format(date),
-                        style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700),
+                        style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -249,7 +249,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
     final log = s.worshipLog(key);
     final score = log.done.isEmpty ? null : s.worship.score(d, log);
     final fast = Worship.fastDay(d) != null;
-    final c = future ? Colors.white38 : (sel ? AppColors.gold : Colors.white);
+    final c = future ? Colors.white38 : (sel ? AppColors.goldLight : Colors.white);
     return InkResponse(
       onTap: future ? null : () => setState(() => _back = daysBetween(d, today)),
       child: Column(
@@ -282,7 +282,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
                   PositionedDirectional(
                     top: -4,
                     end: -2,
-                    child: Icon(Icons.brightness_3, size: 11, color: future ? Colors.white38 : AppColors.gold),
+                    child: Icon(Icons.brightness_3, size: 11, color: future ? Colors.white38 : AppColors.goldLight),
                   ),
               ],
             ),
@@ -296,7 +296,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
           Container(
             height: 3,
             width: 18,
-            decoration: BoxDecoration(color: sel ? AppColors.gold : Colors.transparent, borderRadius: BorderRadius.circular(2)),
+            decoration: BoxDecoration(color: sel ? AppColors.goldLight : Colors.transparent, borderRadius: BorderRadius.circular(2)),
           ),
         ],
       ),
@@ -522,6 +522,7 @@ class _PrayerTile extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: value ? AppColors.green : (dark ? const Color(0xFF13221C) : Colors.white),
+        clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: value ? AppColors.green : (dark ? const Color(0xFF24362E) : const Color(0xFFDDE7E1))),
@@ -529,7 +530,8 @@ class _PrayerTile extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: paused ? null : onTap,
-          child: Padding(
+          child: Ink(
+            decoration: BoxDecoration(gradient: value ? AppGradients.shade(AppColors.green) : null),
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Column(
               children: [

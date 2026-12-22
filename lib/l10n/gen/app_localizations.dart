@@ -485,18 +485,6 @@ abstract class AppLocalizations {
   /// **'The other days are for the weekly review.'**
   String get daysPerWeekHint;
 
-  /// No description provided for @testWeekTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Start with a test week'**
-  String get testWeekTitle;
-
-  /// No description provided for @testWeekHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Recite what you know from memory and colour each page green, yellow or red.'**
-  String get testWeekHint;
-
   /// No description provided for @finishOn.
   ///
   /// In en, this message translates to:
@@ -692,7 +680,7 @@ abstract class AppLocalizations {
   /// No description provided for @strengthenHint.
   ///
   /// In en, this message translates to:
-  /// **'Optional: your yellow and red pages, with 9 then 30.'**
+  /// **'Optional: your yellow and red pages, with your repetitions.'**
   String get strengthenHint;
 
   /// No description provided for @otherPage.
@@ -773,12 +761,6 @@ abstract class AppLocalizations {
   /// **'After Maghrib'**
   String get afterMaghrib;
 
-  /// No description provided for @sevenTimes.
-  ///
-  /// In en, this message translates to:
-  /// **'7 times'**
-  String get sevenTimes;
-
   /// No description provided for @inWitr.
   ///
   /// In en, this message translates to:
@@ -791,29 +773,11 @@ abstract class AppLocalizations {
   /// **'To seal it before sleep'**
   String get witrSub;
 
-  /// No description provided for @ofThirty.
-  ///
-  /// In en, this message translates to:
-  /// **'of 30'**
-  String get ofThirty;
-
-  /// No description provided for @firstNine.
-  ///
-  /// In en, this message translates to:
-  /// **'First memorization: {n} of 9'**
-  String firstNine(int n);
-
   /// No description provided for @remaining.
   ///
   /// In en, this message translates to:
   /// **'{n} left, spread over the prayers'**
   String remaining(int n);
-
-  /// No description provided for @complete.
-  ///
-  /// In en, this message translates to:
-  /// **'30 complete, masha\'Allah'**
-  String get complete;
 
   /// No description provided for @streakTitle.
   ///
@@ -898,24 +862,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
-
-  /// No description provided for @method.
-  ///
-  /// In en, this message translates to:
-  /// **'The method'**
-  String get method;
-
-  /// No description provided for @method9.
-  ///
-  /// In en, this message translates to:
-  /// **'9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.'**
-  String get method9;
-
-  /// No description provided for @methodReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Minor review: your last 20 pages, every day. Major review: everything else, in rotation.'**
-  String get methodReview;
 
   /// No description provided for @statusTitle.
   ///
@@ -1106,25 +1052,25 @@ abstract class AppLocalizations {
   /// No description provided for @remFajr.
   ///
   /// In en, this message translates to:
-  /// **'After Fajr: listen, read and recite (9)'**
+  /// **'After Fajr: listen, read and recite'**
   String get remFajr;
 
   /// No description provided for @remDhuhr.
   ///
   /// In en, this message translates to:
-  /// **'After Dhuhr: 7 repetitions'**
+  /// **'After Dhuhr: repeat today\'s page'**
   String get remDhuhr;
 
   /// No description provided for @remAsr.
   ///
   /// In en, this message translates to:
-  /// **'After Asr: 7 repetitions'**
+  /// **'After Asr: repeat today\'s page'**
   String get remAsr;
 
   /// No description provided for @remMaghrib.
   ///
   /// In en, this message translates to:
-  /// **'After Maghrib: 7 repetitions'**
+  /// **'After Maghrib: repeat today\'s page'**
   String get remMaghrib;
 
   /// No description provided for @remNight.
@@ -1214,7 +1160,7 @@ abstract class AppLocalizations {
   /// No description provided for @hifzInfo.
   ///
   /// In en, this message translates to:
-  /// **'{n} pages to memorize · {k} a day · {d} days a week'**
+  /// **'{n} pages to memorize · {k} a day · {d, plural, =1{1 day} other{{d} days}} a week'**
   String hifzInfo(int n, int k, int d);
 
   /// No description provided for @finishDate.
@@ -1550,8 +1496,8 @@ abstract class AppLocalizations {
   /// No description provided for @wordsMinor.
   ///
   /// In en, this message translates to:
-  /// **'Every day you also review your last 20 memorized pages (minor review).'**
-  String get wordsMinor;
+  /// **'Every day you also review your last {n} memorized pages (minor review).'**
+  String wordsMinor(int n);
 
   /// No description provided for @wordsMajor.
   ///
@@ -1622,7 +1568,7 @@ abstract class AppLocalizations {
   /// No description provided for @help1Body.
   ///
   /// In en, this message translates to:
-  /// **'Choose your riwayah (Hafs, Warsh or Qalun), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace. Change it any time with the edit buttons on the Today page.'**
+  /// **'Choose your riwayah (Hafs, Warsh or Qalun), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.'**
   String get help1Body;
 
   /// No description provided for @help2Title.
@@ -1640,13 +1586,13 @@ abstract class AppLocalizations {
   /// No description provided for @help3Title.
   ///
   /// In en, this message translates to:
-  /// **'3. The 9-then-30 method'**
+  /// **'3. How you memorize a page'**
   String get help3Title;
 
   /// No description provided for @help3Body.
   ///
   /// In en, this message translates to:
-  /// **'For a new page: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that\'s 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go.'**
+  /// **'You choose how many times to repeat each new page. The suggested way is 9 then 30: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that\'s 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go. You can also keep only the first 9, set your own numbers, or not count at all: tap Edit what I memorize.'**
   String get help3Body;
 
   /// No description provided for @help4Title.
@@ -1658,7 +1604,7 @@ abstract class AppLocalizations {
   /// No description provided for @help4Body.
   ///
   /// In en, this message translates to:
-  /// **'Minor review: your last 20 memorized pages, every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.'**
+  /// **'Minor review: your latest memorized pages (20, or the number you choose), every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.'**
   String get help4Body;
 
   /// No description provided for @help5Title.
@@ -1670,7 +1616,7 @@ abstract class AppLocalizations {
   /// No description provided for @help5Body.
   ///
   /// In en, this message translates to:
-  /// **'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule.'**
+  /// **'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.'**
   String get help5Body;
 
   /// No description provided for @help6Title.
@@ -2564,19 +2510,19 @@ abstract class AppLocalizations {
   /// No description provided for @sameAsLastWeek.
   ///
   /// In en, this message translates to:
-  /// **'same as last week'**
+  /// **'same as this day last week'**
   String get sameAsLastWeek;
 
   /// No description provided for @moreThanLastWeek.
   ///
   /// In en, this message translates to:
-  /// **'{diff} vs last week'**
+  /// **'{diff} vs this day last week'**
   String moreThanLastWeek(String diff);
 
   /// No description provided for @lessThanLastWeek.
   ///
   /// In en, this message translates to:
-  /// **'{diff} vs last week'**
+  /// **'{diff} vs this day last week'**
   String lessThanLastWeek(String diff);
 
   /// No description provided for @statMemorized.
@@ -2624,7 +2570,7 @@ abstract class AppLocalizations {
   /// No description provided for @planDaysThisWeek.
   ///
   /// In en, this message translates to:
-  /// **'Full days of your plan (7 days)'**
+  /// **'Full days of your plan this week'**
   String get planDaysThisWeek;
 
   /// No description provided for @suggestedTitle.
@@ -2824,6 +2770,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.'**
   String get help10Body;
+
+  /// No description provided for @ofN.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n}'**
+  String ofN(int n);
+
+  /// No description provided for @firstReps.
+  ///
+  /// In en, this message translates to:
+  /// **'First memorization: {n} of {of}'**
+  String firstReps(int n, int of);
+
+  /// No description provided for @goalComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} complete, masha\'Allah'**
+  String goalComplete(int n);
+
+  /// No description provided for @timesN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 time} other{{n} times}}'**
+  String timesN(int n);
+
+  /// No description provided for @repsN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 repetition} other{{n} repetitions}}'**
+  String repsN(int n);
+
+  /// No description provided for @firstHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'first half'**
+  String get firstHalf;
+
+  /// No description provided for @secondHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'second half'**
+  String get secondHalf;
+
+  /// No description provided for @secondHalfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize the second half, then join it to the first and recite the whole page.'**
+  String get secondHalfHint;
+
+  /// No description provided for @markFirstHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'I memorized the first half'**
+  String get markFirstHalf;
+
+  /// No description provided for @firstHalfDone.
+  ///
+  /// In en, this message translates to:
+  /// **'First half done ✓'**
+  String get firstHalfDone;
+
+  /// No description provided for @halfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'½ page'**
+  String get halfPage;
+
+  /// No description provided for @halfPageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each page takes two memorization days: one half, then the other.'**
+  String get halfPageHint;
+
+  /// No description provided for @hifzDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization days'**
+  String get hifzDays;
+
+  /// No description provided for @methodChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'How you memorize a page'**
+  String get methodChoice;
+
+  /// No description provided for @methodChoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times you repeat each new page.'**
+  String get methodChoiceHint;
+
+  /// No description provided for @methodEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times you repeat each new page. Pages you\'ve already started keep their count.'**
+  String get methodEditHint;
+
+  /// No description provided for @methodShort.
+  ///
+  /// In en, this message translates to:
+  /// **'9 only'**
+  String get methodShort;
+
+  /// No description provided for @methodNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No counting'**
+  String get methodNone;
+
+  /// No description provided for @methodOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'My own numbers'**
+  String get methodOwn;
+
+  /// No description provided for @minorChoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How many of your latest pages to repeat every day.'**
+  String get minorChoiceHint;
+
+  /// No description provided for @quarterJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'¼ juz (5 pages)'**
+  String get quarterJuz;
+
+  /// No description provided for @fiveJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'5 juz (100 pages)'**
+  String get fiveJuz;
+
+  /// No description provided for @halfHizb.
+  ///
+  /// In en, this message translates to:
+  /// **'½ hizb (5 pages)'**
+  String get halfHizb;
+
+  /// No description provided for @hifzInfoHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pages to memorize · ½ a day · {d, plural, =1{1 day} other{{d} days}} a week'**
+  String hifzInfoHalf(int n, int d);
+
+  /// No description provided for @wordsHifzHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'On memorization days you learn half a new page of {portion}, {order}: one page every two memorization days.'**
+  String wordsHifzHalf(String portion, String order);
+
+  /// No description provided for @wordsReps.
+  ///
+  /// In en, this message translates to:
+  /// **'For each new page: {steps}: {n} in total.'**
+  String wordsReps(String steps, int n);
+
+  /// No description provided for @wordsNoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'You repeat each new page your own way, then mark it as memorized.'**
+  String get wordsNoCount;
+
+  /// No description provided for @repListen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 listen} other{{n} listens}}'**
+  String repListen(int n);
+
+  /// No description provided for @repRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 reading} other{{n} readings}}'**
+  String repRead(int n);
+
+  /// No description provided for @repRecite.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 recitation} other{{n} recitations}} from memory'**
+  String repRecite(int n);
+
+  /// No description provided for @repAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} {prayer}'**
+  String repAfter(int n, String prayer);
+
+  /// No description provided for @stepBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to begin?'**
+  String get stepBegin;
+
+  /// No description provided for @stepBeginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice for day one. You can change it until your first tick.'**
+  String get stepBeginHint;
+
+  /// No description provided for @beginTodayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Day one is the day you make your first tick. Until then, nothing counts as missed.'**
+  String get beginTodayHint;
+
+  /// No description provided for @beginEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing this starts a new schedule today. What you\'ve finished is kept.'**
+  String get beginEditHint;
+
+  /// No description provided for @beginNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Start memorizing and murajaa now'**
+  String get beginNow;
+
+  /// No description provided for @beginNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New pages and review from day one.'**
+  String get beginNowHint;
+
+  /// No description provided for @beginNowReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Start murajaa now'**
+  String get beginNowReview;
+
+  /// No description provided for @beginNowReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily review from day one.'**
+  String get beginNowReviewHint;
+
+  /// No description provided for @beginCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and colour my pages first'**
+  String get beginCheck;
+
+  /// No description provided for @beginCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a week, recite what you know and colour each page green, yellow or red. Then the plan begins.'**
+  String get beginCheckHint;
+
+  /// No description provided for @notBegun.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to begin'**
+  String get notBegun;
+
+  /// No description provided for @endCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish checking and start the plan'**
+  String get endCheck;
+
+  /// No description provided for @endCheckConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one.'**
+  String get endCheckConfirm;
 }
 
 class _AppLocalizationsDelegate

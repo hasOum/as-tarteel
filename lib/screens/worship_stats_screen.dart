@@ -8,6 +8,7 @@ import '../models/worship.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/gradients.dart';
 import '../widgets/worship_common.dart';
 
 /// Statistics: streaks, averages, a 14-day chart, shares of the last 7 days and the last two weeks of prayers.
@@ -252,7 +253,8 @@ class WorshipStatsView extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: recorded ? colorOf(st.prayersDone(d)) : theme.colorScheme.surfaceContainerHighest,
+            color: recorded ? null : theme.colorScheme.surfaceContainerHighest,
+            gradient: recorded ? AppGradients.shade(colorOf(st.prayersDone(d))) : null,
             border: today ? Border.all(color: theme.colorScheme.primary, width: 2.5) : null,
           ),
           child: inner,
@@ -400,14 +402,11 @@ class _Bar extends StatelessWidget {
         children: [
           SizedBox(width: 130, child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: LinearProgressIndicator(
-                value: v,
-                minHeight: 12,
-                color: v >= 1 ? AppColors.green : theme.colorScheme.primary,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
-              ),
+            child: GradientProgress(
+              value: v,
+              minHeight: 12,
+              gradient: AppGradients.shade(v >= 1 ? AppColors.green : theme.colorScheme.primary),
+              track: theme.colorScheme.surfaceContainerHighest,
             ),
           ),
           SizedBox(

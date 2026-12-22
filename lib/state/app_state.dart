@@ -22,6 +22,7 @@ class AppState extends ChangeNotifier {
       }, onError: _onError),
       this.repo.days().listen((d) {
         days = {...days, ...d};
+        _daysLoaded = true;
         notifyListeners();
       }, onError: _onError),
       this.repo.worshipDays().listen((d) {
@@ -48,9 +49,10 @@ class AppState extends ChangeNotifier {
   Map<String, dynamic> _userData = {};
   bool _userLoaded = false;
   bool _pagesLoaded = false;
+  bool _daysLoaded = false;
   String? error;
 
-  bool get loaded => _userLoaded && _pagesLoaded;
+  bool get loaded => _userLoaded && _pagesLoaded && (_daysLoaded || error != null);
 
   /// Changes saved on this device that the server hasn't confirmed after a few seconds (for example while offline).
   int _slowWrites = 0;
@@ -77,8 +79,65 @@ class AppState extends ChangeNotifier {
     });
     return Future.value();
   }
-  Plan? get plan => _plan;
-  Schedule? get schedule => _schedule;
+
+  /// The first day of the plan with something ticked, among the days loaded, or null.
+  DateTime? get firstTick {
+    final p = _plan;
+    if (p == null) return null;
+    final from = dateKey(p.start);
+    String? first;
+    for (final e in days.entries) {
+      if (e.value.any && e.key.compareTo(from) >= 0 && (first == null || e.key.compareTo(first) < 0)) first = e.key;
+    }
+    return first == null ? null : parseDateKey(first);
+  }
+
+  /// Whether the user has ticked anything in this plan. Only the last [loggedDays] days of ticks are loaded,
+  /// so an older plan counts as begun.
+  bool get begun {
+    final p = _plan;
+    if (p == null || !_daysLoaded) return true;
+    return daysBetween(p.start, now) >= loggedDays || firstTick != null;
+  }
+
+  /// Until the first tick, day one is always today: a plan set up and not begun has no missed days.
+  /// The start date is saved with the first tick (see [setLog]).
+  void _slideStart() {
+    final p = _plan;
+    if (p == null || daysBetween(p.start, now) <= 0 || begun) return;
+    _setPlanLocal(p.copyWith(start: dayOnly(now), earlier: const []));
+  }
+
+  Plan? get plan {
+    _slideStart();
+    return _plan;
+  }
+
+  Schedule? get schedule {
+    _slideStart();
+    return _schedule;
+  }
+
+  /// The week of the plan today is in: its number, its first day, and how many of its days have come.
+  /// Weeks count from the user's own day one. Before the plan starts, there is no week yet (null).
+  ({int number, DateTime start, int elapsed})? get planWeek {
+    final p = plan;
+    if (p == null) return null;
+    final i = daysBetween(p.start, now);
+    if (i < 0) return null;
+    return (number: i ~/ 7 + 1, start: addDays(p.start, i ~/ 7 * 7), elapsed: i % 7 + 1);
+  }
+
+  /// The first day of the week to show: the plan's week, or the last 7 days before the plan starts.
+  DateTime get weekStart => planWeek?.start ?? addDays(dayOnly(now), -6);
+
+  /// The status of a day of the plan. Days before the first tick aren't missed.
+  DayStatus statusOf(DayPlan d) {
+    final st = d.status(days[d.key], now);
+    if (st != DayStatus.missed) return st;
+    final first = firstTick;
+    return first == null || d.date.isBefore(first) ? DayStatus.unrecorded : st;
+  }
   Riwayah get riwayah => _plan?.riwayah ?? Riwayah.hafs;
 
   void _onError(Object e) {
@@ -112,8 +171,8 @@ class AppState extends ChangeNotifier {
   String get todayKey => dateKey(now);
   DayLog log(String key) => days[key] ?? DayLog.empty;
   DayLog get todayLog => log(todayKey);
-  DayPlan? get today => _schedule?.dayFor(now);
-  int get streak => _schedule?.streak(days, now) ?? 0;
+  DayPlan? get today => schedule?.dayFor(now);
+  int get streak => schedule?.streak(days, now) ?? 0;
 
   String reciterId(Riwayah r) => (_userData['reciter_${riwayahCode(r)}'] as String?) ?? '';
 
@@ -176,6 +235,19 @@ class AppState extends ChangeNotifier {
     return setLog(todayKey, d.copyWith(items: items));
   }
 
+  /// The counter of page [p] on the day [key]. A page not started yet follows the plan's current method.
+  PageCount pageCount(String key, int p) {
+    final item = log(key).items[p];
+    if (item != null && item.started) return item;
+    return PageCount(method: _plan?.method ?? RepMethod.classic);
+  }
+
+  /// Whether the day [key] is for the first half of page [p] only.
+  bool isFirstHalf(String key, int p) {
+    final d = _schedule?.dayFor(parseDateKey(key));
+    return d != null && d.half == 1 && d.newPages.contains(p);
+  }
+
   bool reviewedToday(int p) => todayLog.items[p]?.ok ?? false;
 
   // ---------- writes (optimistic: update locally, then save) ----------
@@ -193,28 +265,32 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setLog(String key, DayLog d) async {
+    final p = plan;
+    final first = p != null && !begun && d.any;
     days = {...days, key: d};
     notifyListeners();
+    if (first) await _save(() => repo.savePlan(p)); // day one is now fixed
     await _save(() => repo.saveDay(key, d));
   }
 
   Future<void> setCount(String key, int p, String step, int value) {
     final d = log(key);
-    final item = (d.items[p] ?? const PageCount()).withCount(step, value);
+    final item = pageCount(key, p).withCount(step, value);
     return setLog(key, d.copyWith(items: {...d.items, p: item}));
   }
 
   Future<void> setWitr(String key, int p, bool v) {
     final d = log(key);
-    final item = (d.items[p] ?? const PageCount()).withWitr(v);
+    final item = pageCount(key, p).withWitr(v);
     return setLog(key, d.copyWith(items: {...d.items, p: item}));
   }
 
   /// Marks a page memorized (or not) for the day [key]; it then counts as done in the plan.
   Future<void> setPageDone(String key, int p, bool v) async {
     final d = log(key);
-    final item = (d.items[p] ?? const PageCount()).withOk(v);
+    final item = pageCount(key, p).withOk(v);
     await setLog(key, d.copyWith(items: {...d.items, p: item}));
+    if (isFirstHalf(key, p)) return;
     final s = page(p);
     if (v && !s.done) {
       await setPage(p, s.copyWith(done: true, doneAt: DateTime.now(), color: s.color == PageColor.none ? PageColor.green : null));
@@ -230,20 +306,26 @@ class AppState extends ChangeNotifier {
   }
 
   /// Starts a fresh schedule today with what is left: finished new pages join the review.
-  Future<void> restartFromToday() async {
-    final p = _plan;
-    final s = _schedule;
+  /// [edited] is the plan to restart with (the current one by default); with [testWeek] it begins by
+  /// checking and colouring the pages already memorized.
+  Future<void> restartFromToday({Plan? edited, bool testWeek = false}) async {
+    final p = edited ?? plan;
+    final s = schedule;
     if (p == null || s == null) return;
     final finished = <int>{
       for (final d in s.days)
         for (final pg in d.newPages)
-          if (log(d.key).items[pg]?.complete ?? false) pg,
+          if (d.half != 1 && (log(d.key).items[pg]?.complete ?? false)) pg,
+      // Only the last days are loaded: pages marked memorized before that are finished too.
+      for (final pg in p.newPages)
+        if (page(pg).done) pg,
     };
     await setPlan(p.copyWith(
       start: dayOnly(now),
       reviewPages: ({...p.reviewPages, ...finished}.toList()..sort()),
       newPages: p.newPages.where((pg) => !finished.contains(pg)).toList(),
-      testWeek: false,
+      testWeek: testWeek,
+      earlier: const [],
     ));
   }
 

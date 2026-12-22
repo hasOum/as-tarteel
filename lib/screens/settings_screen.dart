@@ -11,8 +11,10 @@ import 'package:url_launcher/url_launcher.dart';
 import '../state/app_state.dart';
 import '../services/home_widget_sync.dart';
 import '../state/prefs.dart';
+import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/display_prefs.dart';
+import '../widgets/gradients.dart';
 import '../widgets/language_switch.dart';
 import '../widgets/prayer_prefs.dart';
 
@@ -80,7 +82,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(onPressed: () => Navigator.pop(dctx, false), child: Text(t.cancel)),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Theme.of(dctx).colorScheme.error),
+            style: filledStyle(Theme.of(dctx).colorScheme.error, foreground: Theme.of(dctx).colorScheme.onError),
             onPressed: () => Navigator.pop(dctx, true),
             child: Text(t.delete),
           ),
@@ -109,8 +111,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final titles = reminderTitles(t);
     final prefs = context.watch<Prefs>();
     return Scaffold(
-      appBar: AppBar(title: Text(t.settings)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+      appBar: AppBar(flexibleSpace: const GradientBar(), title: Text(t.settings)),
+      body: GradientBody(child: ListView(padding: const EdgeInsets.all(16), children: [
         Card(
           child: Column(children: [
             ListTile(
@@ -278,7 +280,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             isThreeLine: true,
           ),
         ),
-      ]),
+      ])),
     );
   }
 }

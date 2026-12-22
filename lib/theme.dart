@@ -4,8 +4,10 @@ import 'models/models.dart';
 
 class AppColors {
   static const deep = Color(0xFF0F4D3A);
-  static const deepNight = Color(0xFF1D6B52);
   static const gold = Color(0xFFC9A227);
+  /// Gold for text and icons on the green gradient, light enough to read on its brightest part.
+  static const goldLight = Color(0xFFF2D27A);
+  static const onGold = Color(0xFF14231D);
   static const green = Color(0xFF2E8B57);
   static const yellow = Color(0xFFD9A514);
   static const red = Color(0xFFD0453A);
@@ -19,6 +21,63 @@ class AppColors {
 
   static Color onColor(PageColor c) => c == PageColor.yellow ? const Color(0xFF1A1405) : Colors.white;
 }
+
+/// The app's gradients. Directional, so they mirror in Arabic.
+class AppGradients {
+  static const deep = LinearGradient(
+    begin: AlignmentDirectional.topStart,
+    end: AlignmentDirectional.bottomEnd,
+    colors: [Color(0xFF17674D), AppColors.deep, Color(0xFF07323A)],
+  );
+  static const bar = LinearGradient(
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+    colors: [Color(0xFF17674D), AppColors.deep, Color(0xFF07323A)],
+  );
+  static const gold = LinearGradient(
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+    colors: [AppColors.gold, AppColors.goldLight],
+  );
+
+  static LinearGradient page(Brightness b) => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: b == Brightness.dark ? const [Color(0xFF10231C), Color(0xFF08110F)] : const [Color(0xFFF8FAF6), Color(0xFFDDEDE5)],
+      );
+
+  /// Behind the bottom navigation bar.
+  static LinearGradient nav(Brightness b) => LinearGradient(
+        begin: AlignmentDirectional.centerStart,
+        end: AlignmentDirectional.centerEnd,
+        colors: b == Brightness.dark ? const [Color(0xFF173A2D), Color(0xFF0C2226)] : const [Color(0xFFDDF0E6), Color(0xFFF6EFD6)],
+      );
+
+  /// [c] running to a darker shade of itself, so white or black text on it stays readable.
+  static LinearGradient shade(Color c) => LinearGradient(
+        begin: AlignmentDirectional.topStart,
+        end: AlignmentDirectional.bottomEnd,
+        colors: [c, Color.lerp(c, Colors.black, .22)!],
+      );
+
+  /// Behind buttons and counters in the theme's main colour.
+  static LinearGradient solid(Brightness b, Color primary) => b == Brightness.dark ? shade(primary) : deep;
+}
+
+const _buttonRadius = BorderRadius.all(Radius.circular(14));
+
+/// Paints a filled button with [gradient]. Disabled buttons keep their plain grey.
+ButtonLayerBuilder _buttonGradient(Gradient gradient) => (context, states, child) =>
+    states.contains(WidgetState.disabled) ? child! : Ink(decoration: BoxDecoration(gradient: gradient, borderRadius: _buttonRadius), child: child);
+
+/// A filled button in [color] instead of the theme's green.
+ButtonStyle filledStyle(Color color, {Color foreground = Colors.white, Gradient? gradient}) => FilledButton.styleFrom(
+      backgroundColor: color,
+      foregroundColor: foreground,
+      backgroundBuilder: _buttonGradient(gradient ?? AppGradients.shade(color)),
+    );
+
+ButtonStyle goldButtonStyle() => filledStyle(AppColors.gold, foreground: AppColors.onGold, gradient: AppGradients.gold);
 
 ThemeData buildTheme(Brightness b) {
   final dark = b == Brightness.dark;
@@ -49,15 +108,16 @@ ThemeData buildTheme(Brightness b) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundBuilder: _buttonGradient(AppGradients.solid(b, scheme.primary)),
         minimumSize: const Size(48, 50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: const RoundedRectangleBorder(borderRadius: _buttonRadius),
         textStyle: const TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w700, fontSize: 16),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(48, 50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: const RoundedRectangleBorder(borderRadius: _buttonRadius),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
