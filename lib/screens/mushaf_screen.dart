@@ -22,7 +22,7 @@ const _hafsBasmala = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱل�
 const _plainBasmala = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 
 /// Reads the mushaf page by page in the user's riwayah, with audio.
-/// Hafs: verse by verse (tap a verse to start there). Warsh: the whole surah.
+/// Hafs: verse by verse (tap a verse to start there). Warsh and Qalun: the whole surah.
 class MushafScreen extends StatefulWidget {
   const MushafScreen({super.key});
   @override
@@ -38,7 +38,7 @@ class MushafScreenState extends State<MushafScreen> {
   int _qi = 0;
   int _rep = 1;
   int _repDone = 0;
-  int? _playingId; // verse id (Hafs) or -surah (Warsh)
+  int? _playingId; // verse id (Hafs) or -surah (Warsh, Qalun)
   bool _surahMode = false;
   bool _tajweed = false;
 
@@ -145,7 +145,7 @@ class MushafScreenState extends State<MushafScreen> {
     final theme = Theme.of(context);
     final reciters = QuranText.reciters(r);
     final current = QuranText.reciter(r, s.reciterId(r));
-    final warsh = r == Riwayah.warsh;
+    final bySurah = r.isNafi; // whole-surah audio, no tajweed colours
     final surahsHere = Quran.surahsOnPage(r, _page);
     return Column(children: [
       Expanded(
@@ -159,12 +159,12 @@ class MushafScreenState extends State<MushafScreen> {
               setState(() => _page = i + 1);
             },
             itemBuilder: (_, i) => _PageView(
-              key: ValueKey('${riwayahCode(r)}-${i + 1}-${_tajweed && !warsh}'),
+              key: ValueKey('${riwayahCode(r)}-${i + 1}-${_tajweed && !bySurah}'),
               riwayah: r,
               page: i + 1,
-              tajweed: _tajweed && !warsh,
+              tajweed: _tajweed && !bySurah,
               playingId: _playingId,
-              onTapAyah: warsh ? null : _playVerses,
+              onTapAyah: bySurah ? null : _playVerses,
             ),
           ),
         ),
@@ -175,7 +175,7 @@ class MushafScreenState extends State<MushafScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            if (!warsh)
+            if (!bySurah)
               Row(children: [
                 Expanded(
                   child: SwitchListTile(
@@ -190,7 +190,7 @@ class MushafScreenState extends State<MushafScreen> {
                   IconButton(tooltip: t.tajweedLegend, icon: const Icon(Icons.palette_outlined), onPressed: () => showTajweedLegend(context)),
               ]),
             Row(children: [
-              if (warsh && _playingId == null && surahsHere.length > 1)
+              if (bySurah && _playingId == null && surahsHere.length > 1)
                 PopupMenuButton<int>(
                   onSelected: _playSurah,
                   itemBuilder: (_) => [
@@ -203,11 +203,11 @@ class MushafScreenState extends State<MushafScreen> {
                   style: FilledButton.styleFrom(minimumSize: const Size(44, 44)),
                   onPressed: () async {
                     if (_playingId != null) return _stop();
-                    if (warsh) return _playSurah(surahsHere.first);
+                    if (bySurah) return _playSurah(surahsHere.first);
                     await _playVerses(await QuranText.page(r, _page), 0);
                   },
                   icon: Icon(_playingId != null ? Icons.stop : Icons.play_arrow),
-                  label: Text(_playingId != null ? t.stop : (warsh ? t.playSurah : t.playPage)),
+                  label: Text(_playingId != null ? t.stop : (bySurah ? t.playSurah : t.playPage)),
                 ),
               const SizedBox(width: 8),
               Expanded(
@@ -234,7 +234,7 @@ class MushafScreenState extends State<MushafScreen> {
                 ),
               ),
             ]),
-            if (warsh) Text(t.warshAudioNote, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
+            if (bySurah) Text(t.surahAudioNote, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
           ]),
         ),
       ),
@@ -402,8 +402,8 @@ class _SurahHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ink = Theme.of(context).colorScheme.onSurface;
-    // Hafs counts the basmala of Al-Fatiha as its first verse; Warsh does not.
-    final basmala = surah != 9 && (surah != 1 || riwayah == Riwayah.warsh);
+    // Hafs counts the basmala of Al-Fatiha as its first verse; Warsh and Qalun do not.
+    final basmala = surah != 9 && (surah != 1 || riwayah.isNafi);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(children: [

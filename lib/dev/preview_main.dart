@@ -65,7 +65,7 @@ void main() {
   const onboarding = bool.fromEnvironment('ONBOARDING');
   const notBegun = bool.fromEnvironment('NOT_BEGUN'); // a plan set up days ago with nothing ticked
   final now = DateTime.now();
-  const riwayah = bool.fromEnvironment('WARSH') ? Riwayah.warsh : Riwayah.hafs;
+  final riwayah = riwayahFromCode(const String.fromEnvironment('RIWAYAH', defaultValue: 'hafs'));
   final known = Quran.pagesOfSurahs(riwayah, [for (var s = 78; s <= 114; s++) s]);
   final fresh = Quran.orderedPages(riwayah, [for (var s = 67; s <= 77; s++) s], fromEnd: true, exclude: known.toSet());
   final plan = Plan(riwayah: riwayah, start: DateTime(now.year, now.month, now.day - 9), reviewPages: known, newPages: fresh, reviewUnit: Unit.juz, newUnit: Unit.juz, fromEnd: true);

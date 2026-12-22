@@ -26,7 +26,7 @@ abstract class DataRepo {
 const loggedDays = 90;
 
 /// users/{uid}                 plan, reminders, reciter
-/// users/{uid}/pages/{id}      colour, done, note (id: page for Hafs, w+page for Warsh)
+/// users/{uid}/pages/{id}      colour, done, note (id: page for Hafs, w+page for Warsh, q+page for Qalun)
 /// users/{uid}/days/{yyyy-mm-dd} 9-then-30 counts and review ticks
 /// users/{uid}/worship/{yyyy-mm-dd} worship items ticked that day (what to track: users/{uid}.worship)
 class Repo implements DataRepo {

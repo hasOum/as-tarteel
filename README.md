@@ -1,14 +1,14 @@
 # As Tarteel · الترتيل
 
-A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and the web, in English and Arabic, for the **Hafs** and **Warsh** riwayat.
+A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and the web, in English and Arabic, for the **Hafs**, **Warsh** and **Qalun** riwayat.
 
 ## What it does
 - **Accounts:** email + password and Google (Sign in with Apple is added before the App Store release). Each person's progress is private and synced across their devices.
-- **Your plan:** choose your riwayah (Hafs or Warsh), what you already know (for review) and what to memorize (in mushaf order or from the end), then your pace: from half a page to 10 new pages a day, on the days of the week you choose, review pages a day, how many times you repeat a page (9 then 30, 9 only, your own numbers, or no counting), and how to begin: check and colour the pages you know for a week, or start memorizing and reviewing right away. Day one is the day of the first tick, so nothing is missed before you begin.
+- **Your plan:** choose your riwayah (Hafs, Warsh or Qalun), what you already know (for review) and what to memorize (in mushaf order or from the end), then your pace: from half a page to 10 new pages a day, on the days of the week you choose, review pages a day, how many times you repeat a page (9 then 30, 9 only, your own numbers, or no counting), and how to begin: check and colour the pages you know for a week, or start memorizing and reviewing right away. Day one is the day of the first tick, so nothing is missed before you begin.
 - **Schedule:** the whole plan day by day: what to memorize, the minor review (your latest pages: 5, 10, 20 or 40) and the major review (everything else, in rotation), with each day marked done, partly done, missed or upcoming. Past days can be caught up, and *Restart from today* reschedules what's left. Changing the pace starts today and leaves past days as they were.
 - **Today:** today's tasks with a counter that follows your method (by default 9 then 30: 3 listens, 3 readings, 3 recitations, then 7 after Dhuhr, Asr and Maghrib, once in Witr), an optional card to strengthen weak pages, and your streak.
 - **Pages:** every page coloured green, yellow or red, marked done, with notes on mistakes and similar verses.
-- **Mushaf:** the full text of both riwayat, bundled in the app (works offline). Hafs audio verse by verse (Alafasy, Al-Husary, Al-Minshawi); Warsh audio by surah (Al-Husary, Benkirane, El Kouchi, Al-Dosari, Al-Jazairi), with repeat ×1/×3/×5/×10.
+- **Mushaf:** the full text of the three riwayat, bundled in the app (works offline). Hafs audio verse by verse (Alafasy, Al-Husary, Al-Minshawi); Warsh audio by surah (Al-Husary, Benkirane, El Kouchi, Al-Dosari, Al-Jazairi); Qalun audio by surah (Al-Husary, Al-Hudhaifi, Al-Dokali, Al-Tarabulsi, Abu Sneina, Kshidan), with repeat ×1/×3/×5/×10.
 - **Home (Today):** today's tasks first, then *My muraja'ah* and *My hifz* (what you chose, with edit buttons) and *Your plan in words*. A help button explains the whole app.
 - **Choose your portions your way:** by surah, juz, hizb or page range, for both muraja'ah and hifz.
 - **Tabs:** Today · Schedule (day by day) · Pages (green/yellow/red) · Mushaf (with optional tajweed colours for Hafs) · Worship.
@@ -39,4 +39,4 @@ Code: `lib/logic/schedule.dart` (the day-by-day plan), `lib/screens/` (UI), `lib
 Every push to `main` runs `.github/workflows/build.yml`: analyze, test, build the APK (published as a release) and the web version (published on GitHub Pages).
 
 ## Credits
-Quran text and fonts (Hafs v18, Warsh v10): King Fahd Glorious Quran Printing Complex (qurancomplex.gov.sa), via github.com/thetruetruth/quran-data-kfgqpc. Tajweed colours (Hafs): github.com/cpfair/quran-tajweed (CC BY 4.0) on the Tanzil Uthmani text (tanzil.net), built by `.github/workflows/tajweed-data.yml`. Audio: cdn.islamic.network (Hafs), cdn.mp3quran.net (Warsh). Surah names: quran-meta (MIT). Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).
+Quran text and fonts (Hafs v18, Warsh v10, Qaloon v10): King Fahd Glorious Quran Printing Complex (qurancomplex.gov.sa), via github.com/thetruetruth/quran-data-kfgqpc (converted by `tools/quran/build_text.py`). Tajweed colours (Hafs): github.com/cpfair/quran-tajweed (CC BY 4.0) on the Tanzil Uthmani text (tanzil.net), built by `.github/workflows/tajweed-data.yml`. Audio: cdn.islamic.network (Hafs), cdn.mp3quran.net (Warsh, Qalun). Surah names: quran-meta (MIT). Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).

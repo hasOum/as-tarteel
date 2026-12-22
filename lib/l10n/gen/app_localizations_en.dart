@@ -130,6 +130,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get warshHint => 'Read in Morocco, the Maghreb and West Africa.';
 
   @override
+  String get qalun => 'Qalun \'an Nafi\'';
+
+  @override
+  String get qalunHint => 'Read in Libya, Tunisia and parts of Mauritania.';
+
+  @override
   String get setupTitle => 'Set up your plan';
 
   @override
@@ -507,11 +513,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repeat => 'Repeat';
 
   @override
-  String get warshAudioNote => 'Warsh audio plays the whole surah.';
+  String get surahAudioNote =>
+      'In this riwayah, the audio plays the whole surah.';
 
   @override
   String get sourceNote =>
-      'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs and Warsh). Audio: islamic.network (Hafs), mp3quran.net (Warsh).';
+      'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Warsh and Qalun).';
 
   @override
   String get remindersTitle => 'Daily reminders';
@@ -866,7 +873,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help1Body =>
-      'Choose your riwayah (Hafs or Warsh), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.';
+      'Choose your riwayah (Hafs, Warsh or Qalun), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.';
 
   @override
   String get help2Title => '2. Today';
@@ -908,7 +915,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help7Body =>
-      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh: the whole surah plays.';
+      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays.';
 
   @override
   String get help8Title => '8. Reminders';

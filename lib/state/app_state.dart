@@ -177,7 +177,11 @@ class AppState extends ChangeNotifier {
   String reciterId(Riwayah r) => (_userData['reciter_${riwayahCode(r)}'] as String?) ?? '';
 
   // ---------- pages (per riwayah) ----------
-  static String pageId(Riwayah r, int p) => r == Riwayah.warsh ? 'w$p' : '$p';
+  static String pageId(Riwayah r, int p) => switch (r) {
+        Riwayah.hafs => '$p',
+        Riwayah.warsh => 'w$p',
+        Riwayah.qalun => 'q$p',
+      };
   PageState page(int p) => _pages[pageId(riwayah, p)] ?? PageState.empty;
   bool isNew(int p) => _plan?.newPages.contains(p) ?? false;
   bool isReview(int p) => _plan?.reviewPages.contains(p) ?? false;

@@ -89,6 +89,9 @@ flutter:
     - family: KFGQPCWarsh
       fonts:
         - asset: assets/fonts/KFGQPC-Warsh.ttf
+    - family: KFGQPCQalun
+      fonts:
+        - asset: assets/fonts/KFGQPC-Qalun.ttf
   assets:
     - assets/quran/
 

@@ -329,6 +329,18 @@ abstract class AppLocalizations {
   /// **'Read in Morocco, the Maghreb and West Africa.'**
   String get warshHint;
 
+  /// No description provided for @qalun.
+  ///
+  /// In en, this message translates to:
+  /// **'Qalun \'an Nafi\''**
+  String get qalun;
+
+  /// No description provided for @qalunHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read in Libya, Tunisia and parts of Mauritania.'**
+  String get qalunHint;
+
   /// No description provided for @setupTitle.
   ///
   /// In en, this message translates to:
@@ -1007,16 +1019,16 @@ abstract class AppLocalizations {
   /// **'Repeat'**
   String get repeat;
 
-  /// No description provided for @warshAudioNote.
+  /// No description provided for @surahAudioNote.
   ///
   /// In en, this message translates to:
-  /// **'Warsh audio plays the whole surah.'**
-  String get warshAudioNote;
+  /// **'In this riwayah, the audio plays the whole surah.'**
+  String get surahAudioNote;
 
   /// No description provided for @sourceNote.
   ///
   /// In en, this message translates to:
-  /// **'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs and Warsh). Audio: islamic.network (Hafs), mp3quran.net (Warsh).'**
+  /// **'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Warsh and Qalun).'**
   String get sourceNote;
 
   /// No description provided for @remindersTitle.
@@ -1556,7 +1568,7 @@ abstract class AppLocalizations {
   /// No description provided for @help1Body.
   ///
   /// In en, this message translates to:
-  /// **'Choose your riwayah (Hafs or Warsh), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.'**
+  /// **'Choose your riwayah (Hafs, Warsh or Qalun), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.'**
   String get help1Body;
 
   /// No description provided for @help2Title.
@@ -1628,7 +1640,7 @@ abstract class AppLocalizations {
   /// No description provided for @help7Body.
   ///
   /// In en, this message translates to:
-  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh: the whole surah plays.'**
+  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays.'**
   String get help7Body;
 
   /// No description provided for @help8Title.

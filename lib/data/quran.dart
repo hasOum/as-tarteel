@@ -1,21 +1,29 @@
 import 'quran_meta.dart';
 
-enum Riwayah { hafs, warsh }
+enum Riwayah {
+  hafs,
+  warsh,
+  qalun;
+
+  /// Warsh and Qalun both transmit from Nafi' of Madinah: the King Fahd Complex mushafs share
+  /// the same verse count and page layout, and their audio is by whole surah.
+  bool get isNafi => this != hafs;
+}
 
 /// How a portion of the Quran is chosen and described.
 enum Unit { surah, juz, hizb, pages }
 
 Unit unitFromCode(String? c) => Unit.values.firstWhere((u) => u.name == c, orElse: () => Unit.surah);
 
-Riwayah riwayahFromCode(String? c) => c == 'warsh' ? Riwayah.warsh : Riwayah.hafs;
-String riwayahCode(Riwayah r) => r == Riwayah.warsh ? 'warsh' : 'hafs';
+Riwayah riwayahFromCode(String? c) => Riwayah.values.firstWhere((r) => r.name == c, orElse: () => Riwayah.hafs);
+String riwayahCode(Riwayah r) => r.name;
 
 /// Helpers over the generated Madinah-mushaf metadata (604 pages) for each riwayah.
 class Quran {
   static const int pageCount = 604;
 
-  static List<List<int>> _surahs(Riwayah r) => r == Riwayah.warsh ? kWarshSurahs : kHafsSurahs;
-  static List<List<int>> _pages(Riwayah r) => r == Riwayah.warsh ? kWarshPages : kHafsPages;
+  static List<List<int>> _surahs(Riwayah r) => r.isNafi ? kNafiSurahs : kHafsSurahs;
+  static List<List<int>> _pages(Riwayah r) => r.isNafi ? kNafiPages : kHafsPages;
 
   static int juzOfPage(Riwayah r, int page) => _pages(r)[page - 1][0];
   static int ayahCount(Riwayah r, int surah) => _surahs(r)[surah - 1][0];

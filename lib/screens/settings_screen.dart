@@ -12,6 +12,7 @@ import '../state/app_state.dart';
 import '../services/home_widget_sync.dart';
 import '../state/prefs.dart';
 import '../theme.dart';
+import '../widgets/common.dart';
 import '../widgets/display_prefs.dart';
 import '../widgets/gradients.dart';
 import '../widgets/language_switch.dart';
@@ -55,10 +56,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (dctx) => SimpleDialog(
         title: Text(t.riwayah),
         children: [
-          for (final (r, name) in [(Riwayah.hafs, t.hafs), (Riwayah.warsh, t.warsh)])
+          for (final r in Riwayah.values)
             ListTile(
               leading: Icon(r == s.riwayah ? Icons.radio_button_checked : Icons.radio_button_unchecked),
-              title: Text(name),
+              title: Text(riwayahName(t, r)),
               onTap: () => Navigator.pop(dctx, r),
             ),
           Padding(
@@ -122,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ListTile(
               leading: const Icon(Icons.menu_book_outlined),
               title: Text(t.riwayah),
-              subtitle: Text(s.riwayah == Riwayah.warsh ? t.warsh : t.hafs),
+              subtitle: Text(riwayahName(t, s.riwayah)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _changeRiwayah(context, s),
             ),
