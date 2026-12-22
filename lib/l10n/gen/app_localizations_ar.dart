@@ -321,7 +321,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get strengthenHint =>
-      'اختياري: صفحاتك الصفراء والحمراء بطريقة 9 ثم 30.';
+      'اختياري: صفحاتك الصفراء والحمراء بعدد تكراراتك.';
 
   @override
   String get otherPage => 'صفحة أخرى';
@@ -369,29 +369,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get afterMaghrib => 'بعد المغرب';
 
   @override
-  String get sevenTimes => '7 تكرارات';
-
-  @override
   String get inWitr => 'مرة في الوتر';
 
   @override
   String get witrSub => 'للتثبيت قبل النوم';
 
   @override
-  String get ofThirty => 'من 30';
-
-  @override
-  String firstNine(int n) {
-    return 'الحفظ الأول: $n من 9';
-  }
-
-  @override
   String remaining(int n) {
     return 'بقي $n موزّعة على الصلوات';
   }
-
-  @override
-  String get complete => 'اكتمل العدد 30، ما شاء الله';
 
   @override
   String get streakTitle => 'المداومة';
@@ -443,17 +429,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get close => 'إغلاق';
-
-  @override
-  String get method => 'الطريقة';
-
-  @override
-  String get method9 =>
-      '9 ثم 30: 3 استماعات، 3 قراءات، 3 تسميعات غيبًا، ثم 7 بعد الظهر والعصر والمغرب، ومرة في الوتر.';
-
-  @override
-  String get methodReview =>
-      'المراجعة الصغرى: آخر 20 صفحة كل يوم. المراجعة الكبرى: باقي محفوظك بالتناوب.';
 
   @override
   String get statusTitle => 'صفحاتك';
@@ -552,16 +527,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'التذكيرات تعمل في تطبيق الهاتف (أندرويد وآيفون)، لا في نسخة الويب.';
 
   @override
-  String get remFajr => 'بعد الفجر: استماع وقراءة وتسميع (9)';
+  String get remFajr => 'بعد الفجر: استماع وقراءة وتسميع';
 
   @override
-  String get remDhuhr => 'بعد الظهر: 7 تكرارات';
+  String get remDhuhr => 'بعد الظهر: كرّر صفحة اليوم';
 
   @override
-  String get remAsr => 'بعد العصر: 7 تكرارات';
+  String get remAsr => 'بعد العصر: كرّر صفحة اليوم';
 
   @override
-  String get remMaghrib => 'بعد المغرب: 7 تكرارات';
+  String get remMaghrib => 'بعد المغرب: كرّر صفحة اليوم';
 
   @override
   String get remNight => 'قبل النوم: المراجعة الصغرى والوتر';
@@ -622,7 +597,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String hifzInfo(int n, int k, int d) {
-    return '$n صفحة للحفظ · $k في اليوم · $d أيام في الأسبوع';
+    String _temp0 = intl.Intl.pluralLogic(
+      d,
+      locale: localeName,
+      other: '$d أيام',
+      few: '$d أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$n صفحة للحفظ · $k في اليوم · $_temp0 في الأسبوع';
   }
 
   @override
@@ -827,8 +810,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'لكل صفحة جديدة: 3 استماعات، و3 قراءات، و3 تسميعات غيبًا، ثم 7 تكرارات بعد الظهر والعصر والمغرب: 30 في المجموع.';
 
   @override
-  String get wordsMinor =>
-      'وكل يوم تراجع آخر 20 صفحة حفظتها (المراجعة الصغرى).';
+  String wordsMinor(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n صفحة',
+      few: '$n صفحات',
+    );
+    return 'وكل يوم تراجع آخر $_temp0 حفظتها (المراجعة الصغرى).';
+  }
 
   @override
   String wordsMajor(int n, String portion, int days) {
@@ -896,7 +886,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help1Body =>
-      'اختر روايتك (حفص أو ورش)، وما تحفظه من قبل (المراجعة)، وما تريد حفظه (الحفظ). يمكنك الاختيار بالسورة أو الجزء أو الحزب أو بنطاق الصفحات، ثم اختر إيقاعك. تغيّرها متى شئت بأزرار التعديل في صفحة اليوم.';
+      'اختر روايتك (حفص أو ورش)، وما تحفظه من قبل (المراجعة)، وما تريد حفظه (الحفظ). يمكنك الاختيار بالسورة أو الجزء أو الحزب أو بنطاق الصفحات، ثم اختر إيقاعك: كم تحفظ في اليوم (من نصف صفحة)، وفي أي أيام الأسبوع، وكم مرة تكرّر الصفحة. تغيّرها متى شئت بأزرار التعديل في صفحة اليوم: تبقى الأيام الماضية كما هي، ويبدأ الإيقاع الجديد من اليوم.';
 
   @override
   String get help2Title => '2. اليوم';
@@ -906,18 +896,18 @@ class AppLocalizationsAr extends AppLocalizations {
       'تُظهر صفحة اليوم مهام يومك: الصفحة الجديدة للحفظ، والمراجعة الصغرى، والمراجعة الكبرى. أشّر على كل مهمة حين تتمّها. الشريط في الأعلى يُظهر ما أتممت من يومك.';
 
   @override
-  String get help3Title => '3. طريقة 9 ثم 30';
+  String get help3Title => '3. كيف تحفظ الصفحة';
 
   @override
   String get help3Body =>
-      'للصفحة الجديدة: استمع 3 مرات، واقرأها 3 مرات من المصحف، وسمّعها 3 مرات غيبًا (هذه 9). ثم كرّرها 7 مرات بعد الظهر و7 بعد العصر و7 بعد المغرب (30 في المجموع)، ومرة في الوتر. اضغط على الدوائر وأزرار + كلما تقدّمت.';
+      'أنت تختار كم مرة تكرّر كل صفحة جديدة. الطريقة المقترحة هي 9 ثم 30: استمع 3 مرات، واقرأها 3 مرات من المصحف، وسمّعها 3 مرات غيبًا (هذه 9). ثم كرّرها 7 مرات بعد الظهر و7 بعد العصر و7 بعد المغرب (30 في المجموع)، ومرة في الوتر. اضغط على الدوائر وأزرار + كلما تقدّمت. ويمكنك الاكتفاء بالتسع الأولى، أو اختيار أعدادك، أو ترك العدّ: اضغط على «تعديل ما أحفظ».';
 
   @override
   String get help4Title => '4. المراجعة الصغرى والكبرى';
 
   @override
   String get help4Body =>
-      'المراجعة الصغرى: آخر 20 صفحة حفظتها، كل يوم، حتى يثبت الحفظ الجديد. المراجعة الكبرى: باقي محفوظك، قدر ثابت كل يوم بالتناوب، حتى لا يُنسى شيء.';
+      'المراجعة الصغرى: آخر ما حفظت (20 صفحة، أو العدد الذي تختاره)، كل يوم، حتى يثبت الحفظ الجديد. المراجعة الكبرى: باقي محفوظك، قدر ثابت كل يوم بالتناوب، حتى لا يُنسى شيء.';
 
   @override
   String get help5Title => '5. الجدول';
@@ -1586,4 +1576,180 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get help10Body =>
       'في الإعدادات: الوضع الفاتح أو الداكن، حجم الخط وحجم خط المصحف، مواقيت الصلاة لمدينتك (مع تنبيهات على أندرويد)، وعدد الصفحات الإضافية المقترحة كل يوم. تعرض الصفحة الرئيسية صلوات اليوم وعباداته والمراجعة المقترحة وملخص الأسبوع. كل شيء يعمل دون إنترنت ويُزامَن لاحقًا. على أندرويد، أضف أداة الشاشة الرئيسية لتؤشّر على صلواتك دون فتح التطبيق.';
+
+  @override
+  String ofN(int n) {
+    return 'من $n';
+  }
+
+  @override
+  String firstReps(int n, int of) {
+    return 'الحفظ الأول: $n من $of';
+  }
+
+  @override
+  String goalComplete(int n) {
+    return 'اكتمل العدد $n، ما شاء الله';
+  }
+
+  @override
+  String timesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تكرارًا',
+      few: '$n تكرارات',
+      two: 'تكراران',
+      one: 'تكرار واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repsN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تكرارًا',
+      few: '$n تكرارات',
+      two: 'تكراران',
+      one: 'تكرار واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get firstHalf => 'النصف الأول';
+
+  @override
+  String get secondHalf => 'النصف الثاني';
+
+  @override
+  String get secondHalfHint =>
+      'احفظ النصف الثاني، ثم صِله بالأول وسمّع الصفحة كاملة.';
+
+  @override
+  String get markFirstHalf => 'حفظت النصف الأول';
+
+  @override
+  String get firstHalfDone => 'تمّ النصف الأول ✓';
+
+  @override
+  String get halfPage => 'نصف صفحة';
+
+  @override
+  String get halfPageHint => 'كل صفحة في يومَي حفظ: نصفها، ثم النصف الآخر.';
+
+  @override
+  String get hifzDays => 'أيام الحفظ';
+
+  @override
+  String get methodChoice => 'كيف تحفظ الصفحة';
+
+  @override
+  String get methodChoiceHint => 'كم مرة تكرّر كل صفحة جديدة.';
+
+  @override
+  String get methodEditHint =>
+      'كم مرة تكرّر كل صفحة جديدة. الصفحات التي بدأتها تحتفظ بعددها.';
+
+  @override
+  String get methodShort => '9 فقط';
+
+  @override
+  String get methodNone => 'بلا عدّ';
+
+  @override
+  String get methodOwn => 'أختار العدد بنفسي';
+
+  @override
+  String get minorChoiceHint => 'كم صفحة من آخر ما حفظت تراجعها كل يوم.';
+
+  @override
+  String get quarterJuz => 'ربع جزء (5 صفحات)';
+
+  @override
+  String get fiveJuz => '5 أجزاء (100 صفحة)';
+
+  @override
+  String get halfHizb => 'نصف حزب (5 صفحات)';
+
+  @override
+  String hifzInfoHalf(int n, int d) {
+    String _temp0 = intl.Intl.pluralLogic(
+      d,
+      locale: localeName,
+      other: '$d أيام',
+      few: '$d أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$n صفحة للحفظ · نصف صفحة في اليوم · $_temp0 في الأسبوع';
+  }
+
+  @override
+  String wordsHifzHalf(String portion, String order) {
+    return 'في أيام الحفظ تحفظ نصف صفحة جديدة من $portion، $order: صفحة كل يومَي حفظ.';
+  }
+
+  @override
+  String wordsReps(String steps, int n) {
+    return 'لكل صفحة جديدة: $steps: $n في المجموع.';
+  }
+
+  @override
+  String get wordsNoCount =>
+      'تكرّر كل صفحة جديدة بطريقتك، ثم تؤشّر أنك حفظتها.';
+
+  @override
+  String repListen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n استماعًا',
+      few: '$n استماعات',
+      two: 'استماعان',
+      one: 'استماع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n قراءة',
+      few: '$n قراءات',
+      two: 'قراءتان',
+      one: 'قراءة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repRecite(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تسميعًا',
+      few: '$n تسميعات',
+      two: 'تسميعان',
+      one: 'تسميع واحد',
+    );
+    return '$_temp0 غيبًا';
+  }
+
+  @override
+  String repAfter(int n, String prayer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تكرارًا',
+      few: '$n تكرارات',
+      two: 'تكراران',
+      one: 'تكرار',
+    );
+    return '$_temp0 $prayer';
+  }
 }

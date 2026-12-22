@@ -25,7 +25,7 @@ DayStats dayStats(Schedule? schedule, DayLog log, WorshipLog worship, WorshipSet
   for (final e in log.items.entries) {
     if (!e.value.complete) continue;
     if (newPages.contains(e.key)) {
-      hifz++;
+      if (day!.half != 1) hifz++; // the first half of a page isn't a memorized page yet
     } else {
       reviewed.add(e.key);
     }

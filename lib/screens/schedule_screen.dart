@@ -13,6 +13,8 @@ import '../widgets/common.dart';
 const _headerH = 44.0;
 const _rowH = 78.0;
 
+String _half(AppLocalizations t, DayPlan d) => d.half == 0 ? '' : ' (${d.half == 1 ? t.firstHalf : t.secondHalf})';
+
 /// The whole plan, day by day, with what was done on each day.
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key});
@@ -119,7 +121,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             final st = statuses[d.index];
             final summary = [
               if (d.testPages.isNotEmpty) '${kindName(t, d.kind)} ${shortRange(t, d.testPages)}',
-              if (d.newPages.isNotEmpty) '${t.newShort} ${shortRange(t, d.newPages)}',
+              if (d.newPages.isNotEmpty) '${t.newShort} ${shortRange(t, d.newPages)}${_half(t, d)}',
               if (d.kind == DayKind.weekly) kindName(t, d.kind),
               if (d.minor.isNotEmpty) '${t.minorShort} ${shortRange(t, d.minor)}',
               if (d.major.isNotEmpty) '${t.majorShort} ${shortRange(t, d.major)}',
@@ -236,7 +238,7 @@ class _DaySheetState extends State<_DaySheet> {
               value: log.items[p]?.complete ?? false,
               onChanged: editable ? (v) => s.setPageDone(d.key, p, v ?? false) : null,
             ),
-            title: Text('${t.newShort} · ${t.pageN(p)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+            title: Text('${t.newShort} · ${t.pageN(p)}${_half(t, d)}', style: const TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text('${Quran.pageLabel(s.riwayah, p, arabic: ar)} · ${t.juzN(Quran.juzOfPage(s.riwayah, p))}'),
             trailing: editable
                 ? IconButton(

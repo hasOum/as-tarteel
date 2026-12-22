@@ -172,6 +172,19 @@ class AppState extends ChangeNotifier {
     return setLog(todayKey, d.copyWith(items: items));
   }
 
+  /// The counter of page [p] on the day [key]. A page not started yet follows the plan's current method.
+  PageCount pageCount(String key, int p) {
+    final item = log(key).items[p];
+    if (item != null && item.started) return item;
+    return PageCount(method: _plan?.method ?? RepMethod.classic);
+  }
+
+  /// Whether the day [key] is for the first half of page [p] only.
+  bool isFirstHalf(String key, int p) {
+    final d = _schedule?.dayFor(parseDateKey(key));
+    return d != null && d.half == 1 && d.newPages.contains(p);
+  }
+
   bool reviewedToday(int p) => todayLog.items[p]?.ok ?? false;
 
   // ---------- writes (optimistic: update locally, then save) ----------
@@ -196,21 +209,22 @@ class AppState extends ChangeNotifier {
 
   Future<void> setCount(String key, int p, String step, int value) {
     final d = log(key);
-    final item = (d.items[p] ?? const PageCount()).withCount(step, value);
+    final item = pageCount(key, p).withCount(step, value);
     return setLog(key, d.copyWith(items: {...d.items, p: item}));
   }
 
   Future<void> setWitr(String key, int p, bool v) {
     final d = log(key);
-    final item = (d.items[p] ?? const PageCount()).withWitr(v);
+    final item = pageCount(key, p).withWitr(v);
     return setLog(key, d.copyWith(items: {...d.items, p: item}));
   }
 
   /// Marks a page memorized (or not) for the day [key]; it then counts as done in the plan.
   Future<void> setPageDone(String key, int p, bool v) async {
     final d = log(key);
-    final item = (d.items[p] ?? const PageCount()).withOk(v);
+    final item = pageCount(key, p).withOk(v);
     await setLog(key, d.copyWith(items: {...d.items, p: item}));
+    if (isFirstHalf(key, p)) return;
     final s = page(p);
     if (v && !s.done) {
       await setPage(p, s.copyWith(done: true, doneAt: DateTime.now(), color: s.color == PageColor.none ? PageColor.green : null));
@@ -233,13 +247,17 @@ class AppState extends ChangeNotifier {
     final finished = <int>{
       for (final d in s.days)
         for (final pg in d.newPages)
-          if (log(d.key).items[pg]?.complete ?? false) pg,
+          if (d.half != 1 && (log(d.key).items[pg]?.complete ?? false)) pg,
+      // Only the last days are loaded: pages marked memorized before that are finished too.
+      for (final pg in p.newPages)
+        if (page(pg).done) pg,
     };
     await setPlan(p.copyWith(
       start: dayOnly(now),
       reviewPages: ({...p.reviewPages, ...finished}.toList()..sort()),
       newPages: p.newPages.where((pg) => !finished.contains(pg)).toList(),
       testWeek: false,
+      earlier: const [],
     ));
   }
 

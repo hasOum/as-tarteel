@@ -325,7 +325,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get strengthenHint =>
-      'Optional: your yellow and red pages, with 9 then 30.';
+      'Optional: your yellow and red pages, with your repetitions.';
 
   @override
   String get otherPage => 'Other page';
@@ -373,29 +373,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get afterMaghrib => 'After Maghrib';
 
   @override
-  String get sevenTimes => '7 times';
-
-  @override
   String get inWitr => 'Once in Witr';
 
   @override
   String get witrSub => 'To seal it before sleep';
 
   @override
-  String get ofThirty => 'of 30';
-
-  @override
-  String firstNine(int n) {
-    return 'First memorization: $n of 9';
-  }
-
-  @override
   String remaining(int n) {
     return '$n left, spread over the prayers';
   }
-
-  @override
-  String get complete => '30 complete, masha\'Allah';
 
   @override
   String get streakTitle => 'Consistency';
@@ -447,17 +433,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
-
-  @override
-  String get method => 'The method';
-
-  @override
-  String get method9 =>
-      '9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.';
-
-  @override
-  String get methodReview =>
-      'Minor review: your last 20 pages, every day. Major review: everything else, in rotation.';
 
   @override
   String get statusTitle => 'Your pages';
@@ -556,16 +531,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminders work in the phone app (Android and iPhone), not in the web version.';
 
   @override
-  String get remFajr => 'After Fajr: listen, read and recite (9)';
+  String get remFajr => 'After Fajr: listen, read and recite';
 
   @override
-  String get remDhuhr => 'After Dhuhr: 7 repetitions';
+  String get remDhuhr => 'After Dhuhr: repeat today\'s page';
 
   @override
-  String get remAsr => 'After Asr: 7 repetitions';
+  String get remAsr => 'After Asr: repeat today\'s page';
 
   @override
-  String get remMaghrib => 'After Maghrib: 7 repetitions';
+  String get remMaghrib => 'After Maghrib: repeat today\'s page';
 
   @override
   String get remNight => 'Before sleep: minor review and Witr';
@@ -624,7 +599,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hifzInfo(int n, int k, int d) {
-    return '$n pages to memorize · $k a day · $d days a week';
+    String _temp0 = intl.Intl.pluralLogic(
+      d,
+      locale: localeName,
+      other: '$d days',
+      one: '1 day',
+    );
+    return '$n pages to memorize · $k a day · $_temp0 a week';
   }
 
   @override
@@ -827,8 +808,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'For each new page: 3 listens, 3 readings, 3 recitations from memory, then 7 repetitions after Dhuhr, Asr and Maghrib: 30 in total.';
 
   @override
-  String get wordsMinor =>
-      'Every day you also review your last 20 memorized pages (minor review).';
+  String wordsMinor(int n) {
+    return 'Every day you also review your last $n memorized pages (minor review).';
+  }
 
   @override
   String wordsMajor(int n, String portion, int days) {
@@ -891,7 +873,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help1Body =>
-      'Choose your riwayah (Hafs or Warsh), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace. Change it any time with the edit buttons on the Today page.';
+      'Choose your riwayah (Hafs or Warsh), what you already know (muraja\'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.';
 
   @override
   String get help2Title => '2. Today';
@@ -901,18 +883,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done.';
 
   @override
-  String get help3Title => '3. The 9-then-30 method';
+  String get help3Title => '3. How you memorize a page';
 
   @override
   String get help3Body =>
-      'For a new page: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that\'s 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go.';
+      'You choose how many times to repeat each new page. The suggested way is 9 then 30: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that\'s 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go. You can also keep only the first 9, set your own numbers, or not count at all: tap Edit what I memorize.';
 
   @override
   String get help4Title => '4. Minor and major review';
 
   @override
   String get help4Body =>
-      'Minor review: your last 20 memorized pages, every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.';
+      'Minor review: your latest memorized pages (20, or the number you choose), every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.';
 
   @override
   String get help5Title => '5. Schedule';
@@ -1574,4 +1556,162 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get help10Body =>
       'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.';
+
+  @override
+  String ofN(int n) {
+    return 'of $n';
+  }
+
+  @override
+  String firstReps(int n, int of) {
+    return 'First memorization: $n of $of';
+  }
+
+  @override
+  String goalComplete(int n) {
+    return '$n complete, masha\'Allah';
+  }
+
+  @override
+  String timesN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repsN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n repetitions',
+      one: '1 repetition',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get firstHalf => 'first half';
+
+  @override
+  String get secondHalf => 'second half';
+
+  @override
+  String get secondHalfHint =>
+      'Memorize the second half, then join it to the first and recite the whole page.';
+
+  @override
+  String get markFirstHalf => 'I memorized the first half';
+
+  @override
+  String get firstHalfDone => 'First half done ✓';
+
+  @override
+  String get halfPage => '½ page';
+
+  @override
+  String get halfPageHint =>
+      'Each page takes two memorization days: one half, then the other.';
+
+  @override
+  String get hifzDays => 'Memorization days';
+
+  @override
+  String get methodChoice => 'How you memorize a page';
+
+  @override
+  String get methodChoiceHint => 'How many times you repeat each new page.';
+
+  @override
+  String get methodEditHint =>
+      'How many times you repeat each new page. Pages you\'ve already started keep their count.';
+
+  @override
+  String get methodShort => '9 only';
+
+  @override
+  String get methodNone => 'No counting';
+
+  @override
+  String get methodOwn => 'My own numbers';
+
+  @override
+  String get minorChoiceHint =>
+      'How many of your latest pages to repeat every day.';
+
+  @override
+  String get quarterJuz => '¼ juz (5 pages)';
+
+  @override
+  String get fiveJuz => '5 juz (100 pages)';
+
+  @override
+  String get halfHizb => '½ hizb (5 pages)';
+
+  @override
+  String hifzInfoHalf(int n, int d) {
+    String _temp0 = intl.Intl.pluralLogic(
+      d,
+      locale: localeName,
+      other: '$d days',
+      one: '1 day',
+    );
+    return '$n pages to memorize · ½ a day · $_temp0 a week';
+  }
+
+  @override
+  String wordsHifzHalf(String portion, String order) {
+    return 'On memorization days you learn half a new page of $portion, $order: one page every two memorization days.';
+  }
+
+  @override
+  String wordsReps(String steps, int n) {
+    return 'For each new page: $steps: $n in total.';
+  }
+
+  @override
+  String get wordsNoCount =>
+      'You repeat each new page your own way, then mark it as memorized.';
+
+  @override
+  String repListen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n listens',
+      one: '1 listen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n readings',
+      one: '1 reading',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repRecite(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n recitations',
+      one: '1 recitation',
+    );
+    return '$_temp0 from memory';
+  }
+
+  @override
+  String repAfter(int n, String prayer) {
+    return '$n $prayer';
+  }
 }

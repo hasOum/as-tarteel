@@ -115,7 +115,14 @@ class _TodayScreenState extends State<TodayScreen> {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${t.newToday} · ${t.counterTitle}', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                    [
+                      t.newToday,
+                      if (day.half > 0) day.half == 1 ? t.firstHalf : t.secondHalf,
+                      methodName(t, s.pageCount(s.todayKey, active).method),
+                    ].where((e) => e.isNotEmpty).join(' · '),
+                    style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                if (day.half == 2) Text(t.secondHalfHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
                 const SizedBox(height: 8),
                 Wrap(spacing: 8, runSpacing: 6, children: [
                   for (final p in day.newPages)
@@ -212,7 +219,9 @@ class _TodayScreenState extends State<TodayScreen> {
           s.plan!.newPages.isEmpty
               ? t.noHifzYet
               : describePortion(t, s.riwayah, s.plan!.newUnit, s.plan!.newPages, arabic: ar),
-          if (s.plan!.newPages.isNotEmpty) t.hifzInfo(s.plan!.newPages.length, s.plan!.newPerDay, s.plan!.daysPerWeek),
+          if (s.plan!.newPages.isNotEmpty) s.plan!.halfPage
+                ? t.hifzInfoHalf(s.plan!.newPages.length, s.plan!.weekdays.length)
+                : t.hifzInfo(s.plan!.newPages.length, s.plan!.newPerDay, s.plan!.weekdays.length),
           if (s.plan!.newPages.isNotEmpty)
             t.finishDate(intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(s.schedule!.lastNewDay)),
         ],
