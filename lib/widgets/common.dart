@@ -24,6 +24,7 @@ String statusName(AppLocalizations t, DayStatus s) => switch (s) {
       DayStatus.missed => t.statusMissed,
       DayStatus.today => t.statusToday,
       DayStatus.upcoming => t.statusUpcoming,
+      DayStatus.unrecorded => t.wNotRecorded,
     };
 
 Color statusColor(DayStatus s, ColorScheme cs) => switch (s) {
@@ -31,7 +32,7 @@ Color statusColor(DayStatus s, ColorScheme cs) => switch (s) {
       DayStatus.partial => AppColors.yellow,
       DayStatus.missed => AppColors.red,
       DayStatus.today => AppColors.gold,
-      DayStatus.upcoming => cs.outline,
+      DayStatus.upcoming || DayStatus.unrecorded => cs.outline,
     };
 
 IconData statusIcon(DayStatus s) => switch (s) {
@@ -40,6 +41,7 @@ IconData statusIcon(DayStatus s) => switch (s) {
       DayStatus.missed => Icons.cancel_outlined,
       DayStatus.today => Icons.radio_button_checked,
       DayStatus.upcoming => Icons.radio_button_unchecked,
+      DayStatus.unrecorded => Icons.remove_circle_outline,
     };
 
 /// Runs of consecutive pages, sorted: [440, 441, 442, 511] -> [(440, 442), (511, 511)].
@@ -96,7 +98,14 @@ class StatusChip extends StatelessWidget {
   }
 }
 
-/// The 9-then-30 counter for one page on one day.
+/// The short name of a memorization method: "9 then 30", "15 repetitions", or nothing when there is no counting.
+String methodName(AppLocalizations t, RepMethod m) => m == RepMethod.classic
+    ? t.counterTitle
+    : m.goal == 0
+        ? ''
+        : t.repsN(m.goal);
+
+/// The memorization counter for one page on one day: the steps of the method the page was started with.
 class PageCounter extends StatelessWidget {
   const PageCounter({super.key, required this.dayKey, required this.page, this.showDone = true});
   final String dayKey;
@@ -108,21 +117,23 @@ class PageCounter extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final s = context.watch<AppState>();
     final theme = Theme.of(context);
-    final item = s.log(dayKey).items[page] ?? const PageCount();
+    final item = s.pageCount(dayKey, page);
+    final m = item.method;
+    final firstHalf = s.isFirstHalf(dayKey, page);
     final total = item.total;
     final steps = [
-      ('l', t.listen, t.listenSub, 3),
-      ('r', t.readMushaf, t.afterFajr, 3),
-      ('c', t.reciteMemory, t.afterFajr, 3),
-      ('dh', t.afterDhuhr, t.sevenTimes, 7),
-      ('as', t.afterAsr, t.sevenTimes, 7),
-      ('ma', t.afterMaghrib, t.sevenTimes, 7),
+      ('l', t.listen, t.listenSub, m.listen),
+      ('r', t.readMushaf, t.afterFajr, m.read),
+      ('c', t.reciteMemory, t.afterFajr, m.recite),
+      ('dh', t.afterDhuhr, t.timesN(m.dhuhr), m.dhuhr),
+      ('as', t.afterAsr, t.timesN(m.asr), m.asr),
+      ('ma', t.afterMaghrib, t.timesN(m.maghrib), m.maghrib),
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
+      if (m.goal > 0) Row(children: [
         SizedBox(width: 92, height: 92, child: CustomPaint(
             painter: GradientRingPainter(
-              value: total / 30,
+              value: total / m.goal,
               from: AppColors.green,
               to: const Color(0xFF7FD1AE),
               track: theme.colorScheme.surfaceContainerHighest,
@@ -134,10 +145,12 @@ class PageCounter extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text.rich(TextSpan(children: [
               TextSpan(text: '$total ', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
-              TextSpan(text: t.ofThirty, style: TextStyle(color: theme.hintColor)),
+              TextSpan(text: t.ofN(m.goal), style: TextStyle(color: theme.hintColor)),
             ])),
             Text(
-              total >= 30 ? t.complete : (total >= 9 ? t.remaining(30 - total) : t.firstNine(total)),
+              total >= m.goal
+                  ? t.goalComplete(m.goal)
+                  : (total >= m.first ? t.remaining(m.goal - total) : t.firstReps(total, m.first)),
               style: TextStyle(color: theme.hintColor),
             ),
           ]),
@@ -145,9 +158,9 @@ class PageCounter extends StatelessWidget {
       ]),
       const SizedBox(height: 4),
       for (final (k, title, sub, max) in steps)
-        _StepRow(title: title, sub: sub, max: max, value: item.of(k), onSet: (v) => s.setCount(dayKey, page, k, v)),
-      const Divider(height: 1),
-      CheckboxListTile(
+        if (max > 0) _StepRow(title: title, sub: sub, max: max, value: item.of(k), onSet: (v) => s.setCount(dayKey, page, k, v)),
+      if (m.goal > 0) const Divider(height: 1),
+      if (m.witr) CheckboxListTile(
         contentPadding: EdgeInsets.zero,
         value: item.witr,
         onChanged: (v) => s.setWitr(dayKey, page, v ?? false),
@@ -164,7 +177,9 @@ class PageCounter extends StatelessWidget {
                 : goldButtonStyle(),
             onPressed: () => s.setPageDone(dayKey, page, !item.ok),
             icon: Icon(item.complete ? Icons.check_circle : Icons.check),
-            label: Text(item.complete ? t.memorized : t.markMemorized),
+            label: Text(firstHalf
+                ? (item.complete ? t.firstHalfDone : t.markFirstHalf)
+                : (item.complete ? t.memorized : t.markMemorized)),
           ),
         ),
     ]);
@@ -193,8 +208,8 @@ class _StepRow extends StatelessWidget {
             Text(sub, style: TextStyle(fontSize: 13, color: theme.hintColor)),
           ]),
         ),
-        if (max == 3)
-          for (var i = 1; i <= 3; i++)
+        if (max <= 3)
+          for (var i = 1; i <= max; i++)
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 6),
               child: InkResponse(
@@ -218,11 +233,11 @@ class _StepRow extends StatelessWidget {
           IconButton.filledTonal(onPressed: value > 0 ? () => onSet(value - 1) : null, icon: const Icon(Icons.remove)),
           SizedBox(
             width: 48,
-            child: Text('$value/7',
+            child: Text('$value/$max',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: value >= 7 ? AppColors.green : null)),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: value >= max ? AppColors.green : null)),
           ),
-          IconButton.filledTonal(onPressed: value < 7 ? () => onSet(value + 1) : null, icon: const Icon(Icons.add)),
+          IconButton.filledTonal(onPressed: value < max ? () => onSet(value + 1) : null, icon: const Icon(Icons.add)),
         ],
       ]),
     );

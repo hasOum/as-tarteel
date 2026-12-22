@@ -4,9 +4,9 @@ A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and t
 
 ## What it does
 - **Accounts:** email + password and Google (Sign in with Apple is added before the App Store release). Each person's progress is private and synced across their devices.
-- **Your plan:** choose your riwayah (Hafs or Warsh), what you already know (for review) and what to memorize (in mushaf order or from the end), then your pace: new pages a day, review pages a day, memorization days a week, and an optional first week to test and colour your pages.
-- **Schedule:** the whole plan day by day: what to memorize, the minor review (your last 20 pages) and the major review (everything else, in rotation), with each day marked done, partly done, missed or upcoming. Past days can be caught up, and *Restart from today* reschedules what's left.
-- **Today:** today's tasks with the 9-then-30 counter (3 listens, 3 readings, 3 recitations, then 7 after Dhuhr, Asr and Maghrib, once in Witr), an optional card to strengthen weak pages, and your streak.
+- **Your plan:** choose your riwayah (Hafs or Warsh), what you already know (for review) and what to memorize (in mushaf order or from the end), then your pace: from half a page to 10 new pages a day, on the days of the week you choose, review pages a day, how many times you repeat a page (9 then 30, 9 only, your own numbers, or no counting), and how to begin: check and colour the pages you know for a week, or start memorizing and reviewing right away. Day one is the day of the first tick, so nothing is missed before you begin.
+- **Schedule:** the whole plan day by day: what to memorize, the minor review (your latest pages: 5, 10, 20 or 40) and the major review (everything else, in rotation), with each day marked done, partly done, missed or upcoming. Past days can be caught up, and *Restart from today* reschedules what's left. Changing the pace starts today and leaves past days as they were.
+- **Today:** today's tasks with a counter that follows your method (by default 9 then 30: 3 listens, 3 readings, 3 recitations, then 7 after Dhuhr, Asr and Maghrib, once in Witr), an optional card to strengthen weak pages, and your streak.
 - **Pages:** every page coloured green, yellow or red, marked done, with notes on mistakes and similar verses.
 - **Mushaf:** the full text of both riwayat, bundled in the app (works offline). Hafs audio verse by verse (Alafasy, Al-Husary, Al-Minshawi); Warsh audio by surah (Al-Husary, Benkirane, El Kouchi, Al-Dosari, Al-Jazairi), with repeat ×1/×3/×5/×10.
 - **Home (Today):** today's tasks first, then *My muraja'ah* and *My hifz* (what you chose, with edit buttons) and *Your plan in words*. A help button explains the whole app.
@@ -17,7 +17,7 @@ A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and t
 - **Preferences:** light or dark mode, text size (5 steps), Quran text size, bold text; a 3-step welcome the first time (language and reading, what to track, prayer times).
 - **Prayer times:** for your city or location (calculated on the device; Muslim World League, Morocco, Egypt, Umm al-Qura and more), shown on the home page, with an alert at each prayer and hifz reminders that follow the prayers (phone app).
 - **Suggested review:** extra pages each day, picked by strength (red, yellow, then not coloured) and by how long since they were last reviewed.
-- **Weekly summary:** pages memorized, pages reviewed and worship done each day of the week, compared with the week before, and your streaks.
+- **Weekly summary:** pages memorized, pages reviewed and worship done each day of the plan's week (counted from your own day one), compared with the same days of the week before, and your streaks.
 - **Offline:** ticks are saved on the device and synced later; the web version opens without internet.
 - **Android home screen widget:** today's progress and the five prayers, ticked right on the widget.
 - **Reminders:** daily notifications at the times you choose (phone app only), scheduled every time the app opens, with a test button in Settings.

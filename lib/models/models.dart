@@ -52,38 +52,102 @@ class PageState {
       );
 }
 
-/// The steps of the 9-then-30 method: key, how many taps it holds.
-const kSteps = <(String, int)>[('l', 3), ('r', 3), ('c', 3), ('dh', 7), ('as', 7), ('ma', 7)];
+/// How a new page is memorized: how many times each step is repeated. 0 leaves a step out.
+class RepMethod {
+  final int listen;
+  final int read;
+  final int recite;
+  final int dhuhr;
+  final int asr;
+  final int maghrib;
+  final bool witr; // recite the page once in Witr
+  const RepMethod({
+    this.listen = 3,
+    this.read = 3,
+    this.recite = 3,
+    this.dhuhr = 7,
+    this.asr = 7,
+    this.maghrib = 7,
+    this.witr = true,
+  });
+
+  /// 9 then 30, the default.
+  static const classic = RepMethod();
+
+  /// The first memorization only, without the repetitions after the prayers.
+  static const short = RepMethod(dhuhr: 0, asr: 0, maghrib: 0, witr: false);
+
+  /// No counting: the page is just marked as memorized.
+  static const none = RepMethod(listen: 0, read: 0, recite: 0, dhuhr: 0, asr: 0, maghrib: 0, witr: false);
+
+  static const maxReps = 40;
+
+  /// Each step: its key in the daily log, and how many taps it holds.
+  List<(String, int)> get steps =>
+      [('l', listen), ('r', read), ('c', recite), ('dh', dhuhr), ('as', asr), ('ma', maghrib)];
+
+  int get first => listen + read + recite;
+  int get goal => first + dhuhr + asr + maghrib;
+
+  RepMethod withStep(String key, int n) => RepMethod(
+        listen: key == 'l' ? n : listen,
+        read: key == 'r' ? n : read,
+        recite: key == 'c' ? n : recite,
+        dhuhr: key == 'dh' ? n : dhuhr,
+        asr: key == 'as' ? n : asr,
+        maghrib: key == 'ma' ? n : maghrib,
+        witr: witr,
+      );
+  RepMethod withWitr(bool v) =>
+      RepMethod(listen: listen, read: read, recite: recite, dhuhr: dhuhr, asr: asr, maghrib: maghrib, witr: v);
+
+  List<int> toList() => [for (final (_, n) in steps) n, witr ? 1 : 0];
+
+  /// Anything saved before the method could be chosen is 9 then 30.
+  factory RepMethod.fromList(Object? v) {
+    if (v is! List || v.length < 7) return classic;
+    final n = [for (final e in v) (e as num).toInt().clamp(0, maxReps)];
+    return RepMethod(listen: n[0], read: n[1], recite: n[2], dhuhr: n[3], asr: n[4], maghrib: n[5], witr: n[6] > 0);
+  }
+
+  @override
+  bool operator ==(Object other) => other is RepMethod && other.toList().join(',') == toList().join(',');
+  @override
+  int get hashCode => Object.hashAll(toList());
+}
 
 class PageCount {
   final Map<String, int> counts;
   final bool witr;
   final bool ok; // marked done by hand
-  const PageCount({this.counts = const {}, this.witr = false, this.ok = false});
+  final RepMethod method; // the method the page was started with, so changing the plan never rewrites past days
+  const PageCount({this.counts = const {}, this.witr = false, this.ok = false, this.method = RepMethod.classic});
 
   int of(String k) => counts[k] ?? 0;
 
   int get total {
     var t = 0;
-    for (final (k, max) in kSteps) {
+    for (final (k, max) in method.steps) {
       final v = of(k);
       t += v > max ? max : v;
     }
     return t;
   }
 
-  bool get complete => ok || total >= 30;
+  bool get started => ok || witr || total > 0;
+  bool get complete => ok || (method.goal > 0 && total >= method.goal);
 
-  PageCount withCount(String k, int v) => PageCount(counts: {...counts, k: v}, witr: witr, ok: ok);
-  PageCount withWitr(bool w) => PageCount(counts: counts, witr: w, ok: ok);
-  PageCount withOk(bool v) => PageCount(counts: counts, witr: witr, ok: v);
+  PageCount withCount(String k, int v) => PageCount(counts: {...counts, k: v}, witr: witr, ok: ok, method: method);
+  PageCount withWitr(bool w) => PageCount(counts: counts, witr: w, ok: ok, method: method);
+  PageCount withOk(bool v) => PageCount(counts: counts, witr: witr, ok: v, method: method);
 
-  Map<String, dynamic> toMap() => {...counts, 'w': witr, 'ok': ok};
+  Map<String, dynamic> toMap() => {...counts, 'w': witr, 'ok': ok, if (method != RepMethod.classic) 'method': method.toList()};
 
   factory PageCount.fromMap(Map<String, dynamic> m) => PageCount(
-        counts: {for (final (k, _) in kSteps) k: (m[k] as num?)?.toInt() ?? 0},
+        counts: {for (final (k, _) in RepMethod.classic.steps) k: (m[k] as num?)?.toInt() ?? 0},
         witr: m['w'] == true,
         ok: m['ok'] == true,
+        method: RepMethod.fromList(m['method']),
       );
 }
 
@@ -131,6 +195,43 @@ class DayLog {
   }
 }
 
+/// The daily amounts of a plan. When they change, the ones before stay with the plan (see [Plan.earlier]).
+class Pace {
+  final int newPerDay; // pages per memorization day
+  final bool halfPage; // half a page per memorization day: each page takes two of them
+  final int reviewPerDay; // pages of major review per day
+  final int minorPages; // minor review: how many of the last pages memorized
+  final List<int> weekdays; // memorization days, 1 = Monday to 7 = Sunday; the others are weekly review
+  const Pace({
+    required this.newPerDay,
+    required this.halfPage,
+    required this.reviewPerDay,
+    required this.minorPages,
+    required this.weekdays,
+  });
+
+  Map<String, dynamic> toMap() => {
+        'newPerDay': newPerDay,
+        'halfPage': halfPage,
+        'reviewPerDay': reviewPerDay,
+        'minorPages': minorPages,
+        'weekdays': weekdays,
+      };
+
+  factory Pace.fromMap(Map<String, dynamic> m) => Pace(
+        newPerDay: (m['newPerDay'] as num).toInt(),
+        halfPage: m['halfPage'] == true,
+        reviewPerDay: (m['reviewPerDay'] as num).toInt(),
+        minorPages: (m['minorPages'] as num).toInt(),
+        weekdays: Plan._ints(m['weekdays']),
+      );
+
+  @override
+  bool operator ==(Object other) => other is Pace && '${other.toMap()}' == '${toMap()}';
+  @override
+  int get hashCode => '${toMap()}'.hashCode;
+}
+
 class Plan {
   final Riwayah riwayah;
   final DateTime start;
@@ -138,7 +239,12 @@ class Plan {
   final List<int> newPages; // to memorize, in the order they will be memorized
   final int newPerDay; // pages per hifz day
   final int reviewPerDay; // pages of major review per day
-  final int daysPerWeek; // hifz days per week; the other days are weekly review
+  final int daysPerWeek; // hifz days per week, from the start day on, when [hifzWeekdays] isn't chosen
+  final List<int>? hifzWeekdays; // the chosen hifz days (1 = Monday to 7 = Sunday); the others are weekly review
+  final bool halfPage; // half a page per hifz day (then [newPerDay] is 1)
+  final int minorPages; // minor review: how many of the last pages memorized
+  final RepMethod method; // how each new page is repeated
+  final List<(DateTime, Pace)> earlier; // paces used before, each until its date (not included)
   final bool testWeek; // start with a week of testing and colouring the review pages
   final Unit reviewUnit; // how the user chose the review portion (for display)
   final Unit newUnit; // how the user chose the memorization portion
@@ -152,11 +258,48 @@ class Plan {
     this.newPerDay = 1,
     this.reviewPerDay = 20,
     this.daysPerWeek = 6,
+    this.hifzWeekdays,
+    this.halfPage = false,
+    this.minorPages = 20,
+    this.method = RepMethod.classic,
+    this.earlier = const [],
     this.testWeek = false,
     this.reviewUnit = Unit.surah,
     this.newUnit = Unit.surah,
     this.fromEnd = false,
   });
+
+  /// The hifz days, sorted. Plans made before the days could be chosen use the first [daysPerWeek]
+  /// days of each week counted from the start.
+  List<int> get weekdays {
+    final w = hifzWeekdays;
+    if (w != null && w.isNotEmpty) return {...w}.toList()..sort();
+    return [for (var i = 0; i < daysPerWeek.clamp(1, 7); i++) (start.weekday - 1 + i) % 7 + 1]..sort();
+  }
+
+  Pace get pace => Pace(
+        newPerDay: newPerDay,
+        halfPage: halfPage,
+        reviewPerDay: reviewPerDay,
+        minorPages: minorPages,
+        weekdays: weekdays,
+      );
+
+  Pace paceOn(DateTime date) {
+    for (final (until, p) in earlier) {
+      if (date.isBefore(until)) return p;
+    }
+    return pace;
+  }
+
+  /// This plan as an edit of [old] made on [today]: the days already past keep the pace they had,
+  /// so what was done stays done, and the new pace starts today.
+  Plan editedFrom(Plan old, DateTime today) {
+    final day = dayOnly(today);
+    if (daysBetween(old.start, start) != 0 || daysBetween(start, day) <= 0) return copyWith(earlier: const []);
+    if (pace == old.pace || old.earlier.any((e) => !e.$1.isBefore(day))) return copyWith(earlier: old.earlier);
+    return copyWith(earlier: [...old.earlier, (day, old.pace)]);
+  }
 
   Plan copyWith({
     Riwayah? riwayah,
@@ -166,6 +309,11 @@ class Plan {
     int? newPerDay,
     int? reviewPerDay,
     int? daysPerWeek,
+    List<int>? hifzWeekdays,
+    bool? halfPage,
+    int? minorPages,
+    RepMethod? method,
+    List<(DateTime, Pace)>? earlier,
     bool? testWeek,
     Unit? reviewUnit,
     Unit? newUnit,
@@ -179,6 +327,11 @@ class Plan {
         newPerDay: newPerDay ?? this.newPerDay,
         reviewPerDay: reviewPerDay ?? this.reviewPerDay,
         daysPerWeek: daysPerWeek ?? this.daysPerWeek,
+        hifzWeekdays: hifzWeekdays ?? this.hifzWeekdays,
+        halfPage: halfPage ?? this.halfPage,
+        minorPages: minorPages ?? this.minorPages,
+        method: method ?? this.method,
+        earlier: earlier ?? this.earlier,
         testWeek: testWeek ?? this.testWeek,
         reviewUnit: reviewUnit ?? this.reviewUnit,
         newUnit: newUnit ?? this.newUnit,
@@ -194,6 +347,11 @@ class Plan {
         'newPerDay': newPerDay,
         'reviewPerDay': reviewPerDay,
         'daysPerWeek': daysPerWeek,
+        'hifzWeekdays': hifzWeekdays,
+        'halfPage': halfPage,
+        'minorPages': minorPages,
+        'method': method.toList(),
+        'earlier': [for (final (until, p) in earlier) {'until': dateKey(until), ...p.toMap()}],
         'testWeek': testWeek,
         'reviewUnit': reviewUnit.name,
         'newUnit': newUnit.name,
@@ -212,6 +370,14 @@ class Plan {
       newPerDay: (m['newPerDay'] as num?)?.toInt() ?? 1,
       reviewPerDay: (m['reviewPerDay'] as num?)?.toInt() ?? 20,
       daysPerWeek: (m['daysPerWeek'] as num?)?.toInt() ?? 6,
+      hifzWeekdays: m['hifzWeekdays'] is List ? _ints(m['hifzWeekdays']) : null,
+      halfPage: m['halfPage'] == true,
+      minorPages: (m['minorPages'] as num?)?.toInt() ?? 20,
+      method: RepMethod.fromList(m['method']),
+      earlier: [
+        for (final e in (m['earlier'] as List?) ?? const [])
+          (parseDateKey((e as Map)['until'] as String), Pace.fromMap(Map<String, dynamic>.from(e))),
+      ],
       testWeek: (m['testWeek'] as bool?) ?? legacy,
       reviewUnit: unitFromCode(m['reviewUnit'] as String?),
       newUnit: unitFromCode(m['newUnit'] as String?),

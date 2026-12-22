@@ -2,7 +2,8 @@ import '../models/models.dart';
 
 enum DayKind { test, retest, hifz, weekly, review }
 
-enum DayStatus { upcoming, today, done, partial, missed }
+/// [unrecorded]: a past day before the user's first tick, so not a missed one.
+enum DayStatus { upcoming, today, done, partial, missed, unrecorded }
 
 class Task {
   final String kind; // test, page, weekly, minor, major
@@ -21,9 +22,10 @@ class DayPlan {
   final DateTime date;
   final DayKind kind;
   final List<int> testPages; // test days: pages to recite and colour
-  final List<int> newPages; // hifz days: pages to memorize with 9 then 30
+  final List<int> newPages; // hifz days: pages to memorize
+  final int half; // half-page pace: 1 = first half of the page, 2 = second half; 0 = whole pages
   final List<int> weekPages; // weekly review: pages memorized this week
-  final List<int> minor; // the last pages memorized (up to 20)
+  final List<int> minor; // the last pages memorized (as many as the plan says)
   final List<int> major; // rotation through everything memorized
 
   const DayPlan({
@@ -32,6 +34,7 @@ class DayPlan {
     required this.kind,
     this.testPages = const [],
     this.newPages = const [],
+    this.half = 0,
     this.weekPages = const [],
     this.minor = const [],
     this.major = const [],
@@ -60,6 +63,25 @@ class DayPlan {
   }
 }
 
+/// [edited] as an edit of [old] made on [today]. The new pages of past days stay on their days, in the
+/// order they were given, and only the pages after them follow a new order or selection. The new pace
+/// starts today (see [Plan.editedFrom]).
+Plan editPlan(Plan old, Plan edited, DateTime today) {
+  final plan = edited.editedFrom(old, today);
+  if (daysBetween(old.start, plan.start) != 0 || daysBetween(plan.start, today) <= 0) return plan;
+  final chosen = plan.newPages.toSet();
+  final sameChoice = chosen.length == old.newPages.length &&
+      old.newPages.every(chosen.contains) &&
+      plan.newUnit == old.newUnit &&
+      plan.fromEnd == old.fromEnd;
+  if (sameChoice) return plan.copyWith(newPages: old.newPages);
+  final past = <int>{
+    for (final d in Schedule.build(old).days)
+      if (daysBetween(d.date, today) > 0) ...d.newPages.where(chosen.contains),
+  };
+  return plan.copyWith(newPages: [...past, ...plan.newPages.where((p) => !past.contains(p))]);
+}
+
 /// Builds the day-by-day schedule from a plan. The schedule is fixed by the plan, so a day
 /// always shows the same tasks; what was done is kept per date in [DayLog]s.
 class Schedule {
@@ -67,21 +89,17 @@ class Schedule {
   final Plan plan;
   final List<DayPlan> days;
 
-  static const minorSize = 20;
-
   factory Schedule.build(Plan plan) {
     final review = {...plan.reviewPages}.toList()..sort();
     final newPages = plan.newPages;
-    final perDay = plan.newPerDay.clamp(1, 20);
-    final reviewPerDay = plan.reviewPerDay.clamp(5, 604);
-    final hifzDays = plan.daysPerWeek.clamp(1, 7);
     final offset = plan.testWeek && review.isNotEmpty ? 7 : 0;
 
     final days = <DayPlan>[];
     final assigned = <int>[];
     var next = 0;
     var majorPtr = 0;
-    var thisWeek = <int>[];
+    final memorizedOn = <(int, int)>[]; // (day index, page)
+    var halfDone = false; // the first half of the next page has been scheduled
     var lastHifz = offset - 1;
 
     for (var d = 0;; d++) {
@@ -98,17 +116,25 @@ class Schedule {
         continue;
       }
 
-      final weekDay = (d - offset) % 7;
+      final pace = plan.paceOn(date);
+      final perDay = pace.halfPage ? 1 : pace.newPerDay.clamp(1, 20);
+      final reviewPerDay = pace.reviewPerDay.clamp(5, 604);
+      final minorSize = pace.minorPages.clamp(1, 604);
+      final hifzDay = pace.weekdays.contains(date.weekday);
+      memorizedOn.removeWhere((e) => d - e.$1 >= 7);
+      final thisWeek = [for (final (_, p) in memorizedOn) p];
       final hasNew = next < newPages.length;
       final DayKind kind;
       var todayNew = <int>[];
       var weekPages = <int>[];
-      if (hasNew && weekDay < hifzDays) {
+      var half = 0;
+      if (hasNew && hifzDay) {
         kind = DayKind.hifz;
         todayNew = newPages.sublist(next, (next + perDay).clamp(0, newPages.length));
-      } else if (weekDay >= hifzDays && thisWeek.isNotEmpty) {
+        if (pace.halfPage) half = halfDone ? 2 : 1;
+      } else if (!hifzDay && thisWeek.isNotEmpty) {
         kind = DayKind.weekly;
-        weekPages = [...thisWeek];
+        weekPages = thisWeek;
       } else {
         kind = DayKind.review;
       }
@@ -131,18 +157,21 @@ class Schedule {
         date: date,
         kind: kind,
         newPages: todayNew,
+        half: half,
         weekPages: weekPages,
         minor: minor..sort(),
         major: major,
       ));
 
       if (kind == DayKind.hifz) {
-        assigned.addAll(todayNew);
-        thisWeek.addAll(todayNew);
-        next += todayNew.length;
+        halfDone = half == 1;
+        if (!halfDone) {
+          assigned.addAll(todayNew);
+          memorizedOn.addAll([for (final p in todayNew) (d, p)]);
+          next += todayNew.length;
+        }
         lastHifz = d;
       }
-      if (weekDay == 6) thisWeek = [];
       // Stop a week after the last new page, or after four weeks for a review-only plan.
       final end = newPages.isEmpty ? offset + 27 : lastHifz + 7;
       if (next >= newPages.length && d >= end) break;
@@ -186,7 +215,7 @@ class Schedule {
   /// New pages whose day has passed without being completed.
   List<int> unfinishedNew(Map<String, DayLog> logs, DateTime today) => [
         for (final d in days)
-          if (daysBetween(d.date, today) > 0)
+          if (d.half != 1 && daysBetween(d.date, today) > 0)
             for (final p in d.newPages)
               if (!(logs[d.key]?.items[p]?.complete ?? false)) p,
       ];

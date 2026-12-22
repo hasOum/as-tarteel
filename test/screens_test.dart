@@ -34,6 +34,7 @@ void main() {
       uid: 'test',
       repo: MemoryRepo(
         plan: withPlan ? plan() : null,
+        days: {dateKey(DateTime(now.year, now.month, now.day - 3)): const DayLog(major: true)}, // begun
         pages: {for (var p = 562; p <= 604; p += 6) p: const PageState(color: PageColor.red)},
       ),
     );
@@ -101,12 +102,14 @@ void main() {
       final fajr = find.widgetWithText(FilterChip, t.wFajr);
       await tester.scrollUntilVisible(fajr, 200);
       expect(find.text(t.wIsha), findsWidgets);
+      await tester.ensureVisible(fajr);
+      await tester.pumpAndSettle();
       await tester.tap(fajr);
       await tester.pumpAndSettle();
       expect(s.worshipLog(s.todayKey).has('fajr'), isTrue);
 
       // The week card opens the weekly summary.
-      final week = find.text(t.thisWeek);
+      final week = find.text(t.weekN(1)).last; // weeks count from day one
       await tester.scrollUntilVisible(week, 200);
       await tester.ensureVisible(week);
       await tester.pumpAndSettle();

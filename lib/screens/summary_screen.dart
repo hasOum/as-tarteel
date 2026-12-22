@@ -12,8 +12,8 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/gradients.dart';
 
-/// The weekly summary: pages memorized, pages reviewed and worship over the last 7 days, compared with
-/// the 7 days before, and the streaks.
+/// The weekly summary: pages memorized, pages reviewed and worship in the plan's current week (weeks count from
+/// the user's day one), compared with the same days of the week before, and the streaks.
 class SummaryScreen extends StatelessWidget {
   const SummaryScreen({super.key});
 
@@ -24,8 +24,12 @@ class SummaryScreen extends StatelessWidget {
     final ar = isArabic(context);
     final theme = Theme.of(context);
     final tracked = s.worship.tracked;
-    final week = weekStats(s.schedule, s.days, s.worshipDays, s.worship, s.now, s.now);
-    final last = weekStats(s.schedule, s.days, s.worshipDays, s.worship, addDays(s.now, -7), s.now);
+    final week = weekStats(s.schedule, s.days, s.worshipDays, s.worship, addDays(s.weekStart, 6), s.now);
+    final pw = s.planWeek;
+    final elapsed = pw?.elapsed ?? 7;
+    final sofar = week.first(elapsed);
+    final last = weekStats(s.schedule, s.days, s.worshipDays, s.worship, addDays(s.weekStart, -1), s.now).first(elapsed);
+    final compare = pw == null || pw.number > 1; // the first week has no week before it
     final wd = intl.DateFormat.E(ar ? 'ar' : 'en');
     final range = intl.DateFormat.MMMd(ar ? 'ar' : 'en');
 
@@ -36,7 +40,7 @@ class SummaryScreen extends StatelessWidget {
             ),
             Text(label, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 13)),
             const SizedBox(height: 2),
-            Text(
+            if (compare) Text(
               diff == 0 ? t.sameAsLastWeek : (diff > 0 ? t.moreThanLastWeek('+$diff$unit') : t.lessThanLastWeek('$diff$unit')),
               textAlign: TextAlign.center,
               style: TextStyle(color: diff > 0 ? AppColors.goldLight : Colors.white60, fontSize: 12),
@@ -51,13 +55,13 @@ class SummaryScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${range.format(week.days.first.date)} – ${range.format(week.days.last.date)}',
+              Text('${pw == null ? '' : '${t.weekN(pw.number)} · '}${range.format(week.days.first.date)} – ${range.format(week.days.last.date)}',
                   style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700)),
               const SizedBox(height: 12),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                stat('${week.hifz}', t.statMemorized, week.hifz - last.hifz),
-                stat('${week.review}', t.statReviewed, week.review - last.review),
-                if (tracked.isNotEmpty) stat('${week.worshipPercent}', t.statWorship, week.worshipPercent - last.worshipPercent, unit: '%'),
+                stat('${sofar.hifz}', t.statMemorized, sofar.hifz - last.hifz),
+                stat('${sofar.review}', t.statReviewed, sofar.review - last.review),
+                if (tracked.isNotEmpty) stat('${sofar.worshipPercent}', t.statWorship, sofar.worshipPercent - last.worshipPercent, unit: '%'),
               ]),
             ]),
           ),

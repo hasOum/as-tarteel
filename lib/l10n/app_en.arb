@@ -70,8 +70,6 @@
   "reviewPerDayHint": "20 pages ≈ 1 juz",
   "daysPerWeek": "Memorization days a week",
   "daysPerWeekHint": "The other days are for the weekly review.",
-  "testWeekTitle": "Start with a test week",
-  "testWeekHint": "Recite what you know from memory and colour each page green, yellow or red.",
   "finishOn": "{n} days · last new page on {date}",
   "@finishOn": {
     "placeholders": {
@@ -155,7 +153,7 @@
   "markMemorized": "Mark as memorized",
   "memorized": "Memorized ✓",
   "strengthen": "Strengthen a weak page",
-  "strengthenHint": "Optional: your yellow and red pages, with 9 then 30.",
+  "strengthenHint": "Optional: your yellow and red pages, with your repetitions.",
   "otherPage": "Other page",
   "pageN": "Page {n}",
   "@pageN": {
@@ -196,18 +194,8 @@
   "afterDhuhr": "After Dhuhr",
   "afterAsr": "After Asr",
   "afterMaghrib": "After Maghrib",
-  "sevenTimes": "7 times",
   "inWitr": "Once in Witr",
   "witrSub": "To seal it before sleep",
-  "ofThirty": "of 30",
-  "firstNine": "First memorization: {n} of 9",
-  "@firstNine": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "remaining": "{n} left, spread over the prayers",
   "@remaining": {
     "placeholders": {
@@ -216,7 +204,6 @@
       }
     }
   },
-  "complete": "30 complete, masha'Allah",
   "streakTitle": "Consistency",
   "daysInARow": "days in a row",
   "streakHint": "A day counts when all its tasks are done.",
@@ -265,9 +252,6 @@
     }
   },
   "close": "Close",
-  "method": "The method",
-  "method9": "9 then 30: 3 listens, 3 readings, 3 recitations from memory, then 7 after Dhuhr, Asr and Maghrib, and once in Witr.",
-  "methodReview": "Minor review: your last 20 pages, every day. Major review: everything else, in rotation.",
   "statusTitle": "Your pages",
   "green": "Green",
   "yellow": "Yellow",
@@ -299,10 +283,10 @@
   "remindersTitle": "Daily reminders",
   "remindersHint": "Gentle reminders for each step of your day.",
   "remindersWeb": "Reminders work in the phone app (Android and iPhone), not in the web version.",
-  "remFajr": "After Fajr: listen, read and recite (9)",
-  "remDhuhr": "After Dhuhr: 7 repetitions",
-  "remAsr": "After Asr: 7 repetitions",
-  "remMaghrib": "After Maghrib: 7 repetitions",
+  "remFajr": "After Fajr: listen, read and recite",
+  "remDhuhr": "After Dhuhr: repeat today's page",
+  "remAsr": "After Asr: repeat today's page",
+  "remMaghrib": "After Maghrib: repeat today's page",
   "remNight": "Before sleep: minor review and Witr",
   "remBody": "Open As Tarteel to log it.",
   "notifPermission": "Allow notifications in your phone settings to get reminders.",
@@ -334,7 +318,7 @@
     }
   },
   "next7": "Next 7 days",
-  "hifzInfo": "{n} pages to memorize · {k} a day · {d} days a week",
+  "hifzInfo": "{n} pages to memorize · {k} a day · {d, plural, =1{1 day} other{{d} days}} a week",
   "@hifzInfo": {
     "placeholders": {
       "n": {
@@ -444,7 +428,7 @@
   "orderStartShort": "in mushaf order",
   "orderEndShort": "starting from the end",
   "words930": "For each new page: 3 listens, 3 readings, 3 recitations from memory, then 7 repetitions after Dhuhr, Asr and Maghrib: 30 in total.",
-  "wordsMinor": "Every day you also review your last 20 memorized pages (minor review).",
+  "wordsMinor": "Every day you also review your last {n} memorized pages (minor review).",
   "wordsMajor": "Every day you review {n, plural, =1{1 page} other{{n} pages}} of what you know ({portion}) (major review): you go through all of it every {days, plural, =1{day} other{{days} days}}.",
   "@wordsMajor": {
     "placeholders": {
@@ -483,15 +467,15 @@
   "howItWorks": "How the app works",
   "helpIntro": "As Tarteel organizes two things for you: muraja'ah (keeping what you already know) and hifz (memorizing new pages). You choose them once; every day the app shows what to do, and you tick it off.",
   "help1Title": "1. Your plan",
-  "help1Body": "Choose your riwayah (Hafs or Warsh), what you already know (muraja'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace. Change it any time with the edit buttons on the Today page.",
+  "help1Body": "Choose your riwayah (Hafs or Warsh), what you already know (muraja'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.",
   "help2Title": "2. Today",
   "help2Body": "The Today page shows today's tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it's done. The bar at the top shows how much of today is done.",
-  "help3Title": "3. The 9-then-30 method",
-  "help3Body": "For a new page: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that's 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go.",
+  "help3Title": "3. How you memorize a page",
+  "help3Body": "You choose how many times to repeat each new page. The suggested way is 9 then 30: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that's 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go. You can also keep only the first 9, set your own numbers, or not count at all: tap Edit what I memorize.",
   "help4Title": "4. Minor and major review",
-  "help4Body": "Minor review: your last 20 memorized pages, every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.",
+  "help4Body": "Minor review: your latest memorized pages (20, or the number you choose), every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.",
   "help5Title": "5. Schedule",
-  "help5Body": "Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule.",
+  "help5Body": "Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.",
   "help6Title": "6. Page colours",
   "help6Body": "Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you've mostly forgotten it. Write your mistakes and similar verses in its notes. Yellow and red pages appear on the Today page to strengthen.",
   "help7Title": "7. Mushaf",
@@ -706,8 +690,8 @@
   },
   "widgetOpenApp": "Open the app to see today",
   "weeklySummary": "Weekly summary",
-  "sameAsLastWeek": "same as last week",
-  "moreThanLastWeek": "{diff} vs last week",
+  "sameAsLastWeek": "same as this day last week",
+  "moreThanLastWeek": "{diff} vs this day last week",
   "@moreThanLastWeek": {
     "placeholders": {
       "diff": {
@@ -715,7 +699,7 @@
       }
     }
   },
-  "lessThanLastWeek": "{diff} vs last week",
+  "lessThanLastWeek": "{diff} vs this day last week",
   "@lessThanLastWeek": {
     "placeholders": {
       "diff": {
@@ -737,7 +721,7 @@
       }
     }
   },
-  "planDaysThisWeek": "Full days of your plan (7 days)",
+  "planDaysThisWeek": "Full days of your plan this week",
   "suggestedTitle": "Suggested review",
   "suggestedHint": "Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.",
   "suggestedSetting": "Extra pages a day, picked by how strong each page is and when you last reviewed it.",
@@ -791,5 +775,155 @@
   "welcomeRemindersWeb": "On iPhone, add daily reminders to your Calendar from Settings.",
   "welcomeTrackLater": "You can add your own items later in the Worship tab.",
   "help10Title": "10. Preferences, prayer times and your week",
-  "help10Body": "In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today's prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app."
+  "help10Body": "In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today's prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.",
+  "ofN": "of {n}",
+  "@ofN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "firstReps": "First memorization: {n} of {of}",
+  "@firstReps": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "goalComplete": "{n} complete, masha'Allah",
+  "@goalComplete": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timesN": "{n, plural, =1{1 time} other{{n} times}}",
+  "@timesN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repsN": "{n, plural, =1{1 repetition} other{{n} repetitions}}",
+  "@repsN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "firstHalf": "first half",
+  "secondHalf": "second half",
+  "secondHalfHint": "Memorize the second half, then join it to the first and recite the whole page.",
+  "markFirstHalf": "I memorized the first half",
+  "firstHalfDone": "First half done ✓",
+  "halfPage": "½ page",
+  "halfPageHint": "Each page takes two memorization days: one half, then the other.",
+  "hifzDays": "Memorization days",
+  "methodChoice": "How you memorize a page",
+  "methodChoiceHint": "How many times you repeat each new page.",
+  "methodEditHint": "How many times you repeat each new page. Pages you've already started keep their count.",
+  "methodShort": "9 only",
+  "methodNone": "No counting",
+  "methodOwn": "My own numbers",
+  "minorChoiceHint": "How many of your latest pages to repeat every day.",
+  "quarterJuz": "¼ juz (5 pages)",
+  "fiveJuz": "5 juz (100 pages)",
+  "halfHizb": "½ hizb (5 pages)",
+  "hifzInfoHalf": "{n} pages to memorize · ½ a day · {d, plural, =1{1 day} other{{d} days}} a week",
+  "@hifzInfoHalf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "wordsHifzHalf": "On memorization days you learn half a new page of {portion}, {order}: one page every two memorization days.",
+  "@wordsHifzHalf": {
+    "placeholders": {
+      "portion": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsReps": "For each new page: {steps}: {n} in total.",
+  "@wordsReps": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wordsNoCount": "You repeat each new page your own way, then mark it as memorized.",
+  "repListen": "{n, plural, =1{1 listen} other{{n} listens}}",
+  "@repListen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repRead": "{n, plural, =1{1 reading} other{{n} readings}}",
+  "@repRead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repRecite": "{n, plural, =1{1 recitation} other{{n} recitations}} from memory",
+  "@repRecite": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repAfter": "{n} {prayer}",
+  "@repAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "@wordsMinor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stepBegin": "How do you want to begin?",
+  "stepBeginHint": "Your choice for day one. You can change it until your first tick.",
+  "beginTodayHint": "Day one is the day you make your first tick. Until then, nothing counts as missed.",
+  "beginEditHint": "Changing this starts a new schedule today. What you've finished is kept.",
+  "beginNow": "Start memorizing and murajaa now",
+  "beginNowHint": "New pages and review from day one.",
+  "beginNowReview": "Start murajaa now",
+  "beginNowReviewHint": "Your daily review from day one.",
+  "beginCheck": "Check and colour my pages first",
+  "beginCheckHint": "For a week, recite what you know and colour each page green, yellow or red. Then the plan begins.",
+  "notBegun": "Ready to begin",
+  "endCheck": "Finish checking and start the plan",
+  "endCheckConfirm": "Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one."
 }

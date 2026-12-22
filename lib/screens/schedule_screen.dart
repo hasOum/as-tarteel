@@ -14,6 +14,8 @@ import '../widgets/gradients.dart';
 const _headerH = 44.0;
 const _rowH = 78.0;
 
+String _half(AppLocalizations t, DayPlan d) => d.half == 0 ? '' : ' (${d.half == 1 ? t.firstHalf : t.secondHalf})';
+
 /// The whole plan, day by day, with what was done on each day.
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key});
@@ -40,8 +42,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     final theme = Theme.of(context);
     final fmt = intl.DateFormat.MMMEd(ar ? 'ar' : 'en');
 
-    final statuses = [for (final d in sched.days) d.status(s.days[d.key], s.now)];
-    final past = [for (var i = 0; i < sched.days.length; i++) if (daysBetween(sched.days[i].date, s.now) >= 0) i];
+    final statuses = [for (final d in sched.days) s.statusOf(d)];
+    final past = [for (var i = 0; i < sched.days.length; i++) if (daysBetween(sched.days[i].date, s.now) >= 0 && statuses[i] != DayStatus.unrecorded) i];
     final doneCount = past.where((i) => statuses[i] == DayStatus.done).length;
     final missed = past.where((i) => statuses[i] == DayStatus.missed || statuses[i] == DayStatus.partial).length;
 
@@ -68,7 +70,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(plan.riwayah == Riwayah.warsh ? t.warsh : t.hafs, style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                Text(t.progressDays(doneCount, past.length),
+                Text(s.begun ? t.progressDays(doneCount, past.length) : t.notBegun,
                     style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
                 GradientProgress(value: sched.days.isEmpty ? 0 : doneCount / sched.days.length),
@@ -111,7 +113,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             final st = statuses[d.index];
             final summary = [
               if (d.testPages.isNotEmpty) '${kindName(t, d.kind)} ${shortRange(t, d.testPages)}',
-              if (d.newPages.isNotEmpty) '${t.newShort} ${shortRange(t, d.newPages)}',
+              if (d.newPages.isNotEmpty) '${t.newShort} ${shortRange(t, d.newPages)}${_half(t, d)}',
               if (d.kind == DayKind.weekly) kindName(t, d.kind),
               if (d.minor.isNotEmpty) '${t.minorShort} ${shortRange(t, d.minor)}',
               if (d.major.isNotEmpty) '${t.majorShort} ${shortRange(t, d.major)}',
@@ -201,7 +203,7 @@ class _DaySheetState extends State<_DaySheet> {
     final log = s.log(d.key);
     final ar = isArabic(context);
     final editable = daysBetween(d.date, s.now) >= 0;
-    final st = d.status(log, s.now);
+    final st = s.statusOf(d);
     void set(DayLog l) => s.setLog(d.key, l);
 
     return DraggableScrollableSheet(
@@ -228,7 +230,7 @@ class _DaySheetState extends State<_DaySheet> {
               value: log.items[p]?.complete ?? false,
               onChanged: editable ? (v) => s.setPageDone(d.key, p, v ?? false) : null,
             ),
-            title: Text('${t.newShort} · ${t.pageN(p)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+            title: Text('${t.newShort} · ${t.pageN(p)}${_half(t, d)}', style: const TextStyle(fontWeight: FontWeight.w700)),
             subtitle: Text('${Quran.pageLabel(s.riwayah, p, arabic: ar)} · ${t.juzN(Quran.juzOfPage(s.riwayah, p))}'),
             trailing: editable
                 ? IconButton(
