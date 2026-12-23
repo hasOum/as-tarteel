@@ -41,13 +41,26 @@ class MemoryRepo implements DataRepo {
   @override
   Future<void> savePlan(Plan plan) async => _user = {...?_user, 'plan': plan.toMap()};
   @override
+  Future<void> saveCarried(List<CarryOver> carried) async => _user = {
+        ...?_user,
+        'plan': {...?_user?['plan'] as Map?, 'carried': [for (final c in carried) c.toMap()]},
+      };
+  @override
   Future<void> saveReminders(List<Reminder> r) async {}
   @override
   Future<void> saveReciter(String key, String id) async {}
   @override
   Future<void> saveProfile(String? name, String? email) async {}
   @override
-  Future<void> savePage(String id, PageState s) async => _pages[int.tryParse(id) ?? 0] = s;
+  Future<void> savePages(Map<String, PageState> pages) async {
+    for (final e in pages.entries) {
+      _pages[int.tryParse(e.key) ?? 0] = e.value;
+    }
+  }
+
+  final audioReports = <Map<String, dynamic>>[];
+  @override
+  Future<void> saveAudioReport(Map<String, dynamic> report) async => audioReports.add(report);
   @override
   Future<void> saveDay(String key, DayLog d) async => _days[key] = d;
   @override
@@ -77,7 +90,7 @@ void main() {
   final sched = Schedule.build(plan);
   final days = <String, DayLog>{};
   for (var i = 0; i < 9; i++) {
-    if (i == 4) continue; // one missed day
+    if (i == 4) continue; // a day off: the plan moves forward
     final d = sched.days[i];
     days[d.key] = DayLog(items: {for (final p in d.newPages) p: const PageCount(ok: true)}, minor: true, major: i != 6);
   }

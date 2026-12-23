@@ -247,9 +247,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusPartial => 'Partly done';
 
   @override
-  String get statusMissed => 'Missed';
-
-  @override
   String get statusToday => 'Today';
 
   @override
@@ -392,21 +389,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get streakHint => 'A day counts when all its tasks are done.';
 
   @override
-  String progressDays(int done, int total) {
-    return '$done of $total days done';
+  String progressDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days done',
+      one: '1 day done',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String missedDays(int n) {
-    return '$n days missed';
-  }
-
-  @override
-  String get restart => 'Restart from today with what\'s left';
-
-  @override
-  String get restartConfirm =>
-      'Your finished pages move to review, and the remaining pages get a new schedule starting today.';
 
   @override
   String get editPlan => 'Edit plan';
@@ -474,7 +465,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pagesHint =>
-      'Tap a page to colour it and note your mistakes. Gold dashed border: pages to memorize.';
+      'Swipe a page right for green, left for red, or hold it for yellow. Tap it to write notes. Gold border: pages to memorize.';
 
   @override
   String get mistakes => 'Mistakes and similar verses';
@@ -766,7 +757,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introSchedule =>
-      'Schedule: every day of your plan, with what you did, what you missed and what\'s next.';
+      'Schedule: every day of your plan, with what you did and what\'s next.';
 
   @override
   String get introPages =>
@@ -847,7 +838,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordsTrack =>
-      'Each day, tick what you did. The Schedule tab shows done, missed and upcoming days.';
+      'Each day, tick what you did. If you skip a day, the plan moves forward by itself.';
 
   @override
   String get myReview => 'My muraja\'ah';
@@ -880,7 +871,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help2Body =>
-      'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done.';
+      'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7.';
 
   @override
   String get help3Title => '3. How you memorize a page';
@@ -901,21 +892,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help5Body =>
-      'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.';
+      'Every day of your plan with its tasks: green = done, yellow = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.';
 
   @override
   String get help6Title => '6. Page colours';
 
   @override
   String get help6Body =>
-      'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Write your mistakes and similar verses in its notes. Yellow and red pages appear on the Today page to strengthen.';
+      'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses.';
 
   @override
   String get help7Title => '7. Mushaf';
 
   @override
   String get help7Body =>
-      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays.';
+      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue.';
 
   @override
   String get help8Title => '8. Reminders';
@@ -1439,11 +1430,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suggestedHint =>
-      'Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.';
+      'Red pages come back after 1 day, yellow after 3 and green after 7. Tap the colour to say how strong a page is.';
 
   @override
   String get suggestedSetting =>
-      'Extra pages a day, picked by how strong each page is and when you last reviewed it.';
+      'The most extra pages to suggest in a day. Red pages come back after 1 day, yellow after 3 and green after 7.';
 
   @override
   String get reasonRed => 'Weak';
@@ -1724,7 +1715,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get beginTodayHint =>
-      'Day one is the day you make your first tick. Until then, nothing counts as missed.';
+      'Day one is the day you make your first tick. Start whenever you\'re ready.';
 
   @override
   String get beginEditHint =>
@@ -1758,4 +1749,77 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get endCheckConfirm =>
       'Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one.';
+
+  @override
+  String get planMoved => 'Your plan moved forward by itself. Nothing is lost.';
+
+  @override
+  String get dayMovedHint =>
+      'What was left on this day has moved forward. If you did it and forgot to tick it, tick it here.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get undone => 'Last change undone';
+
+  @override
+  String get selectPages => 'Select pages';
+
+  @override
+  String get selectHint =>
+      'Tap pages to select them. Hold a page to select everything up to it, or tap the box next to a juz.';
+
+  @override
+  String selectJuz(int n) {
+    return 'Select juz $n';
+  }
+
+  @override
+  String selectedN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pages selected',
+      one: '1 page selected',
+      zero: 'No page selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get beta => 'Beta';
+
+  @override
+  String get betaAudioNote => 'This audio is still being checked.';
+
+  @override
+  String get reportAudio => 'Report audio issue';
+
+  @override
+  String get reportRiwayah => 'Not the Qalun riwayah';
+
+  @override
+  String get reportSurah => 'Wrong surah';
+
+  @override
+  String get reportRecitation => 'A mistake or a cut in the recitation';
+
+  @override
+  String get reportPlayback => 'It doesn\'t play';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get reportNote => 'Details (optional)';
+
+  @override
+  String get reportNoteHint => 'e.g. verse 12, around minute 3';
+
+  @override
+  String get reportSend => 'Send';
+
+  @override
+  String get reportThanks => 'Thank you. Your report is saved.';
 }

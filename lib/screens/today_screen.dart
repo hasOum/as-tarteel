@@ -346,20 +346,21 @@ class _TodayScreenState extends State<TodayScreen> {
                 child: Text('${t.pageN(r.page)} · ${Quran.pageLabel(s.riwayah, r.page, arabic: ar)} ›',
                     style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500)),
               ),
-              subtitle: Text(_reason(t, r.color, r.daysSince)),
+              subtitle: Text(_reason(t, r.color, r.daysSince, s.reviewedToday(r.page))),
             ),
         ]),
       ),
     );
   }
 
-  String _reason(AppLocalizations t, PageColor c, int? days) {
+  String _reason(AppLocalizations t, PageColor c, int? days, bool today) {
     final color = switch (c) {
       PageColor.red => t.reasonRed,
       PageColor.yellow => t.reasonYellow,
       PageColor.green => t.reasonGreen,
       PageColor.none => t.reasonNone,
     };
+    if (today) return color;
     return '$color · ${days == null ? t.reasonNever : t.reasonDays(days)}';
   }
 
@@ -380,7 +381,10 @@ class _TodayScreenState extends State<TodayScreen> {
         ]),
       ),
     );
-    if (c != null) await s.setPage(p, s.page(p).copyWith(color: c));
+    if (c == null) return;
+    // Saying how strong the page is means it was just recited.
+    s.colorPages([p], c);
+    if (!s.reviewedToday(p)) await s.setReviewed(p, true);
   }
 
   Widget _worship(BuildContext context, AppLocalizations t, AppState s, Prefs prefs) {

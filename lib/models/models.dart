@@ -22,8 +22,9 @@ class PageState {
   final bool done;
   final String note;
   final DateTime? doneAt;
+  final DateTime? colorAt; // when the page was last given a colour: the review timing counts from it
 
-  const PageState({this.color = PageColor.none, this.done = false, this.note = '', this.doneAt});
+  const PageState({this.color = PageColor.none, this.done = false, this.note = '', this.doneAt, this.colorAt});
 
   static const empty = PageState();
 
@@ -35,13 +36,18 @@ class PageState {
         done: done ?? this.done,
         note: note ?? this.note,
         doneAt: clearDoneAt ? null : (doneAt ?? this.doneAt),
+        colorAt: colorAt,
       );
+
+  /// This page with the colour [c] given at [at].
+  PageState colored(PageColor c, DateTime? at) => PageState(color: c, done: done, note: note, doneAt: doneAt, colorAt: at);
 
   Map<String, dynamic> toMap() => {
         'c': colorCode(color),
         'done': done,
         'n': note,
         'doneAt': doneAt?.millisecondsSinceEpoch,
+        'cAt': colorAt?.millisecondsSinceEpoch,
       };
 
   factory PageState.fromMap(Map<String, dynamic> m) => PageState(
@@ -49,6 +55,7 @@ class PageState {
         done: m['done'] == true,
         note: (m['n'] as String?) ?? '',
         doneAt: m['doneAt'] is int ? DateTime.fromMillisecondsSinceEpoch(m['doneAt'] as int) : null,
+        colorAt: m['cAt'] is int ? DateTime.fromMillisecondsSinceEpoch(m['cAt'] as int) : null,
       );
 }
 
@@ -232,6 +239,34 @@ class Pace {
   int get hashCode => '${toMap()}'.hashCode;
 }
 
+/// What was left unfinished before the day [on] and comes back from that day, so a skipped day moves the
+/// plan forward instead of being missed. The days before [on] keep the tasks they had.
+class CarryOver {
+  final DateTime on;
+  final List<int> pages; // new pages given before [on] and not memorized: first in line again
+  final List<int> halves; // pages whose first half is memorized and second half isn't
+  final List<int> tests; // checking days (0 to 6) not done
+  final int? major; // the major review resumes at this page
+  const CarryOver({required this.on, this.pages = const [], this.halves = const [], this.tests = const [], this.major});
+
+  bool get isEmpty => pages.isEmpty && halves.isEmpty && tests.isEmpty && major == null;
+
+  Map<String, dynamic> toMap() => {'on': dateKey(on), 'pages': pages, 'halves': halves, 'tests': tests, 'major': major};
+
+  factory CarryOver.fromMap(Map<String, dynamic> m) => CarryOver(
+        on: parseDateKey(m['on'] as String),
+        pages: Plan._ints(m['pages']),
+        halves: Plan._ints(m['halves']),
+        tests: Plan._ints(m['tests']),
+        major: (m['major'] as num?)?.toInt(),
+      );
+
+  @override
+  bool operator ==(Object other) => other is CarryOver && '${other.toMap()}' == '${toMap()}';
+  @override
+  int get hashCode => '${toMap()}'.hashCode;
+}
+
 class Plan {
   final Riwayah riwayah;
   final DateTime start;
@@ -245,6 +280,7 @@ class Plan {
   final int minorPages; // minor review: how many of the last pages memorized
   final RepMethod method; // how each new page is repeated
   final List<(DateTime, Pace)> earlier; // paces used before, each until its date (not included)
+  final List<CarryOver> carried; // what moved forward, by day (see AppState._moveForward)
   final bool testWeek; // start with a week of testing and colouring the review pages
   final Unit reviewUnit; // how the user chose the review portion (for display)
   final Unit newUnit; // how the user chose the memorization portion
@@ -263,6 +299,7 @@ class Plan {
     this.minorPages = 20,
     this.method = RepMethod.classic,
     this.earlier = const [],
+    this.carried = const [],
     this.testWeek = false,
     this.reviewUnit = Unit.surah,
     this.newUnit = Unit.surah,
@@ -296,9 +333,9 @@ class Plan {
   /// so what was done stays done, and the new pace starts today.
   Plan editedFrom(Plan old, DateTime today) {
     final day = dayOnly(today);
-    if (daysBetween(old.start, start) != 0 || daysBetween(start, day) <= 0) return copyWith(earlier: const []);
-    if (pace == old.pace || old.earlier.any((e) => !e.$1.isBefore(day))) return copyWith(earlier: old.earlier);
-    return copyWith(earlier: [...old.earlier, (day, old.pace)]);
+    if (daysBetween(old.start, start) != 0 || daysBetween(start, day) <= 0) return copyWith(earlier: const [], carried: const []);
+    if (pace == old.pace || old.earlier.any((e) => !e.$1.isBefore(day))) return copyWith(earlier: old.earlier, carried: old.carried);
+    return copyWith(earlier: [...old.earlier, (day, old.pace)], carried: old.carried);
   }
 
   Plan copyWith({
@@ -314,6 +351,7 @@ class Plan {
     int? minorPages,
     RepMethod? method,
     List<(DateTime, Pace)>? earlier,
+    List<CarryOver>? carried,
     bool? testWeek,
     Unit? reviewUnit,
     Unit? newUnit,
@@ -332,6 +370,7 @@ class Plan {
         minorPages: minorPages ?? this.minorPages,
         method: method ?? this.method,
         earlier: earlier ?? this.earlier,
+        carried: carried ?? this.carried,
         testWeek: testWeek ?? this.testWeek,
         reviewUnit: reviewUnit ?? this.reviewUnit,
         newUnit: newUnit ?? this.newUnit,
@@ -352,6 +391,7 @@ class Plan {
         'minorPages': minorPages,
         'method': method.toList(),
         'earlier': [for (final (until, p) in earlier) {'until': dateKey(until), ...p.toMap()}],
+        'carried': [for (final c in carried) c.toMap()],
         'testWeek': testWeek,
         'reviewUnit': reviewUnit.name,
         'newUnit': newUnit.name,
@@ -378,6 +418,7 @@ class Plan {
         for (final e in (m['earlier'] as List?) ?? const [])
           (parseDateKey((e as Map)['until'] as String), Pace.fromMap(Map<String, dynamic>.from(e))),
       ],
+      carried: [for (final c in (m['carried'] as List?) ?? const []) CarryOver.fromMap(Map<String, dynamic>.from(c as Map))],
       testWeek: (m['testWeek'] as bool?) ?? legacy,
       reviewUnit: unitFromCode(m['reviewUnit'] as String?),
       newUnit: unitFromCode(m['newUnit'] as String?),

@@ -100,21 +100,57 @@ class AppState extends ChangeNotifier {
     return daysBetween(p.start, now) >= loggedDays || firstTick != null;
   }
 
-  /// Until the first tick, day one is always today: a plan set up and not begun has no missed days.
+  /// Until the first tick, day one is always today: a plan set up and not begun has nothing behind it.
   /// The start date is saved with the first tick (see [setLog]).
   void _slideStart() {
     final p = _plan;
     if (p == null || daysBetween(p.start, now) <= 0 || begun) return;
-    _setPlanLocal(p.copyWith(start: dayOnly(now), earlier: const []));
+    _setPlanLocal(p.copyWith(start: dayOnly(now), earlier: const [], carried: const []));
   }
+
+  /// Carries what was left before today over to today, so the plan moves forward by itself.
+  /// Worked out again whenever the ticks change (a page ticked late no longer comes back today), and saved
+  /// with today's ticks (see [setLog]): from then on, the day keeps the tasks it had.
+  void _moveForward() {
+    final p = _plan;
+    final sched = _schedule;
+    if (p == null || sched == null || !_daysLoaded || !_pagesLoaded) return;
+    final key = todayKey;
+    if (key == _movedOn && identical(p, _movedPlan) && identical(days, _movedDays) && identical(_pages, _movedPages)) return;
+    final today = dayOnly(now);
+    if (daysBetween(p.start, today) > 0 && begun) {
+      final c = sched.unfinished(days, today, (pg) {
+        final s = page(pg);
+        return s.done && (s.doneAt == null || s.doneAt!.isBefore(today));
+      });
+      if (!p.carried.contains(c)) {
+        _setPlanLocal(p.copyWith(carried: [
+          for (final e in p.carried)
+            if (e.on.isBefore(today) && !e.isEmpty) e,
+          c,
+        ]));
+      }
+    }
+    _movedOn = key;
+    _movedPlan = _plan;
+    _movedDays = days;
+    _movedPages = _pages;
+  }
+
+  String? _movedOn;
+  Plan? _movedPlan;
+  Map<String, DayLog>? _movedDays;
+  Map<String, PageState>? _movedPages;
 
   Plan? get plan {
     _slideStart();
+    _moveForward();
     return _plan;
   }
 
   Schedule? get schedule {
     _slideStart();
+    _moveForward();
     return _schedule;
   }
 
@@ -131,13 +167,8 @@ class AppState extends ChangeNotifier {
   /// The first day of the week to show: the plan's week, or the last 7 days before the plan starts.
   DateTime get weekStart => planWeek?.start ?? addDays(dayOnly(now), -6);
 
-  /// The status of a day of the plan. Days before the first tick aren't missed.
-  DayStatus statusOf(DayPlan d) {
-    final st = d.status(days[d.key], now);
-    if (st != DayStatus.missed) return st;
-    final first = firstTick;
-    return first == null || d.date.isBefore(first) ? DayStatus.unrecorded : st;
-  }
+  DayStatus statusOf(DayPlan d) => d.status(days[d.key], now);
+
   Riwayah get riwayah => _plan?.riwayah ?? Riwayah.hafs;
 
   void _onError(Object e) {
@@ -152,6 +183,7 @@ class AppState extends ChangeNotifier {
     _userData = data ?? {};
     final p = _userData['plan'];
     _setPlanLocal(p is Map ? Plan.fromMap(Map<String, dynamic>.from(p)) : null);
+    _savedCarried = _plan?.carried ?? const [];
     final w = _userData['worship'];
     worship = WorshipSettings.fromMap(w is Map ? Map<String, dynamic>.from(w) : null);
     final r = _userData['reminders'];
@@ -207,12 +239,13 @@ class AppState extends ChangeNotifier {
     if (sched == null || day == null || count <= 0) return const [];
     final states = {for (var p = 1; p <= 604; p++) p: page(p)};
     final before = {...days}..remove(todayKey);
-    final seen = lastReviewed(sched, before, states)..removeWhere((_, d) => !d.isBefore(dayOnly(now)));
+    final seen = lastReviewed(sched, before, states);
     return suggestReview(
       known: knownPages,
       pages: states,
       seen: seen,
       today: now,
+      ticked: {for (final e in todayLog.items.entries) if (e.value.ok) e.key},
       skip: {...day.newPages, ...day.minor, ...day.major, ...day.weekPages},
       count: count,
     );
@@ -251,25 +284,54 @@ class AppState extends ChangeNotifier {
   bool reviewedToday(int p) => todayLog.items[p]?.ok ?? false;
 
   // ---------- writes (optimistic: update locally, then save) ----------
+  List<CarryOver> _savedCarried = const [];
+
   Future<void> setPlan(Plan p) async {
     _setPlanLocal(p);
+    _savedCarried = p.carried;
     notifyListeners();
     await _save(() => repo.savePlan(p));
   }
 
-  Future<void> setPage(int p, PageState s) async {
-    final id = pageId(riwayah, p);
-    _pages = {..._pages, id: s};
-    notifyListeners();
-    await _save(() => repo.savePage(id, s));
+  Future<void> setPage(int p, PageState s) {
+    final old = page(p);
+    return _savePages({pageId(riwayah, p): s.colored(s.color, s.color == old.color ? old.colorAt : DateTime.now())});
   }
+
+  Future<void> _savePages(Map<String, PageState> changed) async {
+    if (changed.isEmpty) return;
+    _pages = {..._pages, ...changed};
+    notifyListeners();
+    await _save(() => repo.savePages(changed));
+  }
+
+  /// Gives every page of [ps] the colour [c]. Returns the colours they had, for [restoreColors].
+  Map<String, (PageColor, DateTime?)> colorPages(Iterable<int> ps, PageColor c) {
+    final at = c == PageColor.none ? null : DateTime.now();
+    final old = {for (final p in ps) pageId(riwayah, p): page(p)};
+    _savePages({for (final e in old.entries) e.key: e.value.colored(c, at)});
+    return {for (final e in old.entries) e.key: (e.value.color, e.value.colorAt)};
+  }
+
+  /// Undoes [colorPages]. Notes and ticks written since are kept.
+  Future<void> restoreColors(Map<String, (PageColor, DateTime?)> old) =>
+      _savePages({for (final e in old.entries) e.key: (_pages[e.key] ?? PageState.empty).colored(e.value.$1, e.value.$2)});
+
+  /// Sends a problem heard in the audio.
+  Future<void> reportAudio(Map<String, dynamic> report) => _save(() => repo.saveAudioReport(report));
 
   Future<void> setLog(String key, DayLog d) async {
     final p = plan;
     final first = p != null && !begun && d.any;
     days = {...days, key: d};
     notifyListeners();
-    if (first) await _save(() => repo.savePlan(p)); // day one is now fixed
+    final moved = plan;
+    if (first) {
+      await _save(() => repo.savePlan(p)); // day one is now fixed
+    } else if (moved != null && todayLog.any && moved.carried.isNotEmpty && !listEquals(moved.carried, _savedCarried)) {
+      _savedCarried = moved.carried;
+      await _save(() => repo.saveCarried(moved.carried)); // today's tasks are now fixed
+    }
     await _save(() => repo.saveDay(key, d));
   }
 
@@ -326,6 +388,7 @@ class AppState extends ChangeNotifier {
       newPages: p.newPages.where((pg) => !finished.contains(pg)).toList(),
       testWeek: testWeek,
       earlier: const [],
+      carried: const [],
     ));
   }
 

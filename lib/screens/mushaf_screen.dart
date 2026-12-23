@@ -13,6 +13,7 @@ import '../state/app_state.dart';
 import '../state/prefs.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/audio_report.dart';
 import '../widgets/tajweed.dart';
 
 const _arDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -234,6 +235,27 @@ class MushafScreenState extends State<MushafScreen> {
                 ),
               ),
             ]),
+            if (r == Riwayah.qalun)
+              Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(color: AppColors.gold.withValues(alpha: .18), borderRadius: BorderRadius.circular(99)),
+                  child: Text(t.beta, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                ),
+                Text(t.betaAudioNote, style: TextStyle(fontSize: 12, color: theme.hintColor)),
+                TextButton.icon(
+                  onPressed: () => showAudioReport(
+                    context,
+                    reciter: current,
+                    page: _page,
+                    surahs: surahsHere,
+                    playing: _playingId == null ? null : -_playingId!,
+                    seconds: _playingId == null ? null : _player.position.inSeconds,
+                  ),
+                  icon: const Icon(Icons.flag_outlined, size: 18),
+                  label: Text(t.reportAudio),
+                ),
+              ]),
             if (bySurah) Text(t.surahAudioNote, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
           ]),
         ),
