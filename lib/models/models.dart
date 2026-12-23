@@ -23,8 +23,16 @@ class PageState {
   final String note;
   final DateTime? doneAt;
   final DateTime? colorAt; // when the page was last given a colour: the review timing counts from it
+  final List<(DateTime, PageColor)> history; // the colours given, oldest first, at most one a day
 
-  const PageState({this.color = PageColor.none, this.done = false, this.note = '', this.doneAt, this.colorAt});
+  const PageState({
+    this.color = PageColor.none,
+    this.done = false,
+    this.note = '',
+    this.doneAt,
+    this.colorAt,
+    this.history = const [],
+  });
 
   static const empty = PageState();
 
@@ -37,10 +45,28 @@ class PageState {
         note: note ?? this.note,
         doneAt: clearDoneAt ? null : (doneAt ?? this.doneAt),
         colorAt: colorAt,
+        history: history,
       );
 
-  /// This page with the colour [c] given at [at].
-  PageState colored(PageColor c, DateTime? at) => PageState(color: c, done: done, note: note, doneAt: doneAt, colorAt: at);
+  static const maxHistory = 40;
+
+  /// This page with the colour [c] given at [at]. Clearing the colour keeps the history.
+  PageState colored(PageColor c, DateTime? at) {
+    var h = history;
+    if (at != null && c != PageColor.none && (at != colorAt || c != color)) {
+      h = [
+        for (final e in history)
+          if (dateKey(e.$1) != dateKey(at)) e,
+        (at, c),
+      ];
+      if (h.length > maxHistory) h = h.sublist(h.length - maxHistory);
+    }
+    return PageState(color: c, done: done, note: note, doneAt: doneAt, colorAt: at, history: h);
+  }
+
+  /// This page with the colour and colour history of [o].
+  PageState withColorsOf(PageState o) =>
+      PageState(color: o.color, done: done, note: note, doneAt: doneAt, colorAt: o.colorAt, history: o.history);
 
   Map<String, dynamic> toMap() => {
         'c': colorCode(color),
@@ -48,15 +74,27 @@ class PageState {
         'n': note,
         'doneAt': doneAt?.millisecondsSinceEpoch,
         'cAt': colorAt?.millisecondsSinceEpoch,
+        'h': [for (final (at, c) in history) {'t': at.millisecondsSinceEpoch, 'c': colorCode(c)}],
       };
 
-  factory PageState.fromMap(Map<String, dynamic> m) => PageState(
-        color: colorFromCode(m['c'] as String?),
-        done: m['done'] == true,
-        note: (m['n'] as String?) ?? '',
-        doneAt: m['doneAt'] is int ? DateTime.fromMillisecondsSinceEpoch(m['doneAt'] as int) : null,
-        colorAt: m['cAt'] is int ? DateTime.fromMillisecondsSinceEpoch(m['cAt'] as int) : null,
-      );
+  factory PageState.fromMap(Map<String, dynamic> m) {
+    final color = colorFromCode(m['c'] as String?);
+    final colorAt = m['cAt'] is int ? DateTime.fromMillisecondsSinceEpoch(m['cAt'] as int) : null;
+    return PageState(
+      color: color,
+      done: m['done'] == true,
+      note: (m['n'] as String?) ?? '',
+      doneAt: m['doneAt'] is int ? DateTime.fromMillisecondsSinceEpoch(m['doneAt'] as int) : null,
+      colorAt: colorAt,
+      history: m['h'] is List
+          ? [
+              for (final e in (m['h'] as List).whereType<Map>())
+                if (e['t'] is int) (DateTime.fromMillisecondsSinceEpoch(e['t'] as int), colorFromCode(e['c'] as String?)),
+            ]
+          // Saved before the history was kept: it starts with the latest colour.
+          : [if (colorAt != null && color != PageColor.none) (colorAt, color)],
+    );
+  }
 }
 
 /// How a new page is memorized: how many times each step is repeated. 0 leaves a step out.
@@ -165,18 +203,35 @@ class DayLog {
   final bool major;
   final bool test; // test day: today's pages recited and coloured
   final bool weekly; // weekly review done
-  const DayLog({this.items = const {}, this.minor = false, this.major = false, this.test = false, this.weekly = false});
+  final Map<String, List<int>> seen; // the pages behind each tick, for the history (see noteSeen)
+  const DayLog({
+    this.items = const {},
+    this.minor = false,
+    this.major = false,
+    this.test = false,
+    this.weekly = false,
+    this.seen = const {},
+  });
 
   static const empty = DayLog();
 
   bool get any => minor || major || test || weekly || items.values.any((c) => c.total > 0 || c.ok);
 
-  DayLog copyWith({Map<int, PageCount>? items, bool? minor, bool? major, bool? test, bool? weekly}) => DayLog(
+  DayLog copyWith({
+    Map<int, PageCount>? items,
+    bool? minor,
+    bool? major,
+    bool? test,
+    bool? weekly,
+    Map<String, List<int>>? seen,
+  }) =>
+      DayLog(
         items: items ?? this.items,
         minor: minor ?? this.minor,
         major: major ?? this.major,
         test: test ?? this.test,
         weekly: weekly ?? this.weekly,
+        seen: seen ?? this.seen,
       );
 
   Map<String, dynamic> toMap() => {
@@ -185,6 +240,7 @@ class DayLog {
         'major': major,
         'test': test,
         'weekly': weekly,
+        'seen': seen,
       };
 
   factory DayLog.fromMap(Map<String, dynamic> m) {
@@ -198,6 +254,9 @@ class DayLog {
       major: m['major'] == true,
       test: m['test'] == true,
       weekly: m['weekly'] == true,
+      seen: {
+        for (final e in ((m['seen'] as Map?) ?? const {}).entries) '${e.key}': Plan._ints(e.value),
+      },
     );
   }
 }

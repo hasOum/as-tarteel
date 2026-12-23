@@ -1556,7 +1556,7 @@ abstract class AppLocalizations {
   /// No description provided for @help2Body.
   ///
   /// In en, this message translates to:
-  /// **'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7.'**
+  /// **'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7. To keep the cards you use most at the top, tap the pin at the top of the page.'**
   String get help2Body;
 
   /// No description provided for @help3Title.
@@ -1604,7 +1604,7 @@ abstract class AppLocalizations {
   /// No description provided for @help6Body.
   ///
   /// In en, this message translates to:
-  /// **'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses.'**
+  /// **'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses. You can also dictate your notes with the microphone button. Review history shows when each page was reviewed and the colours you gave it.'**
   String get help6Body;
 
   /// No description provided for @help7Title.
@@ -1616,7 +1616,7 @@ abstract class AppLocalizations {
   /// No description provided for @help7Body.
   ///
   /// In en, this message translates to:
-  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue.'**
+  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.'**
   String get help7Body;
 
   /// No description provided for @help8Title.
@@ -1838,7 +1838,7 @@ abstract class AppLocalizations {
   /// No description provided for @help9Body.
   ///
   /// In en, this message translates to:
-  /// **'In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress.'**
+  /// **'In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress. My dua journal is a private place to write your duas and note when they are answered.'**
   String get help9Body;
 
   /// No description provided for @wGroupDaily.
@@ -2744,7 +2744,7 @@ abstract class AppLocalizations {
   /// No description provided for @help10Body.
   ///
   /// In en, this message translates to:
-  /// **'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.'**
+  /// **'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app. From the weekly summary you can share an image of your week: you choose what it shows, and your notes and duas are never in it.'**
   String get help10Body;
 
   /// No description provided for @ofN.
@@ -3130,6 +3130,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thank you. Your report is saved.'**
   String get reportThanks;
+
+  /// No description provided for @bookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get bookmarks;
+
+  /// No description provided for @bookmarksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.'**
+  String get bookmarksHint;
+
+  /// No description provided for @noBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks yet.'**
+  String get noBookmarks;
+
+  /// No description provided for @bookmarkPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark this page'**
+  String get bookmarkPage;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get removeBookmark;
+
+  /// No description provided for @bookmarkAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'bookmarked'**
+  String get bookmarkAdded;
+
+  /// No description provided for @bookmarkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'bookmark removed'**
+  String get bookmarkRemoved;
+
+  /// No description provided for @verseN.
+  ///
+  /// In en, this message translates to:
+  /// **'verse {n}'**
+  String verseN(int n);
+
+  /// No description provided for @reviewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Review history'**
+  String get reviewHistory;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reviews and the colours you give will appear here, day by day.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized'**
+  String get historyMemorized;
+
+  /// No description provided for @historyExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra review'**
+  String get historyExtra;
+
+  /// No description provided for @historyColored.
+  ///
+  /// In en, this message translates to:
+  /// **'Coloured: {color}'**
+  String historyColored(String color);
+
+  /// No description provided for @dictate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictate;
+
+  /// No description provided for @listeningArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening in Arabic…'**
+  String get listeningArabic;
+
+  /// No description provided for @listeningEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening in English…'**
+  String get listeningEnglish;
+
+  /// No description provided for @switchToArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'عربي'**
+  String get switchToArabic;
+
+  /// No description provided for @switchToEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get switchToEnglish;
+
+  /// No description provided for @dictationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation isn\'t available'**
+  String get dictationOff;
+
+  /// No description provided for @dictationOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the microphone for this app and try again. If it still doesn\'t work, tap the microphone on your keyboard instead.'**
+  String get dictationOffHint;
+
+  /// No description provided for @duaJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'My dua journal'**
+  String get duaJournal;
+
+  /// No description provided for @duaJournalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your duas and come back to them. Private.'**
+  String get duaJournalSub;
+
+  /// No description provided for @duaPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'A private space between you and Allah. Your duas never appear in your summary or in anything you share.'**
+  String get duaPrivate;
+
+  /// No description provided for @duaWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a dua'**
+  String get duaWrite;
+
+  /// No description provided for @duaEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit dua'**
+  String get duaEdit;
+
+  /// No description provided for @duaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'O Allah…'**
+  String get duaHint;
+
+  /// No description provided for @duaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No duas written yet.'**
+  String get duaEmpty;
+
+  /// No description provided for @duaNoneHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get duaNoneHere;
+
+  /// No description provided for @duaAsking.
+  ///
+  /// In en, this message translates to:
+  /// **'Still asking'**
+  String get duaAsking;
+
+  /// No description provided for @duaAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get duaAnswered;
+
+  /// No description provided for @duaMarkAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as answered'**
+  String get duaMarkAnswered;
+
+  /// No description provided for @duaAnsweredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered on {date}, alhamdulillah'**
+  String duaAnsweredOn(String date);
+
+  /// No description provided for @duaDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua deleted'**
+  String get duaDeleted;
+
+  /// No description provided for @shareWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my week'**
+  String get shareWeek;
+
+  /// No description provided for @shareImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the image'**
+  String get shareImage;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My week with the Quran'**
+  String get shareTitle;
+
+  /// No description provided for @shareChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'What the image shows'**
+  String get shareChoose;
+
+  /// No description provided for @shareName.
+  ///
+  /// In en, this message translates to:
+  /// **'My name'**
+  String get shareName;
+
+  /// No description provided for @sharePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you see above is shared. Your notes, page colours, duas and own worship items are never included.'**
+  String get sharePrivate;
+
+  /// No description provided for @shareQuranDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of Quran reading'**
+  String get shareQuranDays;
+
+  /// No description provided for @sharePrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers'**
+  String get sharePrayers;
+
+  /// No description provided for @shareAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar'**
+  String get shareAdhkar;
+
+  /// No description provided for @shareFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of fasting'**
+  String get shareFasting;
+
+  /// No description provided for @lastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get lastWeek;
+
+  /// No description provided for @pinCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin cards'**
+  String get pinCards;
+
+  /// No description provided for @pinCardsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a card to keep it at the top of this page. The arrow moves it up.'**
+  String get pinCardsHint;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @cardReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s reviews'**
+  String get cardReviews;
+
+  /// No description provided for @cardPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan in words'**
+  String get cardPlan;
 }
 
 class _AppLocalizationsDelegate

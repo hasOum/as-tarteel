@@ -871,7 +871,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help2Body =>
-      'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7.';
+      'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7. To keep the cards you use most at the top, tap the pin at the top of the page.';
 
   @override
   String get help3Title => '3. How you memorize a page';
@@ -899,14 +899,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help6Body =>
-      'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses.';
+      'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses. You can also dictate your notes with the microphone button. Review history shows when each page was reviewed and the colours you gave it.';
 
   @override
   String get help7Title => '7. Mushaf';
 
   @override
   String get help7Body =>
-      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue.';
+      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.';
 
   @override
   String get help8Title => '8. Reminders';
@@ -1024,7 +1024,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help9Body =>
-      'In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress.';
+      'In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress. My dua journal is a private place to write your duas and note when they are answered.';
 
   @override
   String get wGroupDaily => 'Daily worship';
@@ -1546,7 +1546,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help10Body =>
-      'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.';
+      'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app. From the weekly summary you can share an image of your week: you choose what it shows, and your notes and duas are never in it.';
 
   @override
   String ofN(int n) {
@@ -1822,4 +1822,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportThanks => 'Thank you. Your report is saved.';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get bookmarksHint =>
+      'Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.';
+
+  @override
+  String get noBookmarks => 'No bookmarks yet.';
+
+  @override
+  String get bookmarkPage => 'Bookmark this page';
+
+  @override
+  String get removeBookmark => 'Remove bookmark';
+
+  @override
+  String get bookmarkAdded => 'bookmarked';
+
+  @override
+  String get bookmarkRemoved => 'bookmark removed';
+
+  @override
+  String verseN(int n) {
+    return 'verse $n';
+  }
+
+  @override
+  String get reviewHistory => 'Review history';
+
+  @override
+  String get historyEmpty =>
+      'Your reviews and the colours you give will appear here, day by day.';
+
+  @override
+  String get historyMemorized => 'Memorized';
+
+  @override
+  String get historyExtra => 'Extra review';
+
+  @override
+  String historyColored(String color) {
+    return 'Coloured: $color';
+  }
+
+  @override
+  String get dictate => 'Dictate';
+
+  @override
+  String get listeningArabic => 'Listening in Arabic…';
+
+  @override
+  String get listeningEnglish => 'Listening in English…';
+
+  @override
+  String get switchToArabic => 'عربي';
+
+  @override
+  String get switchToEnglish => 'English';
+
+  @override
+  String get dictationOff => 'Dictation isn\'t available';
+
+  @override
+  String get dictationOffHint =>
+      'Allow the microphone for this app and try again. If it still doesn\'t work, tap the microphone on your keyboard instead.';
+
+  @override
+  String get duaJournal => 'My dua journal';
+
+  @override
+  String get duaJournalSub => 'Write your duas and come back to them. Private.';
+
+  @override
+  String get duaPrivate =>
+      'A private space between you and Allah. Your duas never appear in your summary or in anything you share.';
+
+  @override
+  String get duaWrite => 'Write a dua';
+
+  @override
+  String get duaEdit => 'Edit dua';
+
+  @override
+  String get duaHint => 'O Allah…';
+
+  @override
+  String get duaEmpty => 'No duas written yet.';
+
+  @override
+  String get duaNoneHere => 'Nothing here yet.';
+
+  @override
+  String get duaAsking => 'Still asking';
+
+  @override
+  String get duaAnswered => 'Answered';
+
+  @override
+  String get duaMarkAnswered => 'Mark as answered';
+
+  @override
+  String duaAnsweredOn(String date) {
+    return 'Answered on $date, alhamdulillah';
+  }
+
+  @override
+  String get duaDeleted => 'Dua deleted';
+
+  @override
+  String get shareWeek => 'Share my week';
+
+  @override
+  String get shareImage => 'Share the image';
+
+  @override
+  String get shareTitle => 'My week with the Quran';
+
+  @override
+  String get shareChoose => 'What the image shows';
+
+  @override
+  String get shareName => 'My name';
+
+  @override
+  String get sharePrivate =>
+      'Only what you see above is shared. Your notes, page colours, duas and own worship items are never included.';
+
+  @override
+  String get shareQuranDays => 'Days of Quran reading';
+
+  @override
+  String get sharePrayers => 'Prayers';
+
+  @override
+  String get shareAdhkar => 'Adhkar';
+
+  @override
+  String get shareFasting => 'Days of fasting';
+
+  @override
+  String get lastWeek => 'Last week';
+
+  @override
+  String get pinCards => 'Pin cards';
+
+  @override
+  String get pinCardsHint =>
+      'Tap a card to keep it at the top of this page. The arrow moves it up.';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get cardReviews => 'Today\'s reviews';
+
+  @override
+  String get cardPlan => 'My plan in words';
 }

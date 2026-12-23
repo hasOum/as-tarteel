@@ -457,7 +457,7 @@
   "help1Title": "1. Your plan",
   "help1Body": "Choose your riwayah (Hafs, Warsh or Qalun), what you already know (muraja'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.",
   "help2Title": "2. Today",
-  "help2Body": "The Today page shows today's tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it's done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7.",
+  "help2Body": "The Today page shows today's tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it's done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7. To keep the cards you use most at the top, tap the pin at the top of the page.",
   "help3Title": "3. How you memorize a page",
   "help3Body": "You choose how many times to repeat each new page. The suggested way is 9 then 30: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that's 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go. You can also keep only the first 9, set your own numbers, or not count at all: tap Edit what I memorize.",
   "help4Title": "4. Minor and major review",
@@ -465,9 +465,9 @@
   "help5Title": "5. Schedule",
   "help5Body": "Every day of your plan with its tasks: blue = done, light blue = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.",
   "help6Title": "6. Page colours",
-  "help6Body": "Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you've mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses.",
+  "help6Body": "Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you've mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses. You can also dictate your notes with the microphone button. Review history shows when each page was reviewed and the colours you gave it.",
   "help7Title": "7. Mushaf",
-  "help7Body": "Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue.",
+  "help7Body": "Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.",
   "help8Title": "8. Reminders",
   "help8Body": "In the Android app, reminders arrive after each prayer at the times you set in Settings. On iPhone (web version), go to Settings and add each reminder to your iPhone Calendar.",
   "calendarTitle": "Add reminders to your iPhone Calendar",
@@ -511,7 +511,7 @@
   "wPastDay": "You're ticking a past day.",
   "wBackToToday": "Back to today",
   "help9Title": "9. Worship",
-  "help9Body": "In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress.",
+  "help9Body": "In the Worship tab, tick your prayers, adhkar, Quran reading, sunnah prayers, Duha, fasting and your own items each day. Tap a day of the week to catch up. Show prayer times with your location, pause prayers during an excuse (period), and choose how each section counts. Statistics shows your streaks and progress. My dua journal is a private place to write your duas and note when they are answered.",
   "wGroupDaily": "Daily worship",
   "wQuranReadingSub": "Your daily wird",
   "wSunnahFajr": "Sunnah of Fajr",
@@ -763,7 +763,7 @@
   "welcomeRemindersWeb": "On iPhone, add daily reminders to your Calendar from Settings.",
   "welcomeTrackLater": "You can add your own items later in the Worship tab.",
   "help10Title": "10. Preferences, prayer times and your week",
-  "help10Body": "In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today's prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app.",
+  "help10Body": "In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today's prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app. From the weekly summary you can share an image of your week: you choose what it shows, and your notes and duas are never in it.",
   "ofN": "of {n}",
   "@ofN": {
     "placeholders": {
@@ -947,5 +947,75 @@
   "reportNote": "Details (optional)",
   "reportNoteHint": "e.g. verse 12, around minute 3",
   "reportSend": "Send",
-  "reportThanks": "Thank you. Your report is saved."
+  "reportThanks": "Thank you. Your report is saved.",
+  "bookmarks": "Bookmarks",
+  "bookmarksHint": "Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.",
+  "noBookmarks": "No bookmarks yet.",
+  "bookmarkPage": "Bookmark this page",
+  "removeBookmark": "Remove bookmark",
+  "bookmarkAdded": "bookmarked",
+  "bookmarkRemoved": "bookmark removed",
+  "verseN": "verse {n}",
+  "@verseN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewHistory": "Review history",
+  "historyEmpty": "Your reviews and the colours you give will appear here, day by day.",
+  "historyMemorized": "Memorized",
+  "historyExtra": "Extra review",
+  "historyColored": "Coloured: {color}",
+  "@historyColored": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "dictate": "Dictate",
+  "listeningArabic": "Listening in Arabic…",
+  "listeningEnglish": "Listening in English…",
+  "switchToArabic": "عربي",
+  "switchToEnglish": "English",
+  "dictationOff": "Dictation isn't available",
+  "dictationOffHint": "Allow the microphone for this app and try again. If it still doesn't work, tap the microphone on your keyboard instead.",
+  "duaJournal": "My dua journal",
+  "duaJournalSub": "Write your duas and come back to them. Private.",
+  "duaPrivate": "A private space between you and Allah. Your duas never appear in your summary or in anything you share.",
+  "duaWrite": "Write a dua",
+  "duaEdit": "Edit dua",
+  "duaHint": "O Allah…",
+  "duaEmpty": "No duas written yet.",
+  "duaNoneHere": "Nothing here yet.",
+  "duaAsking": "Still asking",
+  "duaAnswered": "Answered",
+  "duaMarkAnswered": "Mark as answered",
+  "duaAnsweredOn": "Answered on {date}, alhamdulillah",
+  "@duaAnsweredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "duaDeleted": "Dua deleted",
+  "shareWeek": "Share my week",
+  "shareImage": "Share the image",
+  "shareTitle": "My week with the Quran",
+  "shareChoose": "What the image shows",
+  "shareName": "My name",
+  "sharePrivate": "Only what you see above is shared. Your notes, page colours, duas and own worship items are never included.",
+  "shareQuranDays": "Days of Quran reading",
+  "sharePrayers": "Prayers",
+  "shareAdhkar": "Adhkar",
+  "shareFasting": "Days of fasting",
+  "lastWeek": "Last week",
+  "pinCards": "Pin cards",
+  "pinCardsHint": "Tap a card to keep it at the top of this page. The arrow moves it up.",
+  "moveUp": "Move up",
+  "cardReviews": "Today's reviews",
+  "cardPlan": "My plan in words"
 }

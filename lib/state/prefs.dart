@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Preferences kept on this device (they work before sign-in too): language, light or dark,
-/// text size, Quran text size, how many pages to suggest for strengthening, and prayer alerts.
+/// text size, Quran text size, cards pinned on the home page, how many pages to suggest for strengthening, and prayer alerts.
 /// (Where you pray is part of the account: users/{uid}.worship.place.)
 class Prefs extends ChangeNotifier {
   Locale? _locale;
@@ -18,6 +18,7 @@ class Prefs extends ChangeNotifier {
   bool prayerAlerts = false;
   bool followPrayers = false;
   int followOffset = 15;
+  List<String> pinnedCards = const []; // HomeCard names, first on top
 
   Locale? get locale => _locale;
 
@@ -39,6 +40,7 @@ class Prefs extends ChangeNotifier {
     prayerAlerts = p.getBool('prayerAlerts') ?? false;
     followPrayers = p.getBool('followPrayers') ?? false;
     followOffset = p.getInt('followOffset') ?? 15;
+    pinnedCards = p.getStringList('pinnedCards') ?? const [];
     notifyListeners();
   }
 
@@ -102,5 +104,11 @@ class Prefs extends ChangeNotifier {
     followOffset = v;
     notifyListeners();
     await (await _prefs).setInt('followOffset', v);
+  }
+
+  Future<void> setPinnedCards(List<String> v) async {
+    pinnedCards = v;
+    notifyListeners();
+    await (await _prefs).setStringList('pinnedCards', v);
   }
 }

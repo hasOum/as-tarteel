@@ -885,7 +885,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help2Body =>
-      'تُظهر صفحة اليوم مهام يومك: الصفحة الجديدة للحفظ، والمراجعة الصغرى، والمراجعة الكبرى. أشّر على كل مهمة حين تتمّها. الشريط في الأعلى يُظهر ما أتممت من يومك. وتضيف المراجعة المقترحة صفحات حين يحين دورها: الحمراء بعد يوم، والصفراء بعد 3 أيام، والخضراء بعد 7 أيام.';
+      'تُظهر صفحة اليوم مهام يومك: الصفحة الجديدة للحفظ، والمراجعة الصغرى، والمراجعة الكبرى. أشّر على كل مهمة حين تتمّها. الشريط في الأعلى يُظهر ما أتممت من يومك. وتضيف المراجعة المقترحة صفحات حين يحين دورها: الحمراء بعد يوم، والصفراء بعد 3 أيام، والخضراء بعد 7 أيام. ولإبقاء البطاقات التي تستعملها أكثر في الأعلى، اضغط على الدبوس أعلى الصفحة.';
 
   @override
   String get help3Title => '3. كيف تحفظ الصفحة';
@@ -913,14 +913,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help6Body =>
-      'لوّن كل صفحة: أخضر إن قرأتها بطلاقة، وأصفر إن تردّدت، وأحمر إن نسيت أكثرها. اسحب الصفحة يمينًا للأخضر، ويسارًا للأحمر، أو اضغط مطوّلًا للأصفر. ولتلوين صفحات كثيرة معًا، اضغط «تحديد صفحات» أو المربّع بجانب الجزء. وزر التراجع يلغي آخر تغيير. اضغط على الصفحة لتكتب أخطاءك والمتشابهات.';
+      'لوّن كل صفحة: أخضر إن قرأتها بطلاقة، وأصفر إن تردّدت، وأحمر إن نسيت أكثرها. اسحب الصفحة يمينًا للأخضر، ويسارًا للأحمر، أو اضغط مطوّلًا للأصفر. ولتلوين صفحات كثيرة معًا، اضغط «تحديد صفحات» أو المربّع بجانب الجزء. وزر التراجع يلغي آخر تغيير. اضغط على الصفحة لتكتب أخطاءك والمتشابهات. ويمكنك إملاء ملاحظاتك بزر الميكروفون. ويُريك سجل المراجعة متى راجعت كل صفحة والألوان التي أعطيتها لها.';
 
   @override
   String get help7Title => '7. المصحف';
 
   @override
   String get help7Body =>
-      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش وقالون: تُشغَّل السورة كاملة. صوت قالون ما زال قيد التحقق: إن سمعت خطأ، فاضغط «أبلغ عن مشكلة في الصوت».';
+      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش وقالون: تُشغَّل السورة كاملة. صوت قالون ما زال قيد التحقق: إن سمعت خطأ، فاضغط «أبلغ عن مشكلة في الصوت». اضغط مطوّلًا على آية لتضع عليها علامة، أو اضغط على العلامة في الأعلى للصفحة كلها.';
 
   @override
   String get help8Title => '8. التذكيرات';
@@ -1037,7 +1037,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help9Body =>
-      'في تبويب العبادات، أشّر كل يوم على صلواتك وأذكارك ووِرد القرآن والسنن والضحى والصيام وعباداتك الخاصة. اضغط على يوم من الأسبوع لتستدرك ما فاتك. اعرض أوقات الصلاة بموقعك، وأوقف تتبع الصلاة أثناء العذر الشرعي، واختر كيف يُحسب كل قسم. وفي الإحصائيات ترى مداومتك وتقدّمك.';
+      'في تبويب العبادات، أشّر كل يوم على صلواتك وأذكارك ووِرد القرآن والسنن والضحى والصيام وعباداتك الخاصة. اضغط على يوم من الأسبوع لتستدرك ما فاتك. اعرض أوقات الصلاة بموقعك، وأوقف تتبع الصلاة أثناء العذر الشرعي، واختر كيف يُحسب كل قسم. وفي الإحصائيات ترى مداومتك وتقدّمك. و«دفتر أدعيتي» مكان خاص تكتب فيه أدعيتك وتسجّل متى استُجيبت.';
 
   @override
   String get wGroupDaily => 'عبادات يومية';
@@ -1567,7 +1567,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help10Body =>
-      'في الإعدادات: الوضع الفاتح أو الداكن، حجم الخط وحجم خط المصحف، مواقيت الصلاة لمدينتك (مع تنبيهات على أندرويد)، وعدد الصفحات الإضافية المقترحة كل يوم. تعرض الصفحة الرئيسية صلوات اليوم وعباداته والمراجعة المقترحة وملخص الأسبوع. كل شيء يعمل دون إنترنت ويُزامَن لاحقًا. على أندرويد، أضف أداة الشاشة الرئيسية لتؤشّر على صلواتك دون فتح التطبيق.';
+      'في الإعدادات: الوضع الفاتح أو الداكن، حجم الخط وحجم خط المصحف، مواقيت الصلاة لمدينتك (مع تنبيهات على أندرويد)، وعدد الصفحات الإضافية المقترحة كل يوم. تعرض الصفحة الرئيسية صلوات اليوم وعباداته والمراجعة المقترحة وملخص الأسبوع. كل شيء يعمل دون إنترنت ويُزامَن لاحقًا. على أندرويد، أضف أداة الشاشة الرئيسية لتؤشّر على صلواتك دون فتح التطبيق. ومن ملخص الأسبوع يمكنك مشاركة صورة لأسبوعك: أنت تختار ما يظهر فيها، ولا تظهر فيها ملاحظاتك ولا أدعيتك أبدًا.';
 
   @override
   String ofN(int n) {
@@ -1863,4 +1863,163 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportThanks => 'شكرًا لك، حُفظ بلاغك.';
+
+  @override
+  String get bookmarks => 'العلامات';
+
+  @override
+  String get bookmarksHint =>
+      'اضغط مطوّلًا على آية لتضع عليها علامة، أو اضغط على العلامة في الأعلى للصفحة كلها.';
+
+  @override
+  String get noBookmarks => 'لا توجد علامات بعد.';
+
+  @override
+  String get bookmarkPage => 'ضع علامة على هذه الصفحة';
+
+  @override
+  String get removeBookmark => 'أزل العلامة';
+
+  @override
+  String get bookmarkAdded => 'وُضعت العلامة';
+
+  @override
+  String get bookmarkRemoved => 'أُزيلت العلامة';
+
+  @override
+  String verseN(int n) {
+    return 'الآية $n';
+  }
+
+  @override
+  String get reviewHistory => 'سجل المراجعة';
+
+  @override
+  String get historyEmpty =>
+      'ستظهر هنا مراجعاتك والألوان التي تعطيها للصفحات، يومًا بيوم.';
+
+  @override
+  String get historyMemorized => 'حفظ جديد';
+
+  @override
+  String get historyExtra => 'مراجعة إضافية';
+
+  @override
+  String historyColored(String color) {
+    return 'لُوّنت: $color';
+  }
+
+  @override
+  String get dictate => 'إملاء بالصوت';
+
+  @override
+  String get listeningArabic => 'أستمع بالعربية…';
+
+  @override
+  String get listeningEnglish => 'أستمع بالإنجليزية…';
+
+  @override
+  String get switchToArabic => 'عربي';
+
+  @override
+  String get switchToEnglish => 'English';
+
+  @override
+  String get dictationOff => 'الإملاء الصوتي غير متاح';
+
+  @override
+  String get dictationOffHint =>
+      'اسمح للتطبيق باستخدام الميكروفون ثم أعد المحاولة. وإن لم ينجح ذلك، فاستعمل زر الميكروفون في لوحة المفاتيح.';
+
+  @override
+  String get duaJournal => 'دفتر أدعيتي';
+
+  @override
+  String get duaJournalSub => 'اكتب أدعيتك وارجع إليها. خاص بك.';
+
+  @override
+  String get duaPrivate =>
+      'مساحة خاصة بينك وبين الله. لا تظهر أدعيتك في ملخصك ولا في أي شيء تشاركه.';
+
+  @override
+  String get duaWrite => 'اكتب دعاء';
+
+  @override
+  String get duaEdit => 'تعديل الدعاء';
+
+  @override
+  String get duaHint => 'اللهم…';
+
+  @override
+  String get duaEmpty => 'لم تكتب أي دعاء بعد.';
+
+  @override
+  String get duaNoneHere => 'لا شيء هنا بعد.';
+
+  @override
+  String get duaAsking => 'ما زلت أدعو به';
+
+  @override
+  String get duaAnswered => 'استُجيب';
+
+  @override
+  String get duaMarkAnswered => 'استُجيب، والحمد لله';
+
+  @override
+  String duaAnsweredOn(String date) {
+    return 'استُجيب في $date، والحمد لله';
+  }
+
+  @override
+  String get duaDeleted => 'حُذف الدعاء';
+
+  @override
+  String get shareWeek => 'شارك أسبوعي';
+
+  @override
+  String get shareImage => 'شارك الصورة';
+
+  @override
+  String get shareTitle => 'أسبوعي مع القرآن';
+
+  @override
+  String get shareChoose => 'ما يظهر في الصورة';
+
+  @override
+  String get shareName => 'اسمي';
+
+  @override
+  String get sharePrivate =>
+      'لا يُشارَك إلا ما تراه في الأعلى. ملاحظاتك وألوان صفحاتك وأدعيتك وعباداتك الخاصة لا تظهر أبدًا.';
+
+  @override
+  String get shareQuranDays => 'أيام قراءة القرآن';
+
+  @override
+  String get sharePrayers => 'الصلوات';
+
+  @override
+  String get shareAdhkar => 'الأذكار';
+
+  @override
+  String get shareFasting => 'أيام الصيام';
+
+  @override
+  String get lastWeek => 'الأسبوع الماضي';
+
+  @override
+  String get pinCards => 'تثبيت البطاقات';
+
+  @override
+  String get pinCardsHint =>
+      'اضغط على بطاقة لتبقى في أعلى هذه الصفحة. والسهم يرفعها.';
+
+  @override
+  String get moveUp => 'ارفعها';
+
+  @override
+  String get cardReviews => 'مراجعات اليوم';
+
+  @override
+  String get cardPlan => 'خطتي بالكلمات';
 }

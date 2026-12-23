@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../data/quran.dart';
+import '../logic/history.dart';
 import '../logic/prayer_times.dart';
 import '../logic/schedule.dart';
 import '../logic/smart_review.dart';
+import '../models/journal.dart';
 import '../models/models.dart';
 import '../models/worship.dart';
 import '../services/repo.dart';
@@ -29,6 +31,14 @@ class AppState extends ChangeNotifier {
         worshipDays = {...worshipDays, ...d};
         notifyListeners();
       }, onError: _onError),
+      this.repo.bookmarks().listen((b) {
+        _bookmarks = b;
+        notifyListeners();
+      }, onError: _onError),
+      this.repo.duas().listen((d) {
+        _duas = d;
+        notifyListeners();
+      }, onError: _onError),
     ];
     _save(() => this.repo.saveProfile(name, email));
   }
@@ -46,6 +56,8 @@ class AppState extends ChangeNotifier {
   List<Reminder> reminders = Reminder.defaults;
   WorshipSettings worship = WorshipSettings.defaults;
   Map<String, WorshipLog> worshipDays = {};
+  Map<String, Bookmark> _bookmarks = {};
+  Map<String, Dua> _duas = {};
   Map<String, dynamic> _userData = {};
   bool _userLoaded = false;
   bool _pagesLoaded = false;
@@ -295,7 +307,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> setPage(int p, PageState s) {
     final old = page(p);
-    return _savePages({pageId(riwayah, p): s.colored(s.color, s.color == old.color ? old.colorAt : DateTime.now())});
+    return _savePages({pageId(riwayah, p): s.withColorsOf(old).colored(s.color, s.color == old.color ? old.colorAt : DateTime.now())});
   }
 
   Future<void> _savePages(Map<String, PageState> changed) async {
@@ -305,17 +317,21 @@ class AppState extends ChangeNotifier {
     await _save(() => repo.savePages(changed));
   }
 
-  /// Gives every page of [ps] the colour [c]. Returns the colours they had, for [restoreColors].
-  Map<String, (PageColor, DateTime?)> colorPages(Iterable<int> ps, PageColor c) {
+  /// Gives every page of [ps] the colour [c]. Returns the pages as they were, for [restoreColors].
+  Map<String, PageState> colorPages(Iterable<int> ps, PageColor c) {
     final at = c == PageColor.none ? null : DateTime.now();
     final old = {for (final p in ps) pageId(riwayah, p): page(p)};
     _savePages({for (final e in old.entries) e.key: e.value.colored(c, at)});
-    return {for (final e in old.entries) e.key: (e.value.color, e.value.colorAt)};
+    return old;
   }
 
   /// Undoes [colorPages]. Notes and ticks written since are kept.
-  Future<void> restoreColors(Map<String, (PageColor, DateTime?)> old) =>
-      _savePages({for (final e in old.entries) e.key: (_pages[e.key] ?? PageState.empty).colored(e.value.$1, e.value.$2)});
+  Future<void> restoreColors(Map<String, PageState> old) =>
+      _savePages({for (final e in old.entries) e.key: (_pages[e.key] ?? PageState.empty).withColorsOf(e.value)});
+
+  /// What was reviewed and how pages were coloured, day by day, newest first (see [reviewHistory]).
+  List<HistoryDay> history({int? page}) =>
+      reviewHistory(schedule, days, {for (var p = 1; p <= Quran.pageCount; p++) p: this.page(p)}, page: page);
 
   /// Sends a problem heard in the audio.
   Future<void> reportAudio(Map<String, dynamic> report) => _save(() => repo.saveAudioReport(report));
@@ -323,6 +339,8 @@ class AppState extends ChangeNotifier {
   Future<void> setLog(String key, DayLog d) async {
     final p = plan;
     final first = p != null && !begun && d.any;
+    final day = _schedule?.dayFor(parseDateKey(key));
+    if (day != null) d = noteSeen(day, d);
     days = {...days, key: d};
     notifyListeners();
     final moved = plan;
@@ -402,6 +420,45 @@ class AppState extends ChangeNotifier {
     _userData = {..._userData, 'reciter_${riwayahCode(r)}': id};
     notifyListeners();
     await _save(() => repo.saveReciter('reciter_${riwayahCode(r)}', id));
+  }
+
+  // ---------- bookmarks (per riwayah) ----------
+  /// This riwayah's bookmarks, in mushaf order.
+  List<Bookmark> get bookmarks => [
+        for (final b in _bookmarks.values)
+          if (b.riwayah == riwayah) b,
+      ]..sort((a, b) {
+          if (a.page != b.page) return a.page.compareTo(b.page);
+          if (a.surah != b.surah) return (a.surah ?? 0).compareTo(b.surah ?? 0);
+          return (a.ayah ?? 0).compareTo(b.ayah ?? 0);
+        });
+
+  bool isBookmarked(String id) => _bookmarks.containsKey(id);
+
+  /// Adds the bookmark, or removes it if it is there. Returns whether it is there now.
+  bool toggleBookmark(Bookmark b) {
+    final add = !_bookmarks.containsKey(b.id);
+    _bookmarks = {..._bookmarks};
+    add ? _bookmarks[b.id] = b : _bookmarks.remove(b.id);
+    notifyListeners();
+    _save(() => repo.saveBookmark(b.id, add ? b : null));
+    return add;
+  }
+
+  // ---------- dua journal ----------
+  /// Newest first.
+  List<Dua> get duas => _duas.values.toList()..sort((a, b) => b.at.compareTo(a.at));
+
+  Future<void> saveDua(Dua d) {
+    _duas = {..._duas, d.id: d};
+    notifyListeners();
+    return _save(() => repo.saveDua(d.id, d));
+  }
+
+  Future<void> deleteDua(String id) {
+    _duas = {..._duas}..remove(id);
+    notifyListeners();
+    return _save(() => repo.saveDua(id, null));
   }
 
   // ---------- worship ----------
