@@ -54,7 +54,7 @@ void main() {
     final s = Schedule.build(plan);
     final d0 = s.days[0];
     final today = addDays(start, 2);
-    expect(d0.status(null, today), DayStatus.missed);
+    expect(d0.status(null, today), DayStatus.unrecorded);
     final full = DayLog(items: {for (final p in d0.newPages) p: const PageCount(ok: true)}, major: true);
     expect(d0.minor, isEmpty);
     expect(d0.status(full, today), DayStatus.done);

@@ -28,16 +28,14 @@ String kindName(AppLocalizations t, DayKind k) => switch (k) {
 String statusName(AppLocalizations t, DayStatus s) => switch (s) {
       DayStatus.done => t.statusDone,
       DayStatus.partial => t.statusPartial,
-      DayStatus.missed => t.statusMissed,
       DayStatus.today => t.statusToday,
       DayStatus.upcoming => t.statusUpcoming,
       DayStatus.unrecorded => t.wNotRecorded,
     };
 
 Color statusColor(DayStatus s, ColorScheme cs) => switch (s) {
-      DayStatus.done => AppColors.green,
-      DayStatus.partial => AppColors.yellow,
-      DayStatus.missed => AppColors.red,
+      DayStatus.done => cs.primary,
+      DayStatus.partial => cs.primary.withValues(alpha: .6),
       DayStatus.today => AppColors.gold,
       DayStatus.upcoming || DayStatus.unrecorded => cs.outline,
     };
@@ -45,7 +43,6 @@ Color statusColor(DayStatus s, ColorScheme cs) => switch (s) {
 IconData statusIcon(DayStatus s) => switch (s) {
       DayStatus.done => Icons.check_circle,
       DayStatus.partial => Icons.timelapse,
-      DayStatus.missed => Icons.cancel_outlined,
       DayStatus.today => Icons.radio_button_checked,
       DayStatus.upcoming => Icons.radio_button_unchecked,
       DayStatus.unrecorded => Icons.remove_circle_outline,
@@ -86,13 +83,13 @@ class StatusChip extends StatelessWidget {
   const StatusChip(this.status, {super.key, this.onDark = false});
   final DayStatus status;
 
-  /// Lighter colours, for the green cards.
+  /// Dark text, for the blue cards.
   final bool onDark;
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final base = statusColor(status, Theme.of(context).colorScheme);
-    final c = onDark ? Color.lerp(base, Colors.white, .6)! : base;
+    final c = onDark ? AppColors.onBlue : base;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(color: c.withValues(alpha: .15), borderRadius: BorderRadius.circular(99)),
@@ -141,8 +138,8 @@ class PageCounter extends StatelessWidget {
         SizedBox(width: 92, height: 92, child: CustomPaint(
             painter: GradientRingPainter(
               value: total / m.goal,
-              from: AppColors.green,
-              to: const Color(0xFF7FD1AE),
+              from: theme.colorScheme.primary,
+              to: Color.lerp(theme.colorScheme.primary, Colors.white, .45)!,
               track: theme.colorScheme.surfaceContainerHighest,
               stroke: 10,
             ),
@@ -180,8 +177,8 @@ class PageCounter extends StatelessWidget {
           width: double.infinity,
           child: FilledButton.icon(
             style: item.complete
-                ? filledStyle(AppColors.green)
-                : goldButtonStyle(),
+                ? filledStyle(theme.colorScheme.secondaryContainer, foreground: theme.colorScheme.onSecondaryContainer)
+                : null,
             onPressed: () => s.setPageDone(dayKey, page, !item.ok),
             icon: Icon(item.complete ? Icons.check_circle : Icons.check),
             label: Text(firstHalf
@@ -228,11 +225,11 @@ class _StepRow extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: value >= i ? AppGradients.solid(theme.brightness, primary) : null,
+                    color: value >= i ? AppColors.deep : null,
                     border: Border.all(color: primary, width: 2),
                   ),
                   child: Text('$i',
-                      style: TextStyle(fontWeight: FontWeight.w700, color: value >= i ? theme.colorScheme.onPrimary : primary)),
+                      style: TextStyle(fontWeight: FontWeight.w700, color: value >= i ? Colors.white : primary)),
                 ),
               ),
             )
@@ -242,7 +239,7 @@ class _StepRow extends StatelessWidget {
             width: 48,
             child: Text('$value/$max',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: value >= max ? AppColors.green : null)),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: value >= max ? primary : null)),
           ),
           IconButton.filledTonal(onPressed: value < max ? () => onSet(value + 1) : null, icon: const Icon(Icons.add)),
         ],

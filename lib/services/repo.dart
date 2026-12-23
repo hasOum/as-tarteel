@@ -9,10 +9,14 @@ abstract class DataRepo {
   Stream<Map<String, PageState>> pages();
   Stream<Map<String, DayLog>> days();
   Future<void> savePlan(Plan plan);
+
+  /// Saves only what moved forward, so it never overwrites a plan edited on another device.
+  Future<void> saveCarried(List<CarryOver> carried);
   Future<void> saveReminders(List<Reminder> r);
   Future<void> saveReciter(String key, String id);
   Future<void> saveProfile(String? name, String? email);
-  Future<void> savePage(String id, PageState s);
+  Future<void> savePages(Map<String, PageState> pages);
+  Future<void> saveAudioReport(Map<String, dynamic> report);
   Future<void> saveDay(String key, DayLog d);
   Stream<Map<String, WorshipLog>> worshipDays();
   Future<void> saveWorship(WorshipSettings w);
@@ -28,6 +32,8 @@ const loggedDays = 90;
 /// users/{uid}                 plan, reminders, reciter
 /// users/{uid}/pages/{id}      colour, done, note (id: page for Hafs, w+page for Warsh, q+page for Qalun)
 /// users/{uid}/days/{yyyy-mm-dd} 9-then-30 counts and review ticks
+/// users/{uid}/audioReports/{id} audio problems the user reported (to read everyone's: Firebase console,
+///                             Firestore, Query builder, collection group "audioReports")
 /// users/{uid}/worship/{yyyy-mm-dd} worship items ticked that day (what to track: users/{uid}.worship)
 class Repo implements DataRepo {
   Repo(this.uid);
@@ -37,6 +43,7 @@ class Repo implements DataRepo {
   DocumentReference<Map<String, dynamic>> get _user => _db.collection('users').doc(uid);
   CollectionReference<Map<String, dynamic>> get _pages => _user.collection('pages');
   CollectionReference<Map<String, dynamic>> get _days => _user.collection('days');
+  CollectionReference<Map<String, dynamic>> get _reports => _user.collection('audioReports');
   CollectionReference<Map<String, dynamic>> get _worship => _user.collection('worship');
 
   @override
@@ -75,6 +82,10 @@ class Repo implements DataRepo {
   @override
   Future<void> savePlan(Plan plan) => _user.set({'plan': plan.toMap()}, SetOptions(merge: true));
   @override
+  Future<void> saveCarried(List<CarryOver> carried) => _user.set({
+        'plan': {'carried': [for (final c in carried) c.toMap()]},
+      }, SetOptions(merge: true));
+  @override
   Future<void> saveReminders(List<Reminder> r) =>
       _user.set({'reminders': r.map((e) => e.toMap()).toList()}, SetOptions(merge: true));
   @override
@@ -83,14 +94,28 @@ class Repo implements DataRepo {
   Future<void> saveProfile(String? name, String? email) =>
       _user.set({'name': name, 'email': email, 'updatedAt': FieldValue.serverTimestamp()}, SetOptions(merge: true));
   @override
-  Future<void> savePage(String id, PageState s) => _pages.doc(id).set(s.toMap());
+  Future<void> savePages(Map<String, PageState> pages) async {
+    final all = pages.entries.toList();
+    final commits = <Future<void>>[];
+    for (var i = 0; i < all.length; i += 400) {
+      final batch = _db.batch();
+      for (final e in all.skip(i).take(400)) {
+        batch.set(_pages.doc(e.key), e.value.toMap());
+      }
+      commits.add(batch.commit()); // not awaited one by one: offline, a commit waits for the server
+    }
+    await Future.wait(commits);
+  }
+
+  @override
+  Future<void> saveAudioReport(Map<String, dynamic> report) => _reports.add({...report, 'sentAt': FieldValue.serverTimestamp()});
   @override
   Future<void> saveDay(String key, DayLog d) => _days.doc(key).set(d.toMap());
 
   /// Deletes every document of this user (used before deleting the account).
   @override
   Future<void> deleteAll() async {
-    for (final col in [_pages, _days, _worship]) {
+    for (final col in [_pages, _days, _worship, _reports]) {
       final q = await col.get();
       for (var i = 0; i < q.docs.length; i += 400) {
         final batch = _db.batch();

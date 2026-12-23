@@ -43,9 +43,10 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     final fmt = intl.DateFormat.MMMEd(ar ? 'ar' : 'en');
 
     final statuses = [for (final d in sched.days) s.statusOf(d)];
-    final past = [for (var i = 0; i < sched.days.length; i++) if (daysBetween(sched.days[i].date, s.now) >= 0 && statuses[i] != DayStatus.unrecorded) i];
-    final doneCount = past.where((i) => statuses[i] == DayStatus.done).length;
-    final missed = past.where((i) => statuses[i] == DayStatus.missed || statuses[i] == DayStatus.partial).length;
+    final doneCount = statuses.where((e) => e == DayStatus.done).length;
+    final counted = statuses.where((e) => e != DayStatus.unrecorded).length; // days off don't hold the bar back
+    final before = daysBetween(plan.start, s.now) - 1; // yesterday
+    final moved = s.begun && before >= 0 && s.statusOf(sched.dayFor(addDays(plan.start, before))) == DayStatus.unrecorded;
 
     // Flat list: week headers and day rows, so we can scroll to today.
     final items = <Object>[];
@@ -68,27 +69,19 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(riwayahName(t, plan.riwayah), style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700)),
+                Text(riwayahName(t, plan.riwayah), style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                Text(s.begun ? t.progressDays(doneCount, past.length) : t.notBegun,
-                    style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
+                Text(s.begun ? t.progressDays(doneCount) : t.notBegun,
+                    style: const TextStyle(color: AppColors.onBlue, fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
-                GradientProgress(value: sched.days.isEmpty ? 0 : doneCount / sched.days.length),
+                GradientProgress(value: counted == 0 ? 0 : doneCount / counted),
                 const SizedBox(height: 8),
                 Text('${t.startDate}: ${intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(plan.start)}',
-                    style: const TextStyle(color: Colors.white70)),
-                if (missed > 0) ...[
+                    style: const TextStyle(color: AppColors.onBlueMuted)),
+                if (moved) ...[
                   const SizedBox(height: 10),
-                  Text(t.missedDays(missed), style: const TextStyle(color: Color(0xFFFFCDC6), fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 6),
-                  FilledButton.icon(
-                    style: goldButtonStyle(),
-                    onPressed: () => _confirmRestart(context, s),
-                    icon: const Icon(Icons.restart_alt),
-                    label: Text(t.restart),
-                  ),
+                  Text(t.planMoved, style: const TextStyle(color: AppColors.onBlue)),
                 ],
-
               ]),
             ),
           ),
@@ -152,26 +145,6 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       ),
     ]);
   }
-
-  Future<void> _confirmRestart(BuildContext context, AppState s) async {
-    final t = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (dctx) => AlertDialog(
-        title: Text(t.restart),
-        content: Text(t.restartConfirm),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dctx, false), child: Text(t.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(dctx, true), child: Text(t.restart)),
-        ],
-      ),
-    );
-    if (ok == true) {
-      await s.restartFromToday();
-      _scroll?.dispose();
-      setState(() => _scroll = null);
-    }
-  }
 }
 
 /// One day's tasks, tickable for today and past days (to catch up), read-only for future days.
@@ -220,6 +193,8 @@ class _DaySheetState extends State<_DaySheet> {
         ]),
         Text(intl.DateFormat.yMMMMEEEEd(ar ? 'ar' : 'en').format(d.date), style: TextStyle(color: Theme.of(context).hintColor)),
         const SizedBox(height: 8),
+        if (st == DayStatus.unrecorded || (st == DayStatus.partial && daysBetween(d.date, s.now) > 0))
+          Text(t.dayMovedHint, style: TextStyle(color: Theme.of(context).hintColor)),
         if (d.kind == DayKind.test || d.kind == DayKind.retest)
           _tile(editable, d.kind == DayKind.test ? t.testTask : t.retestTask,
               rangeText(t, d.testPages), log.test, (v) => set(log.copyWith(test: v))),

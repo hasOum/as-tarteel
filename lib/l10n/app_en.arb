@@ -93,7 +93,6 @@
   "kindReview": "Review",
   "statusDone": "Done",
   "statusPartial": "Partly done",
-  "statusMissed": "Missed",
   "statusToday": "Today",
   "statusUpcoming": "Upcoming",
   "weekN": "Week {n}",
@@ -209,27 +208,14 @@
   "streakTitle": "Consistency",
   "daysInARow": "days in a row",
   "streakHint": "A day counts when all its tasks are done.",
-  "progressDays": "{done} of {total} days done",
+  "progressDays": "{n, plural, =1{1 day done} other{{n} days done}}",
   "@progressDays": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "missedDays": "{n} days missed",
-  "@missedDays": {
     "placeholders": {
       "n": {
         "type": "int"
       }
     }
   },
-  "restart": "Restart from today with what's left",
-  "restartConfirm": "Your finished pages move to review, and the remaining pages get a new schedule starting today.",
   "editPlan": "Edit plan",
   "newShort": "New",
   "minorShort": "Minor",
@@ -267,7 +253,7 @@
   "filterReview": "Review",
   "filterNew": "To memorize",
   "filterAll": "All",
-  "pagesHint": "Tap a page to colour it and note your mistakes. Gold dashed border: pages to memorize.",
+  "pagesHint": "Swipe a page right for green, left for red, or hold it for yellow. Tap it to write notes. Gold border: pages to memorize.",
   "mistakes": "Mistakes and similar verses",
   "mistakesHint": "e.g. verse 12: I mix up two similar endings",
   "markDone": "Memorized / recovered",
@@ -407,7 +393,7 @@
   "introReview": "Muraja'ah: what you already know, reviewed in rotation so you don't forget it.",
   "introHifz": "Hifz: what you want to memorize, a few pages a week.",
   "introToday": "Today: exactly what to do today, and you tick it off.",
-  "introSchedule": "Schedule: every day of your plan, with what you did, what you missed and what's next.",
+  "introSchedule": "Schedule: every day of your plan, with what you did and what's next.",
   "introPages": "Pages: colour each page green, yellow or red to see what is solid and what needs work.",
   "introMushaf": "Mushaf: read and listen, with tajweed colours for Hafs.",
   "letsStart": "Let's start",
@@ -461,7 +447,7 @@
       }
     }
   },
-  "wordsTrack": "Each day, tick what you did. The Schedule tab shows done, missed and upcoming days.",
+  "wordsTrack": "Each day, tick what you did. If you skip a day, the plan moves forward by itself.",
   "myReview": "My muraja'ah",
   "myHifz": "My hifz",
   "noReviewYet": "No review portion yet.",
@@ -471,17 +457,17 @@
   "help1Title": "1. Your plan",
   "help1Body": "Choose your riwayah (Hafs, Warsh or Qalun), what you already know (muraja'ah) and what you want to memorize (hifz). You can choose by surah, juz, hizb or page range, then your pace: how much each day (from half a page), which days of the week, and how many times you repeat a page. Change it any time with the edit buttons on the Today page: past days stay as they were, and the new pace starts today.",
   "help2Title": "2. Today",
-  "help2Body": "The Today page shows today's tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it's done. The bar at the top shows how much of today is done.",
+  "help2Body": "The Today page shows today's tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it's done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7.",
   "help3Title": "3. How you memorize a page",
   "help3Body": "You choose how many times to repeat each new page. The suggested way is 9 then 30: listen 3 times, read it 3 times from the mushaf, recite it 3 times from memory (that's 9). Then repeat it 7 times after Dhuhr, 7 after Asr and 7 after Maghrib (30 in total), and once in Witr. Tap the circles and + buttons as you go. You can also keep only the first 9, set your own numbers, or not count at all: tap Edit what I memorize.",
   "help4Title": "4. Minor and major review",
   "help4Body": "Minor review: your latest memorized pages (20, or the number you choose), every day, so new pages settle. Major review: everything else you know, a fixed amount a day in rotation, so nothing is forgotten.",
   "help5Title": "5. Schedule",
-  "help5Body": "Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.",
+  "help5Body": "Every day of your plan with its tasks: blue = done, light blue = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.",
   "help6Title": "6. Page colours",
-  "help6Body": "Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you've mostly forgotten it. Write your mistakes and similar verses in its notes. Yellow and red pages appear on the Today page to strengthen.",
+  "help6Body": "Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you've mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses.",
   "help7Title": "7. Mushaf",
-  "help7Body": "Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays.",
+  "help7Body": "Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue.",
   "help8Title": "8. Reminders",
   "help8Body": "In the Android app, reminders arrive after each prayer at the times you set in Settings. On iPhone (web version), go to Settings and add each reminder to your iPhone Calendar.",
   "calendarTitle": "Add reminders to your iPhone Calendar",
@@ -725,8 +711,8 @@
   },
   "planDaysThisWeek": "Full days of your plan this week",
   "suggestedTitle": "Suggested review",
-  "suggestedHint": "Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.",
-  "suggestedSetting": "Extra pages a day, picked by how strong each page is and when you last reviewed it.",
+  "suggestedHint": "Red pages come back after 1 day, yellow after 3 and green after 7. Tap the colour to say how strong a page is.",
+  "suggestedSetting": "The most extra pages to suggest in a day. Red pages come back after 1 day, yellow after 3 and green after 7.",
   "reasonRed": "Weak",
   "reasonYellow": "Needs work",
   "reasonGreen": "Strong",
@@ -917,7 +903,7 @@
   },
   "stepBegin": "How do you want to begin?",
   "stepBeginHint": "Your choice for day one. You can change it until your first tick.",
-  "beginTodayHint": "Day one is the day you make your first tick. Until then, nothing counts as missed.",
+  "beginTodayHint": "Day one is the day you make your first tick. Start whenever you're ready.",
   "beginEditHint": "Changing this starts a new schedule today. What you've finished is kept.",
   "beginNow": "Start memorizing and murajaa now",
   "beginNowHint": "New pages and review from day one.",
@@ -927,5 +913,39 @@
   "beginCheckHint": "For a week, recite what you know and colour each page green, yellow or red. Then the plan begins.",
   "notBegun": "Ready to begin",
   "endCheck": "Finish checking and start the plan",
-  "endCheckConfirm": "Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one."
+  "endCheckConfirm": "Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one.",
+  "planMoved": "Your plan moved forward by itself. Nothing is lost.",
+  "dayMovedHint": "What was left on this day has moved forward. If you did it and forgot to tick it, tick it here.",
+  "undo": "Undo",
+  "undone": "Last change undone",
+  "selectPages": "Select pages",
+  "selectHint": "Tap pages to select them. Hold a page to select everything up to it, or tap the box next to a juz.",
+  "selectJuz": "Select juz {n}",
+  "@selectJuz": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selectedN": "{n, plural, =0{No page selected} =1{1 page selected} other{{n} pages selected}}",
+  "@selectedN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "beta": "Beta",
+  "betaAudioNote": "This audio is still being checked.",
+  "reportAudio": "Report audio issue",
+  "reportRiwayah": "Not the Qalun riwayah",
+  "reportSurah": "Wrong surah",
+  "reportRecitation": "A mistake or a cut in the recitation",
+  "reportPlayback": "It doesn't play",
+  "reportOther": "Something else",
+  "reportNote": "Details (optional)",
+  "reportNoteHint": "e.g. verse 12, around minute 3",
+  "reportSend": "Send",
+  "reportThanks": "Thank you. Your report is saved."
 }

@@ -36,14 +36,14 @@ class SummaryScreen extends StatelessWidget {
     Widget stat(String value, String label, int diff, {String unit = ''}) => Expanded(
           child: Column(children: [
             FittedBox(
-              child: Text('$value$unit', style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w700)),
+              child: Text('$value$unit', style: const TextStyle(color: AppColors.onBlue, fontSize: 30, fontWeight: FontWeight.w700)),
             ),
-            Text(label, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            Text(label, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.onBlueMuted, fontSize: 13)),
             const SizedBox(height: 2),
             if (compare) Text(
               diff == 0 ? t.sameAsLastWeek : (diff > 0 ? t.moreThanLastWeek('+$diff$unit') : t.lessThanLastWeek('$diff$unit')),
               textAlign: TextAlign.center,
-              style: TextStyle(color: diff > 0 ? AppColors.goldLight : Colors.white60, fontSize: 12),
+              style: TextStyle(color: diff > 0 ? AppColors.onBlue : AppColors.onBlueMuted, fontSize: 12),
             ),
           ]),
         );
@@ -56,7 +56,7 @@ class SummaryScreen extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${pw == null ? '' : '${t.weekN(pw.number)} · '}${range.format(week.days.first.date)} – ${range.format(week.days.last.date)}',
-                  style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700)),
+                  style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700)),
               const SizedBox(height: 12),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 stat('${sofar.hifz}', t.statMemorized, sofar.hifz - last.hifz),

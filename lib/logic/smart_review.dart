@@ -23,8 +23,10 @@ Map<int, DateTime> lastReviewed(Schedule schedule, Map<String, DayLog> logs, Map
   }
 
   for (final e in pages.entries) {
-    final d = e.value.doneAt;
-    if (d != null) mark([e.key], dayOnly(d));
+    // Giving a page a colour is a review of it too.
+    for (final d in [e.value.doneAt, e.value.colorAt]) {
+      if (d != null) mark([e.key], dayOnly(d));
+    }
   }
   for (final e in logs.entries) {
     final date = parseDateKey(e.key);
@@ -39,14 +41,23 @@ Map<int, DateTime> lastReviewed(Schedule schedule, Map<String, DayLog> logs, Map
   return seen;
 }
 
-/// Picks the [count] pages that most need review: weak colours first (red, then yellow, then not yet
-/// coloured), then the pages not reviewed for the longest time. Pages in [skip] (already due today) are left out.
+/// How many days after its last review a page comes back: weak pages sooner, strong pages later.
+int reviewAfter(PageColor c) => switch (c) {
+      PageColor.red => 1,
+      PageColor.yellow => 3,
+      PageColor.none || PageColor.green => 7,
+    };
+
+/// Picks up to [count] pages whose turn has come (see [reviewAfter]): red first, then yellow, not yet coloured
+/// and green, the longest waiting first. A page never reviewed is due. Pages in [skip] (already due today) are
+/// left out; pages in [ticked] (reviewed today from this list) stay in it.
 List<ReviewSuggestion> suggestReview({
   required Iterable<int> known,
   required Map<int, PageState> pages,
   required Map<int, DateTime> seen,
   required DateTime today,
   Set<int> skip = const {},
+  Set<int> ticked = const {},
   int count = 3,
 }) {
   if (count <= 0) return const [];
@@ -56,18 +67,20 @@ List<ReviewSuggestion> suggestReview({
     final color = pages[p]?.color ?? PageColor.none;
     final last = seen[p];
     final days = last == null ? null : daysBetween(last, today);
-    if (days == 0) continue; // reviewed today already
-    final weight = switch (color) {
-      PageColor.red => 40.0,
-      PageColor.yellow => 25.0,
-      PageColor.none => 10.0,
-      PageColor.green => 0.0,
+    if (!ticked.contains(p) && days != null && days < reviewAfter(color)) continue;
+    final rank = switch (color) {
+      PageColor.red => 3,
+      PageColor.yellow => 2,
+      PageColor.none => 1,
+      PageColor.green => 0,
     };
-    // A strong page needs review less often: its days count for less.
-    final age = (days ?? 45).clamp(0, 60).toDouble();
-    final score = weight + (color == PageColor.green ? age / 2 : age);
-    out.add(ReviewSuggestion(p, color, days, score));
+    out.add(ReviewSuggestion(p, color, days == 0 ? null : days, rank * 1000.0 + (days ?? 45).clamp(0, 999)));
   }
-  out.sort((a, b) => b.score != a.score ? b.score.compareTo(a.score) : a.page.compareTo(b.page));
-  return out.take(count).toList();
+  int byNeed(ReviewSuggestion a, ReviewSuggestion b) => b.score != a.score ? b.score.compareTo(a.score) : a.page.compareTo(b.page);
+  out.sort(byNeed);
+  final kept = [
+    ...out.where((e) => ticked.contains(e.page)),
+    ...out.where((e) => !ticked.contains(e.page)),
+  ].take(count).toList();
+  return kept..sort(byNeed);
 }

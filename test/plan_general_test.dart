@@ -136,7 +136,7 @@ void main() {
       expect(s.begun, isFalse);
       expect(s.plan!.start, today);
       expect(s.today!.index, 0);
-      expect(s.schedule!.days.map(s.statusOf), isNot(contains(DayStatus.missed)));
+      expect(s.schedule!.days.map(s.statusOf), isNot(contains(DayStatus.unrecorded)));
       // The first tick fixes day one.
       await s.setLog(s.todayKey, const DayLog(test: true));
       await Future<void>.delayed(Duration.zero);
@@ -145,12 +145,12 @@ void main() {
       s.dispose();
     });
 
-    test('a plan already begun keeps its days; only days after the first tick can be missed', () async {
+    test('a plan already begun keeps its days; days with nothing ticked are never counted as missed', () async {
       final (s, _) = await open(late, {dateKey(addDays(today, -4)): const DayLog(test: true)});
       expect(s.begun, isTrue);
       expect(s.plan!.start, addDays(today, -6));
       expect(s.schedule!.days.take(6).map(s.statusOf),
-          [DayStatus.unrecorded, DayStatus.unrecorded, DayStatus.done, DayStatus.missed, DayStatus.missed, DayStatus.missed]);
+          [DayStatus.unrecorded, DayStatus.unrecorded, DayStatus.done, DayStatus.unrecorded, DayStatus.unrecorded, DayStatus.unrecorded]);
       s.dispose();
     });
 

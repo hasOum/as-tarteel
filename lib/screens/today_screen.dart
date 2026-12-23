@@ -54,7 +54,7 @@ class _TodayScreenState extends State<TodayScreen> {
               Expanded(
                 child: Text(
                   before ? t.statusUpcoming : '${t.weekN(day.week)} · ${t.dayN(day.index + 1)}',
-                  style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700),
+                  style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700),
                 ),
               ),
               if (!before && tasks.isNotEmpty) StatusChip(status, onDark: true),
@@ -64,15 +64,15 @@ class _TodayScreenState extends State<TodayScreen> {
               before
                   ? t.beforeStart(intl.DateFormat.MMMMd(ar ? 'ar' : 'en').format(s.plan!.start))
                   : kindName(t, day.kind),
-              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700),
+              style: const TextStyle(color: AppColors.onBlue, fontSize: 22, fontWeight: FontWeight.w700),
             ),
-            Text(intl.DateFormat.yMMMMEEEEd(ar ? 'ar' : 'en').format(s.now), style: const TextStyle(color: Colors.white70)),
+            Text(intl.DateFormat.yMMMMEEEEd(ar ? 'ar' : 'en').format(s.now), style: const TextStyle(color: AppColors.onBlueMuted)),
             if (tasks.isNotEmpty) ...[
               const SizedBox(height: 12),
               GradientProgress(value: done / tasks.length),
               const SizedBox(height: 6),
               Text(done == tasks.length ? t.allDone : t.tasksDone(done, tasks.length),
-                  style: const TextStyle(color: Colors.white)),
+                  style: const TextStyle(color: AppColors.onBlue)),
             ],
           ]),
         ),
@@ -248,7 +248,7 @@ class _TodayScreenState extends State<TodayScreen> {
         plan: s.plan!,
         schedule: s.schedule!,
         footer: OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white54)),
+          style: OutlinedButton.styleFrom(foregroundColor: AppColors.onBlue, side: const BorderSide(color: AppColors.onBlueFaint)),
           onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HelpScreen())),
           icon: const Icon(Icons.help_outline),
           label: Text(t.howItWorks),
@@ -337,8 +337,8 @@ class _TodayScreenState extends State<TodayScreen> {
                 onTap: () => _recolor(context, t, s, r.page),
                 child: CircleAvatar(
                   radius: 16,
-                  backgroundColor: r.color == PageColor.none ? theme.dividerColor : AppColors.of(r.color),
-                  child: Icon(Icons.palette_outlined, size: 16, color: r.color == PageColor.none ? theme.hintColor : AppColors.onColor(r.color)),
+                  backgroundColor: r.color == PageColor.none ? theme.dividerColor : AppColors.of(r.color, theme.brightness),
+                  child: Icon(Icons.palette_outlined, size: 16, color: r.color == PageColor.none ? theme.hintColor : AppColors.onColor(r.color, theme.brightness)),
                 ),
               ),
               title: InkWell(
@@ -346,20 +346,21 @@ class _TodayScreenState extends State<TodayScreen> {
                 child: Text('${t.pageN(r.page)} · ${Quran.pageLabel(s.riwayah, r.page, arabic: ar)} ›',
                     style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500)),
               ),
-              subtitle: Text(_reason(t, r.color, r.daysSince)),
+              subtitle: Text(_reason(t, r.color, r.daysSince, s.reviewedToday(r.page))),
             ),
         ]),
       ),
     );
   }
 
-  String _reason(AppLocalizations t, PageColor c, int? days) {
+  String _reason(AppLocalizations t, PageColor c, int? days, bool today) {
     final color = switch (c) {
       PageColor.red => t.reasonRed,
       PageColor.yellow => t.reasonYellow,
       PageColor.green => t.reasonGreen,
       PageColor.none => t.reasonNone,
     };
+    if (today) return color;
     return '$color · ${days == null ? t.reasonNever : t.reasonDays(days)}';
   }
 
@@ -373,14 +374,17 @@ class _TodayScreenState extends State<TodayScreen> {
           const SizedBox(height: 8),
           for (final (c, label) in [(PageColor.green, t.reasonGreen), (PageColor.yellow, t.reasonYellow), (PageColor.red, t.reasonRed)])
             ListTile(
-              leading: CircleAvatar(radius: 12, backgroundColor: AppColors.of(c)),
+              leading: CircleAvatar(radius: 12, backgroundColor: AppColors.mark(c)),
               title: Text(label),
               onTap: () => Navigator.pop(ctx, c),
             ),
         ]),
       ),
     );
-    if (c != null) await s.setPage(p, s.page(p).copyWith(color: c));
+    if (c == null) return;
+    // Saying how strong the page is means it was just recited.
+    s.colorPages([p], c);
+    if (!s.reviewedToday(p)) await s.setReviewed(p, true);
   }
 
   Widget _worship(BuildContext context, AppLocalizations t, AppState s, Prefs prefs) {

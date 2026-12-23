@@ -97,7 +97,7 @@ class DisplayPrefs extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: theme.brightness == Brightness.dark ? const Color(0xFF1A2A23) : const Color(0xFFFBF7EC),
+              color: theme.brightness == Brightness.dark ? const Color(0xFF1D2440) : const Color(0xFFF1F4FE),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.gold.withValues(alpha: .4)),
             ),

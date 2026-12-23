@@ -41,7 +41,7 @@ class WorshipStatsView extends StatelessWidget {
               Expanded(
                 child: _Tile(
                   icon: Icons.insights,
-                  color: AppColors.green,
+                  color: theme.colorScheme.primary,
                   value: avg == null ? '–' : pct(avg),
                   title: t.wAverage,
                   sub: t.wAverageSub,
@@ -61,7 +61,7 @@ class WorshipStatsView extends StatelessWidget {
               Expanded(
                 child: _Tile(
                   icon: Icons.local_fire_department,
-                  color: AppColors.red,
+                  color: AppColors.gold,
                   value: '${prayerStreak.$1}',
                   title: t.wCurrentStreak,
                   sub: t.wCurrentStreakSub,
@@ -120,7 +120,7 @@ class WorshipStatsView extends StatelessWidget {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Icon(Icons.local_fire_department, size: 16, color: cur > 0 ? AppColors.red : theme.disabledColor),
+                                  Icon(Icons.local_fire_department, size: 16, color: cur > 0 ? AppColors.gold : theme.disabledColor),
                                   Text(' $cur', style: const TextStyle(fontWeight: FontWeight.w700)),
                                 ],
                               ),
@@ -161,7 +161,7 @@ class WorshipStatsView extends StatelessWidget {
               Expanded(
                 child: _Tile(
                   icon: change == null || change >= 0 ? Icons.north_east : Icons.south_east,
-                  color: change == null || change >= 0 ? AppColors.green : AppColors.red,
+                  color: change == null || change >= 0 ? theme.colorScheme.primary : theme.colorScheme.outline,
                   value: change == null ? '–' : '${change >= 0 ? '+' : '−'}${(change.abs() * 100).round()}%',
                   title: t.wVsLastWeek,
                 ),
@@ -226,10 +226,11 @@ class WorshipStatsView extends StatelessWidget {
     final theme = Theme.of(context);
     final days = st.lastDays(14);
     Color colorOf(int n) => switch (n) {
-      0 => AppColors.red,
-      1 || 2 => const Color(0xFFE07B2E),
-      3 || 4 => AppColors.yellow,
-      _ => AppColors.green,
+      // One blue, stronger with each prayer.
+      0 => theme.colorScheme.primary.withValues(alpha: .1),
+      1 || 2 => theme.colorScheme.primary.withValues(alpha: .25),
+      3 || 4 => theme.colorScheme.primary.withValues(alpha: .5),
+      _ => theme.colorScheme.primary,
     };
     Widget dot(DateTime d) {
       final today = d == st.today;
@@ -241,7 +242,7 @@ class WorshipStatsView extends StatelessWidget {
       } else {
         inner = Text(
           '${st.prayersDone(d)}',
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+          style: TextStyle(color: st.prayersDone(d) >= 5 ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface, fontWeight: FontWeight.w700),
         );
       }
       final recorded = st.recorded(d) && !st.excused(d);
@@ -253,8 +254,7 @@ class WorshipStatsView extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: recorded ? null : theme.colorScheme.surfaceContainerHighest,
-            gradient: recorded ? AppGradients.shade(colorOf(st.prayersDone(d))) : null,
+            color: recorded ? colorOf(st.prayersDone(d)) : theme.colorScheme.surfaceContainerHighest,
             border: today ? Border.all(color: theme.colorScheme.primary, width: 2.5) : null,
           ),
           child: inner,
@@ -306,10 +306,10 @@ class WorshipStatsView extends StatelessWidget {
           runSpacing: 6,
           alignment: WrapAlignment.center,
           children: [
-            legend(circle(AppColors.green), '5'),
-            legend(circle(AppColors.yellow), '3–4'),
-            legend(circle(const Color(0xFFE07B2E)), '1–2'),
-            legend(circle(AppColors.red), '0'),
+            legend(circle(theme.colorScheme.primary), '5'),
+            legend(circle(colorOf(3)), '3–4'),
+            legend(circle(colorOf(1)), '1–2'),
+            legend(circle(colorOf(0)), '0'),
             legend(const Icon(Icons.nightlight_round, color: AppColors.gold, size: 14), t.wExcused),
             legend(circle(theme.colorScheme.surfaceContainerHighest), t.wNotRecorded),
           ],
@@ -405,7 +405,7 @@ class _Bar extends StatelessWidget {
             child: GradientProgress(
               value: v,
               minHeight: 12,
-              gradient: AppGradients.shade(v >= 1 ? AppColors.green : theme.colorScheme.primary),
+              gradient: AppGradients.shade(v >= 1 ? theme.colorScheme.primary : theme.colorScheme.primary),
               track: theme.colorScheme.surfaceContainerHighest,
             ),
           ),

@@ -551,12 +551,6 @@ abstract class AppLocalizations {
   /// **'Partly done'**
   String get statusPartial;
 
-  /// No description provided for @statusMissed.
-  ///
-  /// In en, this message translates to:
-  /// **'Missed'**
-  String get statusMissed;
-
   /// No description provided for @statusToday.
   ///
   /// In en, this message translates to:
@@ -800,26 +794,8 @@ abstract class AppLocalizations {
   /// No description provided for @progressDays.
   ///
   /// In en, this message translates to:
-  /// **'{done} of {total} days done'**
-  String progressDays(int done, int total);
-
-  /// No description provided for @missedDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} days missed'**
-  String missedDays(int n);
-
-  /// No description provided for @restart.
-  ///
-  /// In en, this message translates to:
-  /// **'Restart from today with what\'s left'**
-  String get restart;
-
-  /// No description provided for @restartConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Your finished pages move to review, and the remaining pages get a new schedule starting today.'**
-  String get restartConfirm;
+  /// **'{n, plural, =1{1 day done} other{{n} days done}}'**
+  String progressDays(int n);
 
   /// No description provided for @editPlan.
   ///
@@ -944,7 +920,7 @@ abstract class AppLocalizations {
   /// No description provided for @pagesHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap a page to colour it and note your mistakes. Gold dashed border: pages to memorize.'**
+  /// **'Swipe a page right for green, left for red, or hold it for yellow. Tap it to write notes. Gold border: pages to memorize.'**
   String get pagesHint;
 
   /// No description provided for @mistakes.
@@ -1436,7 +1412,7 @@ abstract class AppLocalizations {
   /// No description provided for @introSchedule.
   ///
   /// In en, this message translates to:
-  /// **'Schedule: every day of your plan, with what you did, what you missed and what\'s next.'**
+  /// **'Schedule: every day of your plan, with what you did and what\'s next.'**
   String get introSchedule;
 
   /// No description provided for @introPages.
@@ -1520,7 +1496,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordsTrack.
   ///
   /// In en, this message translates to:
-  /// **'Each day, tick what you did. The Schedule tab shows done, missed and upcoming days.'**
+  /// **'Each day, tick what you did. If you skip a day, the plan moves forward by itself.'**
   String get wordsTrack;
 
   /// No description provided for @myReview.
@@ -1580,7 +1556,7 @@ abstract class AppLocalizations {
   /// No description provided for @help2Body.
   ///
   /// In en, this message translates to:
-  /// **'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done.'**
+  /// **'The Today page shows today\'s tasks: the new page(s) to memorize, the minor review and the major review. Tick each one when it\'s done. The bar at the top shows how much of today is done. Suggested review adds a few pages when their turn comes: red pages after 1 day, yellow after 3 and green after 7.'**
   String get help2Body;
 
   /// No description provided for @help3Title.
@@ -1616,7 +1592,7 @@ abstract class AppLocalizations {
   /// No description provided for @help5Body.
   ///
   /// In en, this message translates to:
-  /// **'Every day of your plan with its tasks: green = done, yellow = partly done, red = missed. Tap a past day to tick what you did late. If you missed days, \"Restart from today\" gives the remaining pages a new schedule. Day one is the day of your first tick, so days before you begin are never counted as missed.'**
+  /// **'Every day of your plan with its tasks: blue = done, light blue = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.'**
   String get help5Body;
 
   /// No description provided for @help6Title.
@@ -1628,7 +1604,7 @@ abstract class AppLocalizations {
   /// No description provided for @help6Body.
   ///
   /// In en, this message translates to:
-  /// **'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Write your mistakes and similar verses in its notes. Yellow and red pages appear on the Today page to strengthen.'**
+  /// **'Colour each page: green when you recite it smoothly, yellow when you hesitate, red when you\'ve mostly forgotten it. Swipe a page right for green, left for red, or hold it for yellow. To colour many at once, tap Select pages, or the box next to a juz. Undo takes back the last change. Tap a page to write your mistakes and similar verses.'**
   String get help6Body;
 
   /// No description provided for @help7Title.
@@ -1640,7 +1616,7 @@ abstract class AppLocalizations {
   /// No description provided for @help7Body.
   ///
   /// In en, this message translates to:
-  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays.'**
+  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue.'**
   String get help7Body;
 
   /// No description provided for @help8Title.
@@ -2582,13 +2558,13 @@ abstract class AppLocalizations {
   /// No description provided for @suggestedHint.
   ///
   /// In en, this message translates to:
-  /// **'Chosen for you: weak pages first, then pages not reviewed for a while. Tap the colour to say how strong a page is.'**
+  /// **'Red pages come back after 1 day, yellow after 3 and green after 7. Tap the colour to say how strong a page is.'**
   String get suggestedHint;
 
   /// No description provided for @suggestedSetting.
   ///
   /// In en, this message translates to:
-  /// **'Extra pages a day, picked by how strong each page is and when you last reviewed it.'**
+  /// **'The most extra pages to suggest in a day. Red pages come back after 1 day, yellow after 3 and green after 7.'**
   String get suggestedSetting;
 
   /// No description provided for @reasonRed.
@@ -2972,7 +2948,7 @@ abstract class AppLocalizations {
   /// No description provided for @beginTodayHint.
   ///
   /// In en, this message translates to:
-  /// **'Day one is the day you make your first tick. Until then, nothing counts as missed.'**
+  /// **'Day one is the day you make your first tick. Start whenever you\'re ready.'**
   String get beginTodayHint;
 
   /// No description provided for @beginEditHint.
@@ -3034,6 +3010,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Memorization and murajaa start today. Your page colours are kept, and the schedule starts again from day one.'**
   String get endCheckConfirm;
+
+  /// No description provided for @planMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan moved forward by itself. Nothing is lost.'**
+  String get planMoved;
+
+  /// No description provided for @dayMovedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What was left on this day has moved forward. If you did it and forgot to tick it, tick it here.'**
+  String get dayMovedHint;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last change undone'**
+  String get undone;
+
+  /// No description provided for @selectPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Select pages'**
+  String get selectPages;
+
+  /// No description provided for @selectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap pages to select them. Hold a page to select everything up to it, or tap the box next to a juz.'**
+  String get selectHint;
+
+  /// No description provided for @selectJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Select juz {n}'**
+  String selectJuz(int n);
+
+  /// No description provided for @selectedN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No page selected} =1{1 page selected} other{{n} pages selected}}'**
+  String selectedN(int n);
+
+  /// No description provided for @beta.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta'**
+  String get beta;
+
+  /// No description provided for @betaAudioNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This audio is still being checked.'**
+  String get betaAudioNote;
+
+  /// No description provided for @reportAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Report audio issue'**
+  String get reportAudio;
+
+  /// No description provided for @reportRiwayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the Qalun riwayah'**
+  String get reportRiwayah;
+
+  /// No description provided for @reportSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong surah'**
+  String get reportSurah;
+
+  /// No description provided for @reportRecitation.
+  ///
+  /// In en, this message translates to:
+  /// **'A mistake or a cut in the recitation'**
+  String get reportRecitation;
+
+  /// No description provided for @reportPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn\'t play'**
+  String get reportPlayback;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// No description provided for @reportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get reportNote;
+
+  /// No description provided for @reportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. verse 12, around minute 3'**
+  String get reportNoteHint;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get reportSend;
+
+  /// No description provided for @reportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Your report is saved.'**
+  String get reportThanks;
 }
 
 class _AppLocalizationsDelegate

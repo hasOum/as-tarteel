@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -18,6 +19,68 @@ class PagesScreen extends StatefulWidget {
 
 class _PagesScreenState extends State<PagesScreen> {
   _Filter _f = _Filter.plan;
+  bool _selecting = false;
+  final _selected = <int>{};
+  int? _anchor; // the last page tapped: holding another page selects everything between the two
+  final _undo = <Map<String, (PageColor, DateTime?)>>[]; // the colours before each change, latest last
+
+  void _color(Iterable<int> pages, PageColor c) {
+    if (pages.isEmpty) return;
+    final t = AppLocalizations.of(context);
+    final what = pages.length == 1 ? t.pageN(pages.first) : t.pagesN(pages.length);
+    HapticFeedback.selectionClick();
+    final old = context.read<AppState>().colorPages(pages, c);
+    setState(() {
+      _undo.add(old);
+      if (_undo.length > 50) _undo.removeAt(0);
+      _stopSelecting();
+    });
+    _say('$what: ${_colorName(t, c)}', undo: true);
+  }
+
+  void _undoLast() {
+    if (_undo.isEmpty) return;
+    context.read<AppState>().restoreColors(_undo.last);
+    setState(_undo.removeLast);
+    _say(AppLocalizations.of(context).undone);
+  }
+
+  void _say(String text, {bool undo = false}) {
+    ScaffoldMessenger.of(context)
+      ..removeCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(text),
+        duration: const Duration(seconds: 4),
+        persist: false,
+        action: undo ? SnackBarAction(label: AppLocalizations.of(context).undo, onPressed: _undoLast) : null,
+      ));
+  }
+
+  void _stopSelecting() {
+    _selecting = false;
+    _selected.clear();
+    _anchor = null;
+  }
+
+  void _toggle(int p) => setState(() {
+        if (!_selected.remove(p)) _selected.add(p);
+        _anchor = p;
+      });
+
+  void _selectTo(int p, List<int> shown) => setState(() {
+        final a = _anchor ?? p;
+        _selected.addAll(shown.where((x) => a <= p ? x >= a && x <= p : x >= p && x <= a));
+        _anchor = p;
+      });
+
+  /// Selects a whole juz (the pages shown), or clears it when it is all selected.
+  void _toggleAll(List<int> pages) {
+    if (!_selecting) ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    setState(() {
+      _selecting = true;
+      _selected.containsAll(pages) ? _selected.removeAll(pages) : _selected.addAll(pages);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +133,8 @@ class _PagesScreenState extends State<PagesScreen> {
       (_Filter.all, t.filterAll),
     ];
 
-    return CustomScrollView(slivers: [
+    final shown = [for (final e in byJuz.values) ...e];
+    final list = CustomScrollView(slivers: [
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
         sliver: SliverToBoxAdapter(
@@ -81,9 +145,9 @@ class _PagesScreenState extends State<PagesScreen> {
                 Text(t.statusTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 10),
                 Row(children: [
-                  stat(t.green, counts[PageColor.green]!, AppColors.green),
-                  stat(t.yellow, counts[PageColor.yellow]!, AppColors.yellow),
-                  stat(t.red, counts[PageColor.red]!, AppColors.red),
+                  stat(t.green, counts[PageColor.green]!, AppColors.onColor(PageColor.green, theme.brightness)),
+                  stat(t.yellow, counts[PageColor.yellow]!, AppColors.onColor(PageColor.yellow, theme.brightness)),
+                  stat(t.red, counts[PageColor.red]!, AppColors.onColor(PageColor.red, theme.brightness)),
                   stat(t.doneLabel, done, theme.colorScheme.primary),
                 ]),
                 const SizedBox(height: 12),
@@ -93,14 +157,26 @@ class _PagesScreenState extends State<PagesScreen> {
                     height: 10,
                     child: Row(children: [
                       for (final c in [PageColor.green, PageColor.yellow, PageColor.red])
-                        if (counts[c]! > 0) Expanded(flex: counts[c]!, child: Container(color: AppColors.of(c))),
+                        if (counts[c]! > 0) Expanded(flex: counts[c]!, child: Container(color: AppColors.mark(c))),
                       if (counts[PageColor.none]! > 0)
                         Expanded(flex: counts[PageColor.none]!, child: Container(color: theme.colorScheme.surfaceContainerHighest)),
                     ]),
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(t.pagesHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+                Text(_selecting ? t.selectHint : t.pagesHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+                const SizedBox(height: 4),
+                Wrap(spacing: 8, children: [
+                  TextButton.icon(
+                    onPressed: () {
+                      if (!_selecting) ScaffoldMessenger.of(context).removeCurrentSnackBar(); // it would cover the colour buttons
+                      setState(() => _selecting ? _stopSelecting() : _selecting = true);
+                    },
+                    icon: Icon(_selecting ? Icons.close : Icons.checklist),
+                    label: Text(_selecting ? t.cancel : t.selectPages),
+                  ),
+                  TextButton.icon(onPressed: _undo.isEmpty ? null : _undoLast, icon: const Icon(Icons.undo), label: Text(t.undo)),
+                ]),
               ]),
             ),
           ),
@@ -116,7 +192,11 @@ class _PagesScreenState extends State<PagesScreen> {
               for (final (f, label) in filters)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 8),
-                  child: ChoiceChip(label: Text(label), selected: _f == f, onSelected: (_) => setState(() => _f = f)),
+                  child: ChoiceChip(label: Text(label), selected: _f == f, onSelected: (_) => setState(() {
+                    _f = f;
+                    _selected.clear(); // never colour pages that are no longer shown
+                    _anchor = null;
+                  })),
                 ),
             ],
           ),
@@ -124,15 +204,36 @@ class _PagesScreenState extends State<PagesScreen> {
       ),
       for (final e in byJuz.entries) ...[
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
-          sliver: SliverToBoxAdapter(child: Text(t.juzN(e.key), style: TextStyle(color: theme.hintColor, fontWeight: FontWeight.w500))),
+          padding: const EdgeInsets.fromLTRB(20, 6, 16, 0),
+          sliver: SliverToBoxAdapter(
+            child: Row(children: [
+              Expanded(child: Text(t.juzN(e.key), style: TextStyle(color: theme.hintColor, fontWeight: FontWeight.w500))),
+              IconButton(
+                tooltip: t.selectJuz(e.key),
+                icon: Icon(_selecting && _selected.containsAll(e.value) ? Icons.check_box : Icons.check_box_outline_blank, size: 20),
+                color: theme.hintColor,
+                onPressed: () => _toggleAll(e.value),
+              ),
+            ]),
+          ),
         ),
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           sliver: SliverGrid(
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 62, mainAxisSpacing: 6, crossAxisSpacing: 6),
             delegate: SliverChildBuilderDelegate(
-              (_, i) => _Tile(page: e.value[i]),
+              (_, i) {
+                final p = e.value[i];
+                return _Tile(
+                  key: ValueKey(p),
+                  page: p,
+                  selecting: _selecting,
+                  selected: _selected.contains(p),
+                  onTap: () => _selecting ? _toggle(p) : showPageSheet(context, p),
+                  onHold: () => _selecting ? _selectTo(p, shown) : _color([p], PageColor.yellow),
+                  onSwipe: (c) => _color([p], c),
+                );
+              },
               childCount: e.value.length,
             ),
           ),
@@ -140,39 +241,117 @@ class _PagesScreenState extends State<PagesScreen> {
       ],
       const SliverToBoxAdapter(child: SizedBox(height: 24)),
     ]);
+    return Column(children: [
+      Expanded(child: list),
+      if (_selecting) _selectionBar(t, theme),
+    ]);
+  }
+
+  Widget _selectionBar(AppLocalizations t, ThemeData theme) {
+    final none = _selected.isEmpty;
+    return Material(
+      color: theme.cardTheme.color,
+      elevation: 4,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Expanded(child: Text(t.selectedN(_selected.length), style: const TextStyle(fontWeight: FontWeight.w700))),
+            TextButton(onPressed: none ? null : () => _color({..._selected}, PageColor.none), child: Text(t.clearColor)),
+          ]),
+          Row(children: [
+            for (final c in [PageColor.green, PageColor.yellow, PageColor.red])
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: FilledButton(
+                    style: filledStyle(AppColors.of(c, theme.brightness), foreground: AppColors.onColor(c, theme.brightness)),
+                    onPressed: none ? null : () => _color({..._selected}, c),
+                    child: Text(_colorName(t, c)),
+                  ),
+                ),
+              ),
+          ]),
+        ]),
+      ),
+    );
   }
 }
 
-class _Tile extends StatelessWidget {
-  const _Tile({required this.page});
+String _colorName(AppLocalizations t, PageColor c) => switch (c) {
+      PageColor.green => t.green,
+      PageColor.yellow => t.yellow,
+      PageColor.red => t.red,
+      PageColor.none => t.noColor,
+    };
+
+/// One page. Swiped right it turns green and left red (the same sides in Arabic); held, yellow.
+class _Tile extends StatefulWidget {
+  const _Tile({
+    super.key,
+    required this.page,
+    required this.selecting,
+    required this.selected,
+    required this.onTap,
+    required this.onHold,
+    required this.onSwipe,
+  });
   final int page;
+  final bool selecting;
+  final bool selected;
+  final VoidCallback onTap;
+  final VoidCallback onHold;
+  final ValueChanged<PageColor> onSwipe;
+
+  @override
+  State<_Tile> createState() => _TileState();
+}
+
+class _TileState extends State<_Tile> {
+  static const _enough = 24.0; // how far a swipe goes before it colours the page
+  double _dx = 0;
+
+  PageColor? get _swiped => _dx.abs() < _enough ? null : (_dx > 0 ? PageColor.green : PageColor.red);
+
+  void _end() {
+    final c = _swiped;
+    setState(() => _dx = 0);
+    if (c != null) widget.onSwipe(c);
+  }
 
   @override
   Widget build(BuildContext context) {
     final s = context.watch<AppState>();
+    final page = widget.page;
     final st = s.page(page);
     final theme = Theme.of(context);
     final isNew = s.isNew(page);
-    final c = st.color;
-    final fg = c == PageColor.none ? theme.colorScheme.onSurface : AppColors.onColor(c);
-    return Material(
-      color: c == PageColor.none ? theme.cardTheme.color : AppColors.of(c),
+    final c = _swiped ?? st.color; // the colour it will take shows during the swipe
+    final fg = c == PageColor.none ? theme.colorScheme.onSurface : AppColors.onColor(c, theme.brightness);
+    final tile = Material(
+      color: c == PageColor.none ? theme.cardTheme.color : AppColors.of(c, theme.brightness),
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: isNew && c == PageColor.none ? AppColors.gold : theme.dividerColor.withValues(alpha: .5),
-          width: isNew ? 2 : 1,
+          color: widget.selected
+              ? theme.colorScheme.onSurface
+              : isNew && c == PageColor.none
+                  ? AppColors.gold
+                  : theme.dividerColor.withValues(alpha: .5),
+          width: widget.selected ? 3 : (isNew ? 2 : 1),
         ),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => showPageSheet(context, page),
+        onTap: widget.onTap,
+        onLongPress: widget.onHold,
         child: Ink(
-          decoration: BoxDecoration(gradient: c == PageColor.none ? null : AppGradients.shade(AppColors.of(c))),
+          decoration: BoxDecoration(color: c == PageColor.none ? null : AppColors.of(c, theme.brightness)),
           child: Stack(children: [
             Center(child: Text('$page', style: TextStyle(fontWeight: FontWeight.w700, color: fg))),
             if (st.done) PositionedDirectional(top: 3, start: 5, child: Text('✓', style: TextStyle(fontSize: 11, color: fg))),
+            if (widget.selected) PositionedDirectional(top: 3, end: 3, child: Icon(Icons.check_circle, size: 16, color: fg)),
             if (st.note.isNotEmpty)
               PositionedDirectional(
                 bottom: 5,
@@ -182,6 +361,12 @@ class _Tile extends StatelessWidget {
           ]),
         ),
       ),
+    );
+    return GestureDetector(
+      onHorizontalDragUpdate: widget.selecting ? null : (d) => setState(() => _dx += d.delta.dx),
+      onHorizontalDragEnd: widget.selecting ? null : (_) => _end(),
+      onHorizontalDragCancel: widget.selecting ? null : () => setState(() => _dx = 0),
+      child: Transform.translate(offset: Offset(_dx.clamp(-16, 16), 0), child: tile),
     );
   }
 }
@@ -242,11 +427,12 @@ class _PageSheetState extends State<_PageSheet> {
     final t = AppLocalizations.of(context);
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     final s = context.read<AppState>();
+    final brightness = Theme.of(context).brightness;
     Widget colorBtn(PageColor c, String label, String hint) => Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Material(
-              color: AppColors.of(c),
+              color: AppColors.of(c, brightness),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(color: _c == c ? Theme.of(context).colorScheme.onSurface : Colors.transparent, width: 3),
@@ -257,8 +443,8 @@ class _PageSheetState extends State<_PageSheet> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
                   child: Column(children: [
-                    Text(label, style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.onColor(c))),
-                    Text(hint, textAlign: TextAlign.center, style: TextStyle(fontSize: 11, color: AppColors.onColor(c))),
+                    Text(label, style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.onColor(c, brightness))),
+                    Text(hint, textAlign: TextAlign.center, style: TextStyle(fontSize: 11, color: AppColors.onColor(c, brightness))),
                   ]),
                 ),
               ),

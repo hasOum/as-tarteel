@@ -246,9 +246,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusPartial => 'تمّ جزئيًّا';
 
   @override
-  String get statusMissed => 'فات';
-
-  @override
   String get statusToday => 'اليوم';
 
   @override
@@ -388,21 +385,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get streakHint => 'يُحسب اليوم إذا أتممت كل مهامه.';
 
   @override
-  String progressDays(int done, int total) {
-    return '$done من $total يومًا تمّت';
+  String progressDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'تمّ $n يومًا',
+      few: 'تمّت $n أيام',
+      two: 'تمّ يومان',
+      one: 'تمّ يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String missedDays(int n) {
-    return 'فات $n يومًا';
-  }
-
-  @override
-  String get restart => 'أعد الجدولة من اليوم بما بقي';
-
-  @override
-  String get restartConfirm =>
-      'تنتقل صفحاتك المحفوظة إلى المراجعة، وتأخذ الصفحات الباقية جدولًا جديدًا يبدأ اليوم.';
 
   @override
   String get editPlan => 'تعديل الخطة';
@@ -470,7 +464,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pagesHint =>
-      'اضغط على صفحة لتلوينها وكتابة أخطائها. الإطار الذهبي المتقطّع: صفحات للحفظ.';
+      'اسحب الصفحة يمينًا للأخضر، ويسارًا للأحمر، أو اضغط مطوّلًا للأصفر. اضغط عليها لكتابة الملاحظات. الإطار الذهبي: صفحات للحفظ.';
 
   @override
   String get mistakes => 'الأخطاء والمتشابهات';
@@ -765,8 +759,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'اليوم: ما عليك فعله اليوم بالضبط، وتؤشّر عليه حين تتمّه.';
 
   @override
-  String get introSchedule =>
-      'الجدول: كل أيام خطتك، بما أتممت وما فاتك وما هو قادم.';
+  String get introSchedule => 'الجدول: كل أيام خطتك، بما أتممت وما هو قادم.';
 
   @override
   String get introPages =>
@@ -859,7 +852,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wordsTrack =>
-      'أشّر كل يوم على ما أتممت. يُظهر الجدول الأيام المكتملة والفائتة والقادمة.';
+      'أشّر كل يوم على ما أتممت. وإن تركت يومًا، تتقدّم الخطة من تلقاء نفسها.';
 
   @override
   String get myReview => 'مراجعتي';
@@ -892,7 +885,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help2Body =>
-      'تُظهر صفحة اليوم مهام يومك: الصفحة الجديدة للحفظ، والمراجعة الصغرى، والمراجعة الكبرى. أشّر على كل مهمة حين تتمّها. الشريط في الأعلى يُظهر ما أتممت من يومك.';
+      'تُظهر صفحة اليوم مهام يومك: الصفحة الجديدة للحفظ، والمراجعة الصغرى، والمراجعة الكبرى. أشّر على كل مهمة حين تتمّها. الشريط في الأعلى يُظهر ما أتممت من يومك. وتضيف المراجعة المقترحة صفحات حين يحين دورها: الحمراء بعد يوم، والصفراء بعد 3 أيام، والخضراء بعد 7 أيام.';
 
   @override
   String get help3Title => '3. كيف تحفظ الصفحة';
@@ -913,21 +906,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help5Body =>
-      'كل أيام خطتك بمهامها: الأخضر = تمّ، الأصفر = تمّ جزئيًّا، الأحمر = فات. اضغط على يوم مضى لتؤشّر ما أتممته متأخرًا. وإن فاتتك أيام، فزر «أعد الجدولة من اليوم» يعطي الصفحات الباقية جدولًا جديدًا. يومك الأول هو يوم أول مهمة تؤشّر عليها، فلا تُحسب الأيام التي قبله فائتة.';
+      'كل أيام خطتك بمهامها: الأزرق = تمّ، الأزرق الفاتح = تمّ جزئيًّا، الرمادي = لا شيء مسجّل. إن تركت يومًا فلا شيء عليك إصلاحه: يعود ما بقي إلى اليوم وتتقدّم الخطة من تلقاء نفسها. وإن أتممت شيئًا ونسيت أن تؤشّر عليه، فاضغط على ذلك اليوم وأشّر عليه. يومك الأول هو يوم أول مهمة تؤشّر عليها.';
 
   @override
   String get help6Title => '6. ألوان الصفحات';
 
   @override
   String get help6Body =>
-      'لوّن كل صفحة: أخضر إن قرأتها بطلاقة، وأصفر إن تردّدت، وأحمر إن نسيت أكثرها. واكتب أخطاءك والمتشابهات في ملاحظاتها. تظهر الصفحات الصفراء والحمراء في صفحة اليوم لتثبيتها.';
+      'لوّن كل صفحة: أخضر إن قرأتها بطلاقة، وأصفر إن تردّدت، وأحمر إن نسيت أكثرها. اسحب الصفحة يمينًا للأخضر، ويسارًا للأحمر، أو اضغط مطوّلًا للأصفر. ولتلوين صفحات كثيرة معًا، اضغط «تحديد صفحات» أو المربّع بجانب الجزء. وزر التراجع يلغي آخر تغيير. اضغط على الصفحة لتكتب أخطاءك والمتشابهات.';
 
   @override
   String get help7Title => '7. المصحف';
 
   @override
   String get help7Body =>
-      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش وقالون: تُشغَّل السورة كاملة.';
+      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش وقالون: تُشغَّل السورة كاملة. صوت قالون ما زال قيد التحقق: إن سمعت خطأ، فاضغط «أبلغ عن مشكلة في الصوت».';
 
   @override
   String get help8Title => '8. التذكيرات';
@@ -1456,11 +1449,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get suggestedHint =>
-      'اختيرت لك: الصفحات الضعيفة أولًا، ثم التي لم تُراجع منذ مدة. اضغط على اللون لتحدّد قوة الصفحة.';
+      'تعود الصفحات الحمراء بعد يوم، والصفراء بعد 3 أيام، والخضراء بعد 7 أيام. اضغط على اللون لتحدّد قوة الصفحة.';
 
   @override
   String get suggestedSetting =>
-      'صفحات إضافية كل يوم، تُختار حسب قوة كل صفحة وآخر مرة راجعتها.';
+      'أقصى عدد من الصفحات الإضافية المقترحة في اليوم. تعود الحمراء بعد يوم، والصفراء بعد 3 أيام، والخضراء بعد 7 أيام.';
 
   @override
   String get reasonRed => 'ضعيفة';
@@ -1761,7 +1754,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get beginTodayHint =>
-      'يومك الأول هو يوم أول مهمة تؤشّر عليها. وقبل ذلك لا يُحسب عليك أي يوم فائت.';
+      'يومك الأول هو يوم أول مهمة تؤشّر عليها. ابدأ متى كنت مستعدًّا.';
 
   @override
   String get beginEditHint =>
@@ -1795,4 +1788,79 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get endCheckConfirm =>
       'يبدأ الحفظ والمراجعة من اليوم. تبقى ألوان صفحاتك محفوظة، ويبدأ الجدول من يومه الأول.';
+
+  @override
+  String get planMoved => 'تقدّمت خطتك من تلقاء نفسها، ولم يضع شيء.';
+
+  @override
+  String get dayMovedHint =>
+      'ما بقي من هذا اليوم انتقل إلى ما بعده. إن أتممته ونسيت أن تؤشّر عليه، فأشّر عليه هنا.';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get undone => 'أُلغي آخر تغيير';
+
+  @override
+  String get selectPages => 'تحديد صفحات';
+
+  @override
+  String get selectHint =>
+      'اضغط على الصفحات لتحديدها. اضغط مطوّلًا على صفحة لتحديد كل ما بينها وبين آخر صفحة حدّدتها، أو اضغط المربّع بجانب الجزء.';
+
+  @override
+  String selectJuz(int n) {
+    return 'تحديد الجزء $n';
+  }
+
+  @override
+  String selectedN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n صفحة محدّدة',
+      few: '$n صفحات محدّدة',
+      two: 'صفحتان محدّدتان',
+      one: 'صفحة واحدة محدّدة',
+      zero: 'لم تُحدَّد أي صفحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get beta => 'تجريبي';
+
+  @override
+  String get betaAudioNote => 'ما زال هذا الصوت قيد التحقق.';
+
+  @override
+  String get reportAudio => 'أبلغ عن مشكلة في الصوت';
+
+  @override
+  String get reportRiwayah => 'ليست رواية قالون';
+
+  @override
+  String get reportSurah => 'سورة أخرى';
+
+  @override
+  String get reportRecitation => 'خطأ أو انقطاع في التلاوة';
+
+  @override
+  String get reportPlayback => 'لا يعمل الصوت';
+
+  @override
+  String get reportOther => 'شيء آخر';
+
+  @override
+  String get reportNote => 'تفاصيل (اختياري)';
+
+  @override
+  String get reportNoteHint => 'مثال: الآية 12، حوالي الدقيقة 3';
+
+  @override
+  String get reportSend => 'إرسال';
+
+  @override
+  String get reportThanks => 'شكرًا لك، حُفظ بلاغك.';
 }

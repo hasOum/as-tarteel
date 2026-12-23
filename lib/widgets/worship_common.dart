@@ -114,31 +114,32 @@ String shortWeekday(DateTime d, String lang) {
 
 String pct(double v) => '${(v * 100).round()}%';
 
-/// Green when complete, yellow when started, outline when nothing yet.
+/// Blue when complete, lighter when started, outline when nothing yet.
 Color scoreColor(double? v, ColorScheme cs) => v == null || v == 0
     ? cs.outlineVariant
     : v >= 1
-    ? AppColors.green
-    : AppColors.yellow;
+    ? cs.primary
+    : cs.primary.withValues(alpha: .55);
 
-/// A round tick: filled green with a check when done.
+/// A round tick: filled blue with a check when done.
 class TickCircle extends StatelessWidget {
   const TickCircle({super.key, required this.value, this.size = 34});
   final bool value;
   final double size;
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
+    final scheme = Theme.of(context).colorScheme;
+    final primary = scheme.primary;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: value ? AppGradients.shade(AppColors.green) : null,
-        border: Border.all(color: value ? AppColors.green : primary.withValues(alpha: .6), width: 2),
+        gradient: value ? AppGradients.shade(primary) : null,
+        border: Border.all(color: value ? primary : primary.withValues(alpha: .6), width: 2),
       ),
-      child: value ? Icon(Icons.check, color: Colors.white, size: size * .6) : null,
+      child: value ? Icon(Icons.check, color: scheme.onPrimary, size: size * .6) : null,
     );
   }
 }
@@ -165,7 +166,7 @@ class ScoreRing extends StatelessWidget {
               value: value,
               from: color ?? AppColors.gold,
               to: color == null || color == AppColors.gold ? AppColors.goldLight : Color.lerp(color, Colors.white, .35)!,
-              track: track ?? Colors.white24,
+              track: track ?? AppColors.onBlueTrack,
               stroke: stroke,
             ),
           ),
