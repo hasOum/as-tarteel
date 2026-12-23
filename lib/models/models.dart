@@ -475,3 +475,10 @@ DateTime dayOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
 int daysBetween(DateTime from, DateTime to) =>
     DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
+
+/// [b] on top of [a], going into nested maps, as Firestore merges.
+Map<String, dynamic> mergeMaps(Map<dynamic, dynamic> a, Map<dynamic, dynamic> b) => {
+      for (final e in a.entries) '${e.key}': e.value,
+      for (final e in b.entries)
+        '${e.key}': e.value is Map && a[e.key] is Map ? mergeMaps(a[e.key] as Map, e.value as Map) : e.value,
+    };

@@ -72,6 +72,9 @@ class QuranText {
     return data[page] ?? const [];
   }
 
+  /// Every verse of the riwayah, in order.
+  static Future<List<Ayah>> all(Riwayah r) async => [for (final p in (_byPage[r] ??= await _load(r)).values) ...p];
+
   static Future<Map<int, List<Ayah>>> _load(Riwayah r) async {
     final raw = await rootBundle.loadString('assets/quran/${riwayahCode(r)}.json');
     final list = jsonDecode(raw) as List;

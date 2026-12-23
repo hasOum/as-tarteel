@@ -205,7 +205,7 @@ class WorshipStatsView extends StatelessWidget {
             title: t.wGroupFasting,
             sub: t.wFastShareSub,
             child: Column(
-              children: [for (final k in FastDay.values) _Bar(label: fastDayName(t, k), value: st.fastShare(k, 30))],
+              children: [for (final k in FastDay.values) if (k != FastDay.ramadan || st.fastShare(k, 30) != null) _Bar(label: fastDayName(t, k), value: st.fastShare(k, 30))],
             ),
           ),
 

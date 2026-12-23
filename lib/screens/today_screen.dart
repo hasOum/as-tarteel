@@ -19,6 +19,7 @@ import 'summary_screen.dart';
 import '../widgets/worship_common.dart' show worshipItemName;
 import 'home_shell.dart';
 import 'onboarding_screen.dart';
+import '../widgets/more_cards.dart';
 import '../widgets/portion.dart';
 
 class TodayScreen extends StatefulWidget {
@@ -211,6 +212,8 @@ class _TodayScreenState extends State<TodayScreen> {
       // ---------- streak ----------
       _streak(context, t, s, ar),
       _week(context, t, s),
+      if (showRamadanSoon(s)) const RamadanCard(),
+      const MoreCard(),
 
       // ---------- my muraja'ah and my hifz ----------
       _box(
