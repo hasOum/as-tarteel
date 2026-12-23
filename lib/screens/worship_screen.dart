@@ -274,7 +274,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
                         value: score ?? 0,
                         size: 24,
                         stroke: 3,
-                        color: (score ?? 0) >= 1 ? AppColors.green : AppColors.gold,
+                        color: AppColors.gold,
                         track: AppColors.onBlueTrack,
                         child: (score ?? 0) >= 1 ? const Icon(Icons.check, size: 13, color: AppColors.onBlue) : null,
                       ),
@@ -514,24 +514,24 @@ class _PrayerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
-    final fg = value ? Colors.white : (paused ? theme.disabledColor : theme.colorScheme.onSurface);
+    final fg = value ? theme.colorScheme.onPrimary : (paused ? theme.disabledColor : theme.colorScheme.onSurface);
     return Semantics(
       button: true,
       checked: value,
       label: label,
       excludeSemantics: true,
       child: Material(
-        color: value ? AppColors.green : (dark ? const Color(0xFF161C31) : Colors.white),
+        color: value ? theme.colorScheme.primary : (dark ? const Color(0xFF161C31) : Colors.white),
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: value ? AppColors.green : (dark ? const Color(0xFF2A3352) : const Color(0xFFDFE4F5))),
+          side: BorderSide(color: value ? theme.colorScheme.primary : (dark ? const Color(0xFF2A3352) : const Color(0xFFDFE4F5))),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: paused ? null : onTap,
           child: Ink(
-            decoration: BoxDecoration(gradient: value ? AppGradients.shade(AppColors.green) : null),
+            decoration: BoxDecoration(gradient: value ? AppGradients.shade(theme.colorScheme.primary) : null),
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Column(
               children: [
@@ -544,7 +544,7 @@ class _PrayerTile extends StatelessWidget {
                 const SizedBox(height: 6),
                 Icon(
                   value ? Icons.check_circle : icon,
-                  color: value ? Colors.white : (paused ? theme.disabledColor : AppColors.gold),
+                  color: value ? theme.colorScheme.onPrimary : (paused ? theme.disabledColor : AppColors.gold),
                   size: 26,
                 ),
                 const SizedBox(height: 6),

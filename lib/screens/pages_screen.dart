@@ -145,9 +145,9 @@ class _PagesScreenState extends State<PagesScreen> {
                 Text(t.statusTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 10),
                 Row(children: [
-                  stat(t.green, counts[PageColor.green]!, AppColors.green),
-                  stat(t.yellow, counts[PageColor.yellow]!, AppColors.yellow),
-                  stat(t.red, counts[PageColor.red]!, AppColors.red),
+                  stat(t.green, counts[PageColor.green]!, AppColors.onColor(PageColor.green, theme.brightness)),
+                  stat(t.yellow, counts[PageColor.yellow]!, AppColors.onColor(PageColor.yellow, theme.brightness)),
+                  stat(t.red, counts[PageColor.red]!, AppColors.onColor(PageColor.red, theme.brightness)),
                   stat(t.doneLabel, done, theme.colorScheme.primary),
                 ]),
                 const SizedBox(height: 12),
@@ -157,7 +157,7 @@ class _PagesScreenState extends State<PagesScreen> {
                     height: 10,
                     child: Row(children: [
                       for (final c in [PageColor.green, PageColor.yellow, PageColor.red])
-                        if (counts[c]! > 0) Expanded(flex: counts[c]!, child: Container(color: AppColors.of(c))),
+                        if (counts[c]! > 0) Expanded(flex: counts[c]!, child: Container(color: AppColors.mark(c))),
                       if (counts[PageColor.none]! > 0)
                         Expanded(flex: counts[PageColor.none]!, child: Container(color: theme.colorScheme.surfaceContainerHighest)),
                     ]),
@@ -265,7 +265,7 @@ class _PagesScreenState extends State<PagesScreen> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: FilledButton(
-                    style: filledStyle(AppColors.of(c), foreground: AppColors.onColor(c)),
+                    style: filledStyle(AppColors.of(c, theme.brightness), foreground: AppColors.onColor(c, theme.brightness)),
                     onPressed: none ? null : () => _color({..._selected}, c),
                     child: Text(_colorName(t, c)),
                   ),
@@ -327,9 +327,9 @@ class _TileState extends State<_Tile> {
     final theme = Theme.of(context);
     final isNew = s.isNew(page);
     final c = _swiped ?? st.color; // the colour it will take shows during the swipe
-    final fg = c == PageColor.none ? theme.colorScheme.onSurface : AppColors.onColor(c);
+    final fg = c == PageColor.none ? theme.colorScheme.onSurface : AppColors.onColor(c, theme.brightness);
     final tile = Material(
-      color: c == PageColor.none ? theme.cardTheme.color : AppColors.of(c),
+      color: c == PageColor.none ? theme.cardTheme.color : AppColors.of(c, theme.brightness),
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -347,7 +347,7 @@ class _TileState extends State<_Tile> {
         onTap: widget.onTap,
         onLongPress: widget.onHold,
         child: Ink(
-          decoration: BoxDecoration(gradient: c == PageColor.none ? null : AppGradients.shade(AppColors.of(c))),
+          decoration: BoxDecoration(color: c == PageColor.none ? null : AppColors.of(c, theme.brightness)),
           child: Stack(children: [
             Center(child: Text('$page', style: TextStyle(fontWeight: FontWeight.w700, color: fg))),
             if (st.done) PositionedDirectional(top: 3, start: 5, child: Text('✓', style: TextStyle(fontSize: 11, color: fg))),
@@ -427,11 +427,12 @@ class _PageSheetState extends State<_PageSheet> {
     final t = AppLocalizations.of(context);
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     final s = context.read<AppState>();
+    final brightness = Theme.of(context).brightness;
     Widget colorBtn(PageColor c, String label, String hint) => Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Material(
-              color: AppColors.of(c),
+              color: AppColors.of(c, brightness),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
                 side: BorderSide(color: _c == c ? Theme.of(context).colorScheme.onSurface : Colors.transparent, width: 3),
@@ -442,8 +443,8 @@ class _PageSheetState extends State<_PageSheet> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
                   child: Column(children: [
-                    Text(label, style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.onColor(c))),
-                    Text(hint, textAlign: TextAlign.center, style: TextStyle(fontSize: 11, color: AppColors.onColor(c))),
+                    Text(label, style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.onColor(c, brightness))),
+                    Text(hint, textAlign: TextAlign.center, style: TextStyle(fontSize: 11, color: AppColors.onColor(c, brightness))),
                   ]),
                 ),
               ),

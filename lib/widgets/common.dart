@@ -34,8 +34,8 @@ String statusName(AppLocalizations t, DayStatus s) => switch (s) {
     };
 
 Color statusColor(DayStatus s, ColorScheme cs) => switch (s) {
-      DayStatus.done => AppColors.green,
-      DayStatus.partial => AppColors.yellow,
+      DayStatus.done => cs.primary,
+      DayStatus.partial => cs.primary.withValues(alpha: .6),
       DayStatus.today => AppColors.gold,
       DayStatus.upcoming || DayStatus.unrecorded => cs.outline,
     };
@@ -138,8 +138,8 @@ class PageCounter extends StatelessWidget {
         SizedBox(width: 92, height: 92, child: CustomPaint(
             painter: GradientRingPainter(
               value: total / m.goal,
-              from: AppColors.green,
-              to: const Color(0xFF7FD1AE),
+              from: theme.colorScheme.primary,
+              to: Color.lerp(theme.colorScheme.primary, Colors.white, .45)!,
               track: theme.colorScheme.surfaceContainerHighest,
               stroke: 10,
             ),
@@ -177,8 +177,8 @@ class PageCounter extends StatelessWidget {
           width: double.infinity,
           child: FilledButton.icon(
             style: item.complete
-                ? filledStyle(AppColors.green)
-                : goldButtonStyle(),
+                ? filledStyle(theme.colorScheme.secondaryContainer, foreground: theme.colorScheme.onSecondaryContainer)
+                : null,
             onPressed: () => s.setPageDone(dayKey, page, !item.ok),
             icon: Icon(item.complete ? Icons.check_circle : Icons.check),
             label: Text(firstHalf
@@ -225,11 +225,11 @@ class _StepRow extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: value >= i ? AppGradients.solid : null,
+                    color: value >= i ? AppColors.deep : null,
                     border: Border.all(color: primary, width: 2),
                   ),
                   child: Text('$i',
-                      style: TextStyle(fontWeight: FontWeight.w700, color: value >= i ? AppColors.onBlue : primary)),
+                      style: TextStyle(fontWeight: FontWeight.w700, color: value >= i ? Colors.white : primary)),
                 ),
               ),
             )
@@ -239,7 +239,7 @@ class _StepRow extends StatelessWidget {
             width: 48,
             child: Text('$value/$max',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: value >= max ? AppColors.green : null)),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: value >= max ? primary : null)),
           ),
           IconButton.filledTonal(onPressed: value < max ? () => onSet(value + 1) : null, icon: const Icon(Icons.add)),
         ],

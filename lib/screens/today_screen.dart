@@ -337,8 +337,8 @@ class _TodayScreenState extends State<TodayScreen> {
                 onTap: () => _recolor(context, t, s, r.page),
                 child: CircleAvatar(
                   radius: 16,
-                  backgroundColor: r.color == PageColor.none ? theme.dividerColor : AppColors.of(r.color),
-                  child: Icon(Icons.palette_outlined, size: 16, color: r.color == PageColor.none ? theme.hintColor : AppColors.onColor(r.color)),
+                  backgroundColor: r.color == PageColor.none ? theme.dividerColor : AppColors.of(r.color, theme.brightness),
+                  child: Icon(Icons.palette_outlined, size: 16, color: r.color == PageColor.none ? theme.hintColor : AppColors.onColor(r.color, theme.brightness)),
                 ),
               ),
               title: InkWell(
@@ -374,7 +374,7 @@ class _TodayScreenState extends State<TodayScreen> {
           const SizedBox(height: 8),
           for (final (c, label) in [(PageColor.green, t.reasonGreen), (PageColor.yellow, t.reasonYellow), (PageColor.red, t.reasonRed)])
             ListTile(
-              leading: CircleAvatar(radius: 12, backgroundColor: AppColors.of(c)),
+              leading: CircleAvatar(radius: 12, backgroundColor: AppColors.mark(c)),
               title: Text(label),
               onTap: () => Navigator.pop(ctx, c),
             ),
