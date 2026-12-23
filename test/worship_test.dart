@@ -113,6 +113,8 @@ void main() {
         200,
         scrollable: find.descendant(of: find.byType(WorshipTracking), matching: find.byType(Scrollable)).first,
       );
+      await tester.ensureVisible(quran);
+      await tester.pumpAndSettle();
       await tester.tap(quran);
       await tester.pumpAndSettle();
       expect(s.worshipLog(key).has('quranReading'), isTrue);

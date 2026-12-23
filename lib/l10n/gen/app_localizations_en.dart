@@ -1788,6 +1788,493 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rFastRamadan => 'Ramadan fast';
+
+  @override
+  String get moreTitle => 'Go further';
+
+  @override
+  String get simTitle => 'Similar verses';
+
+  @override
+  String get simHint => 'Verses that are easy to mix up, side by side';
+
+  @override
+  String simIntro(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n groups',
+      one: '1 group',
+    );
+    return '$_temp0 of verses with close wording. The words in gold are where they differ.';
+  }
+
+  @override
+  String get simNafiNote =>
+      'The books compare the verses in Hafs. The text here is your riwayah, so a highlighted word may be the same in both verses.';
+
+  @override
+  String get simTest => 'Test yourself';
+
+  @override
+  String get simTestHint =>
+      'Up to 10 questions, starting with the ones whose turn has come';
+
+  @override
+  String get simAll => 'All';
+
+  @override
+  String get simMine => 'My pages';
+
+  @override
+  String get simDue => 'To review';
+
+  @override
+  String simDueN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n to review today',
+      one: '1 to review today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String simOnPage(int n) {
+    return 'Similar verses ($n)';
+  }
+
+  @override
+  String simPageTitle(int n) {
+    return 'Similar verses · page $n';
+  }
+
+  @override
+  String simPlaces(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get simNoneMine => 'No similar verses in your pages yet.';
+
+  @override
+  String get simNoneDue =>
+      'Nothing to review now. Test yourself or mark a group, and it comes back here in time.';
+
+  @override
+  String get simNoneFound => 'Nothing for this surah.';
+
+  @override
+  String get simAnySurah => 'Every surah';
+
+  @override
+  String get simHow => 'How well do you tell them apart?';
+
+  @override
+  String get simKnow => 'Well';
+
+  @override
+  String get simSome => 'Needs review';
+
+  @override
+  String get simMix => 'I mix them up';
+
+  @override
+  String get simCited => 'Compared in:';
+
+  @override
+  String simVerse(String surah, String n) {
+    return '$surah $n';
+  }
+
+  @override
+  String get simSource =>
+      'Groups, highlighted words and books come from the open quran-mutashabihat collection. It isn\'t complete, and no scholar has reviewed it as a whole.';
+
+  @override
+  String get simQComplete => 'Which words complete the verse?';
+
+  @override
+  String get simQSurah => 'Which surah are these words in?';
+
+  @override
+  String get simQRecall => 'Where do these words appear? Think, then look.';
+
+  @override
+  String get simShow => 'Show me';
+
+  @override
+  String get simKnew => 'I knew it';
+
+  @override
+  String get simNotYet => 'Not yet';
+
+  @override
+  String get simRight => 'That\'s it';
+
+  @override
+  String get simWrong => 'Look at them together';
+
+  @override
+  String simQn(int n, int total) {
+    return '$n of $total';
+  }
+
+  @override
+  String get simDoneTitle => 'Done, may Allah make it firm';
+
+  @override
+  String simDoneBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n groups come back tomorrow, so they stay fresh.',
+      one: '1 group comes back tomorrow, so it stays fresh.',
+      zero: 'You told every verse apart.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get simAgain => 'Another round';
+
+  @override
+  String get simNothingToTest =>
+      'Nothing to test right now. Come back when a group\'s turn comes.';
+
+  @override
+  String get ramadan => 'Ramadan';
+
+  @override
+  String ramadanYear(int y) {
+    return 'Ramadan $y';
+  }
+
+  @override
+  String get rCardHint => 'Khatmah, taraweeh and fasting';
+
+  @override
+  String rInDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'In $n days, in sha Allah',
+      one: 'Tomorrow, in sha Allah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rDayOf(int n, int total) {
+    return 'Day $n of $total';
+  }
+
+  @override
+  String get rOver => 'Ramadan has ended. May Allah accept it from you.';
+
+  @override
+  String rFrom(String a, String b) {
+    return 'From $a to $b';
+  }
+
+  @override
+  String get rAdjust => 'First day';
+
+  @override
+  String get rAdjustHint =>
+      'Calculated. Move it if your country announces another day.';
+
+  @override
+  String get rEarlier => 'One day earlier';
+
+  @override
+  String get rLater => 'One day later';
+
+  @override
+  String rLength(int n) {
+    return '$n days';
+  }
+
+  @override
+  String get rKhatmah => 'Khatmah';
+
+  @override
+  String get rKhatmahGoal =>
+      'How many times would you like to complete the Quran?';
+
+  @override
+  String rPerDay(int n, int k) {
+    return '$n pages a day, about $k after each prayer';
+  }
+
+  @override
+  String rToday(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pages',
+      one: '1 page',
+    );
+    return 'Today: $_temp0';
+  }
+
+  @override
+  String get rReadToday => 'Read today';
+
+  @override
+  String rFromPage(int p) {
+    return 'Continue from page $p';
+  }
+
+  @override
+  String get rAllToday => 'I read today\'s pages';
+
+  @override
+  String rProgress(int n, int total) {
+    return '$n of $total pages';
+  }
+
+  @override
+  String get rFollows =>
+      'The daily amount follows what you really read, so you can always go on from where you are.';
+
+  @override
+  String get rKhatmahDone => 'You completed your khatmah. May Allah accept it.';
+
+  @override
+  String get rTaraweeh => 'Taraweeh';
+
+  @override
+  String get rTaraweehHint =>
+      'Tap a night to write how many rak\'ahs you prayed.';
+
+  @override
+  String rNights(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nights',
+      one: '1 night',
+      zero: 'No night written yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rNight(int n) {
+    return 'Night $n';
+  }
+
+  @override
+  String rRakaat(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rak\'ahs',
+      one: '1 rak\'ah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rClear => 'Leave blank';
+
+  @override
+  String get rFasting => 'Fasting';
+
+  @override
+  String get rFastingHint =>
+      'Tap a day: fasted, then to make up later, then blank.';
+
+  @override
+  String get rFasted => 'Fasted';
+
+  @override
+  String get rMakeUp => 'To make up';
+
+  @override
+  String get rBlank => 'Not written';
+
+  @override
+  String rFastedN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days fasted',
+      one: '1 day fasted',
+      zero: 'No day written yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rMakeUpLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days to make up',
+      one: '1 day to make up',
+      zero: 'All made up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rMadeUpOne => 'I made up a day';
+
+  @override
+  String get rMadeUpUndo => 'Take one back';
+
+  @override
+  String get recTitle => 'Record and compare';
+
+  @override
+  String get recHint => 'Hear your recitation next to the reciter\'s';
+
+  @override
+  String get recShort => 'Record';
+
+  @override
+  String get recFromVerse => 'From verse';
+
+  @override
+  String get recToVerse => 'To verse';
+
+  @override
+  String get recHide => 'Hide the text, to recite from memory';
+
+  @override
+  String get recReciter => 'The reciter';
+
+  @override
+  String get recMine => 'My recitation';
+
+  @override
+  String get recStart => 'Record my recitation';
+
+  @override
+  String get recStop => 'Stop recording';
+
+  @override
+  String get recCompare => 'Compare: the reciter, then me';
+
+  @override
+  String get recDenied =>
+      'The microphone isn\'t allowed. Allow it for As Tarteel in your phone or browser settings.';
+
+  @override
+  String get recFailed => 'The recording didn\'t start. Please try again.';
+
+  @override
+  String get recPlayFailed =>
+      'This audio can\'t be played now. The reciters need internet.';
+
+  @override
+  String get recSaved => 'My recordings';
+
+  @override
+  String get recOnPhone =>
+      'Kept on this device only. Nobody else can hear them.';
+
+  @override
+  String get recOnWeb =>
+      'Kept until you close or reload this site. In the Android app they stay on your phone.';
+
+  @override
+  String get recNone => 'No recording on this page yet.';
+
+  @override
+  String get recSurahNote =>
+      'In this riwayah the reciter\'s audio is the whole surah: move the slider to your verses.';
+
+  @override
+  String get recPlay => 'Play';
+
+  @override
+  String recVerses(int a, int b) {
+    return 'Verses $a–$b';
+  }
+
+  @override
+  String recVerse(int a) {
+    return 'Verse $a';
+  }
+
+  @override
+  String get recDelete => 'Delete this recording?';
+
+  @override
+  String get jTitle => 'My year with the Quran';
+
+  @override
+  String get jHint => 'Every day you recited, reviewed or memorized';
+
+  @override
+  String jDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days with the Quran',
+      one: 'day with the Quran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jPages => 'pages memorized';
+
+  @override
+  String get jReviews => 'days of review';
+
+  @override
+  String get jLegend =>
+      'The more a day held (reading, review, memorizing), the stronger its blue.';
+
+  @override
+  String get jRest =>
+      'A light day is just a day. The next page is always open.';
+
+  @override
+  String get jPrev => 'Year before';
+
+  @override
+  String get jNext => 'Year after';
+
+  @override
+  String get jEmptyMonth => 'Nothing written this month.';
+
+  @override
+  String jMemorized(String pages) {
+    return 'Memorized: $pages';
+  }
+
+  @override
+  String get jReviewed => 'Review';
+
+  @override
+  String get jRead => 'Quran reading';
+
+  @override
+  String get jLoadFailed =>
+      'Couldn\'t load this year. Check your internet and try again.';
+
+  @override
+  String get help11Title =>
+      '11. Similar verses, recording, Ramadan and your year';
+
+  @override
+  String get help11Body =>
+      'On the home page, under Go further: compare similar verses and test yourself (a group you mix up comes back the next day), record your recitation and hear it next to the reciter\'s, and see your year with the Quran. Similar verses and Record are also under each Mushaf page. The Ramadan card in the Worship tab holds your khatmah plan, taraweeh and fasting. A day you leave blank is never counted against you.';
+
+  @override
   String get beta => 'Beta';
 
   @override

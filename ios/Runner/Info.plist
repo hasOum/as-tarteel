@@ -4,6 +4,8 @@
 <dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your approximate location is used once to calculate prayer times.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>To record your recitation and hear it next to the reciter's. It stays on this device.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

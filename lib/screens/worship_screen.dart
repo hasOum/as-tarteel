@@ -10,6 +10,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/gradients.dart';
+import '../widgets/more_cards.dart';
 import '../widgets/worship_common.dart';
 import 'worship_choose_screen.dart';
 import 'worship_stats_screen.dart';
@@ -132,6 +133,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
               ],
             ),
           ),
+        const RamadanCard(),
         if (w.tracked.isEmpty)
           Card(
             child: Padding(

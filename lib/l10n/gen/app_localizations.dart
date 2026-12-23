@@ -3059,6 +3059,696 @@ abstract class AppLocalizations {
   /// **'{n, plural, =0{No page selected} =1{1 page selected} other{{n} pages selected}}'**
   String selectedN(int n);
 
+  /// No description provided for @rFastRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan fast'**
+  String get rFastRamadan;
+
+  /// No description provided for @moreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go further'**
+  String get moreTitle;
+
+  /// No description provided for @simTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar verses'**
+  String get simTitle;
+
+  /// No description provided for @simHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses that are easy to mix up, side by side'**
+  String get simHint;
+
+  /// No description provided for @simIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 group} other{{n} groups}} of verses with close wording. The words in gold are where they differ.'**
+  String simIntro(int n);
+
+  /// No description provided for @simNafiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The books compare the verses in Hafs. The text here is your riwayah, so a highlighted word may be the same in both verses.'**
+  String get simNafiNote;
+
+  /// No description provided for @simTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test yourself'**
+  String get simTest;
+
+  /// No description provided for @simTestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 10 questions, starting with the ones whose turn has come'**
+  String get simTestHint;
+
+  /// No description provided for @simAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get simAll;
+
+  /// No description provided for @simMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My pages'**
+  String get simMine;
+
+  /// No description provided for @simDue.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get simDue;
+
+  /// No description provided for @simDueN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 to review today} other{{n} to review today}}'**
+  String simDueN(int n);
+
+  /// No description provided for @simOnPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar verses ({n})'**
+  String simOnPage(int n);
+
+  /// No description provided for @simPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar verses · page {n}'**
+  String simPageTitle(int n);
+
+  /// No description provided for @simPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 place} other{{n} places}}'**
+  String simPlaces(int n);
+
+  /// No description provided for @simNoneMine.
+  ///
+  /// In en, this message translates to:
+  /// **'No similar verses in your pages yet.'**
+  String get simNoneMine;
+
+  /// No description provided for @simNoneDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review now. Test yourself or mark a group, and it comes back here in time.'**
+  String get simNoneDue;
+
+  /// No description provided for @simNoneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing for this surah.'**
+  String get simNoneFound;
+
+  /// No description provided for @simAnySurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Every surah'**
+  String get simAnySurah;
+
+  /// No description provided for @simHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How well do you tell them apart?'**
+  String get simHow;
+
+  /// No description provided for @simKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Well'**
+  String get simKnow;
+
+  /// No description provided for @simSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get simSome;
+
+  /// No description provided for @simMix.
+  ///
+  /// In en, this message translates to:
+  /// **'I mix them up'**
+  String get simMix;
+
+  /// No description provided for @simCited.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared in:'**
+  String get simCited;
+
+  /// No description provided for @simVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah} {n}'**
+  String simVerse(String surah, String n);
+
+  /// No description provided for @simSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups, highlighted words and books come from the open quran-mutashabihat collection. It isn\'t complete, and no scholar has reviewed it as a whole.'**
+  String get simSource;
+
+  /// No description provided for @simQComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Which words complete the verse?'**
+  String get simQComplete;
+
+  /// No description provided for @simQSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Which surah are these words in?'**
+  String get simQSurah;
+
+  /// No description provided for @simQRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do these words appear? Think, then look.'**
+  String get simQRecall;
+
+  /// No description provided for @simShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get simShow;
+
+  /// No description provided for @simKnew.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew it'**
+  String get simKnew;
+
+  /// No description provided for @simNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get simNotYet;
+
+  /// No description provided for @simRight.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s it'**
+  String get simRight;
+
+  /// No description provided for @simWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at them together'**
+  String get simWrong;
+
+  /// No description provided for @simQn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}'**
+  String simQn(int n, int total);
+
+  /// No description provided for @simDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, may Allah make it firm'**
+  String get simDoneTitle;
+
+  /// No description provided for @simDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{You told every verse apart.} =1{1 group comes back tomorrow, so it stays fresh.} other{{n} groups come back tomorrow, so they stay fresh.}}'**
+  String simDoneBody(int n);
+
+  /// No description provided for @simAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Another round'**
+  String get simAgain;
+
+  /// No description provided for @simNothingToTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to test right now. Come back when a group\'s turn comes.'**
+  String get simNothingToTest;
+
+  /// No description provided for @ramadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get ramadan;
+
+  /// No description provided for @ramadanYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan {y}'**
+  String ramadanYear(int y);
+
+  /// No description provided for @rCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Khatmah, taraweeh and fasting'**
+  String get rCardHint;
+
+  /// No description provided for @rInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Tomorrow, in sha Allah} other{In {n} days, in sha Allah}}'**
+  String rInDays(int n);
+
+  /// No description provided for @rDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n} of {total}'**
+  String rDayOf(int n, int total);
+
+  /// No description provided for @rOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan has ended. May Allah accept it from you.'**
+  String get rOver;
+
+  /// No description provided for @rFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {a} to {b}'**
+  String rFrom(String a, String b);
+
+  /// No description provided for @rAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'First day'**
+  String get rAdjust;
+
+  /// No description provided for @rAdjustHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated. Move it if your country announces another day.'**
+  String get rAdjustHint;
+
+  /// No description provided for @rEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'One day earlier'**
+  String get rEarlier;
+
+  /// No description provided for @rLater.
+  ///
+  /// In en, this message translates to:
+  /// **'One day later'**
+  String get rLater;
+
+  /// No description provided for @rLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String rLength(int n);
+
+  /// No description provided for @rKhatmah.
+  ///
+  /// In en, this message translates to:
+  /// **'Khatmah'**
+  String get rKhatmah;
+
+  /// No description provided for @rKhatmahGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'How many times would you like to complete the Quran?'**
+  String get rKhatmahGoal;
+
+  /// No description provided for @rPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pages a day, about {k} after each prayer'**
+  String rPerDay(int n, int k);
+
+  /// No description provided for @rToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {n, plural, =1{1 page} other{{n} pages}}'**
+  String rToday(int n);
+
+  /// No description provided for @rReadToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Read today'**
+  String get rReadToday;
+
+  /// No description provided for @rFromPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue from page {p}'**
+  String rFromPage(int p);
+
+  /// No description provided for @rAllToday.
+  ///
+  /// In en, this message translates to:
+  /// **'I read today\'s pages'**
+  String get rAllToday;
+
+  /// No description provided for @rProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} pages'**
+  String rProgress(int n, int total);
+
+  /// No description provided for @rFollows.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily amount follows what you really read, so you can always go on from where you are.'**
+  String get rFollows;
+
+  /// No description provided for @rKhatmahDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You completed your khatmah. May Allah accept it.'**
+  String get rKhatmahDone;
+
+  /// No description provided for @rTaraweeh.
+  ///
+  /// In en, this message translates to:
+  /// **'Taraweeh'**
+  String get rTaraweeh;
+
+  /// No description provided for @rTaraweehHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a night to write how many rak\'ahs you prayed.'**
+  String get rTaraweehHint;
+
+  /// No description provided for @rNights.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No night written yet} =1{1 night} other{{n} nights}}'**
+  String rNights(int n);
+
+  /// No description provided for @rNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night {n}'**
+  String rNight(int n);
+
+  /// No description provided for @rRakaat.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 rak\'ah} other{{n} rak\'ahs}}'**
+  String rRakaat(int n);
+
+  /// No description provided for @rClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank'**
+  String get rClear;
+
+  /// No description provided for @rFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting'**
+  String get rFasting;
+
+  /// No description provided for @rFastingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day: fasted, then to make up later, then blank.'**
+  String get rFastingHint;
+
+  /// No description provided for @rFasted.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasted'**
+  String get rFasted;
+
+  /// No description provided for @rMakeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'To make up'**
+  String get rMakeUp;
+
+  /// No description provided for @rBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Not written'**
+  String get rBlank;
+
+  /// No description provided for @rFastedN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No day written yet} =1{1 day fasted} other{{n} days fasted}}'**
+  String rFastedN(int n);
+
+  /// No description provided for @rMakeUpLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{All made up} =1{1 day to make up} other{{n} days to make up}}'**
+  String rMakeUpLeft(int n);
+
+  /// No description provided for @rMadeUpOne.
+  ///
+  /// In en, this message translates to:
+  /// **'I made up a day'**
+  String get rMadeUpOne;
+
+  /// No description provided for @rMadeUpUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take one back'**
+  String get rMadeUpUndo;
+
+  /// No description provided for @recTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record and compare'**
+  String get recTitle;
+
+  /// No description provided for @recHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear your recitation next to the reciter\'s'**
+  String get recHint;
+
+  /// No description provided for @recShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get recShort;
+
+  /// No description provided for @recFromVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'From verse'**
+  String get recFromVerse;
+
+  /// No description provided for @recToVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'To verse'**
+  String get recToVerse;
+
+  /// No description provided for @recHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the text, to recite from memory'**
+  String get recHide;
+
+  /// No description provided for @recReciter.
+  ///
+  /// In en, this message translates to:
+  /// **'The reciter'**
+  String get recReciter;
+
+  /// No description provided for @recMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My recitation'**
+  String get recMine;
+
+  /// No description provided for @recStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Record my recitation'**
+  String get recStart;
+
+  /// No description provided for @recStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get recStop;
+
+  /// No description provided for @recCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare: the reciter, then me'**
+  String get recCompare;
+
+  /// No description provided for @recDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone isn\'t allowed. Allow it for As Tarteel in your phone or browser settings.'**
+  String get recDenied;
+
+  /// No description provided for @recFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording didn\'t start. Please try again.'**
+  String get recFailed;
+
+  /// No description provided for @recPlayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This audio can\'t be played now. The reciters need internet.'**
+  String get recPlayFailed;
+
+  /// No description provided for @recSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'My recordings'**
+  String get recSaved;
+
+  /// No description provided for @recOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this device only. Nobody else can hear them.'**
+  String get recOnPhone;
+
+  /// No description provided for @recOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept until you close or reload this site. In the Android app they stay on your phone.'**
+  String get recOnWeb;
+
+  /// No description provided for @recNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No recording on this page yet.'**
+  String get recNone;
+
+  /// No description provided for @recSurahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'In this riwayah the reciter\'s audio is the whole surah: move the slider to your verses.'**
+  String get recSurahNote;
+
+  /// No description provided for @recPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get recPlay;
+
+  /// No description provided for @recVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses {a}–{b}'**
+  String recVerses(int a, int b);
+
+  /// No description provided for @recVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse {a}'**
+  String recVerse(int a);
+
+  /// No description provided for @recDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recording?'**
+  String get recDelete;
+
+  /// No description provided for @jTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My year with the Quran'**
+  String get jTitle;
+
+  /// No description provided for @jHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you recited, reviewed or memorized'**
+  String get jHint;
+
+  /// No description provided for @jDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{day with the Quran} other{days with the Quran}}'**
+  String jDays(int n);
+
+  /// No description provided for @jPages.
+  ///
+  /// In en, this message translates to:
+  /// **'pages memorized'**
+  String get jPages;
+
+  /// No description provided for @jReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'days of review'**
+  String get jReviews;
+
+  /// No description provided for @jLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'The more a day held (reading, review, memorizing), the stronger its blue.'**
+  String get jLegend;
+
+  /// No description provided for @jRest.
+  ///
+  /// In en, this message translates to:
+  /// **'A light day is just a day. The next page is always open.'**
+  String get jRest;
+
+  /// No description provided for @jPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Year before'**
+  String get jPrev;
+
+  /// No description provided for @jNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Year after'**
+  String get jNext;
+
+  /// No description provided for @jEmptyMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written this month.'**
+  String get jEmptyMonth;
+
+  /// No description provided for @jMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized: {pages}'**
+  String jMemorized(String pages);
+
+  /// No description provided for @jReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get jReviewed;
+
+  /// No description provided for @jRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran reading'**
+  String get jRead;
+
+  /// No description provided for @jLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this year. Check your internet and try again.'**
+  String get jLoadFailed;
+
+  /// No description provided for @help11Title.
+  ///
+  /// In en, this message translates to:
+  /// **'11. Similar verses, recording, Ramadan and your year'**
+  String get help11Title;
+
+  /// No description provided for @help11Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On the home page, under Go further: compare similar verses and test yourself (a group you mix up comes back the next day), record your recitation and hear it next to the reciter\'s, and see your year with the Quran. Similar verses and Record are also under each Mushaf page. The Ramadan card in the Worship tab holds your khatmah plan, taraweeh and fasting. A day you leave blank is never counted against you.'**
+  String get help11Body;
+
   /// No description provided for @beta.
   ///
   /// In en, this message translates to:

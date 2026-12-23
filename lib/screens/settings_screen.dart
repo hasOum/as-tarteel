@@ -8,6 +8,7 @@ import '../data/quran.dart';
 import '../services/notifications.dart';
 import '../services/reminder_sync.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../services/recordings.dart';
 import '../state/app_state.dart';
 import '../services/home_widget_sync.dart';
 import '../state/prefs.dart';
@@ -95,6 +96,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       await s.repo.deleteAll();
       await FirebaseAuth.instance.currentUser?.delete();
+      await Recordings.deleteAll();
       nav.popUntil((r) => r.isFirst);
     } on FirebaseAuthException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.code == 'requires-recent-login' ? t.reauthNeeded : t.errorGeneric)));

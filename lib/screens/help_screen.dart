@@ -22,6 +22,7 @@ class HelpScreen extends StatelessWidget {
       (Icons.notifications_outlined, t.help8Title, t.help8Body),
       (Icons.mosque, t.help9Title, t.help9Body),
       (Icons.tune, t.help10Title, t.help10Body),
+      (Icons.compare_outlined, t.help11Title, t.help11Body),
     ];
     return Scaffold(
       appBar: AppBar(flexibleSpace: const GradientBar(), title: Text(t.howItWorks)),
