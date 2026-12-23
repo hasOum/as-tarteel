@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../state/prefs.dart';
+import '../theme.dart';
 
 /// EN | ع toggle.
 class LanguageSwitch extends StatelessWidget {
@@ -21,7 +22,7 @@ class LanguageSwitch extends StatelessWidget {
       showSelectedIcon: false,
       style: SegmentedButton.styleFrom(
         foregroundColor: fg,
-        selectedForegroundColor: onDark ? const Color(0xFF0F4D3A) : Colors.white,
+        selectedForegroundColor: onDark ? AppColors.deep : Colors.white,
         selectedBackgroundColor: onDark ? Colors.white : Theme.of(context).colorScheme.primary,
         side: BorderSide(color: fg.withValues(alpha: .6)),
         visualDensity: VisualDensity.compact,

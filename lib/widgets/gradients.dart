@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
-/// The deep green card at the top of a page, with the app's green gradient.
+/// The deep blue card at the top of a page, with the app's blue gradient.
 class GradientCard extends StatelessWidget {
   const GradientCard({super.key, required this.child});
   final Widget child;
@@ -19,7 +19,7 @@ class GradientCard extends StatelessWidget {
       );
 }
 
-/// The green gradient behind an app bar: `AppBar(flexibleSpace: const GradientBar())`.
+/// The blue gradient behind an app bar: `AppBar(flexibleSpace: const GradientBar())`.
 class GradientBar extends StatelessWidget {
   const GradientBar({super.key});
 
@@ -42,7 +42,7 @@ class GradientBody extends StatelessWidget {
       );
 }
 
-/// A round green badge with a gold icon or number.
+/// A round blue badge with a gold icon or number.
 class GradientBadge extends StatelessWidget {
   const GradientBadge({super.key, required this.child, this.radius = 20});
   final Widget child;

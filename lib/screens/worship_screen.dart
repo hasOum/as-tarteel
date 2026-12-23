@@ -331,7 +331,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
           ),
         if (g == WorshipGroup.custom) ...[
           IconButton.filled(
-            style: IconButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: const Color(0xFF14231D)),
+            style: IconButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: const Color(0xFF141C2B)),
             tooltip: t.wAddOwn,
             onPressed: () => _addOwn(s),
             icon: const Icon(Icons.add),
@@ -521,11 +521,11 @@ class _PrayerTile extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Material(
-        color: value ? AppColors.green : (dark ? const Color(0xFF13221C) : Colors.white),
+        color: value ? AppColors.green : (dark ? const Color(0xFF131D2E) : Colors.white),
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: value ? AppColors.green : (dark ? const Color(0xFF24362E) : const Color(0xFFDDE7E1))),
+          side: BorderSide(color: value ? AppColors.green : (dark ? const Color(0xFF24334B) : const Color(0xFFDCE4EF))),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
