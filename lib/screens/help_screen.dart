@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../theme.dart';
 import '../widgets/gradients.dart';
 
 /// "How the app works": the whole app explained in plain words.
@@ -28,7 +29,7 @@ class HelpScreen extends StatelessWidget {
         GradientCard(
           child: Padding(
             padding: const EdgeInsets.all(18),
-            child: Text(t.helpIntro, style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.6)),
+            child: Text(t.helpIntro, style: const TextStyle(color: AppColors.onBlue, fontSize: 16, height: 1.6)),
           ),
         ),
         for (final (icon, title, body) in sections)

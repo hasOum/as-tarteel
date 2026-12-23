@@ -68,18 +68,18 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(riwayahName(t, plan.riwayah), style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700)),
+                Text(riwayahName(t, plan.riwayah), style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text(s.begun ? t.progressDays(doneCount, past.length) : t.notBegun,
-                    style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
+                    style: const TextStyle(color: AppColors.onBlue, fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
                 GradientProgress(value: sched.days.isEmpty ? 0 : doneCount / sched.days.length),
                 const SizedBox(height: 8),
                 Text('${t.startDate}: ${intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(plan.start)}',
-                    style: const TextStyle(color: Colors.white70)),
+                    style: const TextStyle(color: AppColors.onBlueMuted)),
                 if (missed > 0) ...[
                   const SizedBox(height: 10),
-                  Text(t.missedDays(missed), style: const TextStyle(color: Color(0xFFFFCDC6), fontWeight: FontWeight.w700)),
+                  Text(t.missedDays(missed), style: const TextStyle(color: Color(0xFF5E0B16), fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   FilledButton.icon(
                     style: goldButtonStyle(),

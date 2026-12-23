@@ -187,18 +187,18 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
                     children: [
                       Text(
                         _back == 0 ? '${t.today} · ${intl.DateFormat.EEEE(lang).format(date)}' : intl.DateFormat.EEEE(lang).format(date),
-                        style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700),
+                        style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         intl.DateFormat.yMMMMd(lang).format(date),
-                        style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
+                        style: const TextStyle(color: AppColors.onBlue, fontSize: 20, fontWeight: FontWeight.w700),
                       ),
                       Row(
                         children: [
-                          const Icon(Icons.calendar_month_outlined, size: 15, color: Colors.white70),
+                          const Icon(Icons.calendar_month_outlined, size: 15, color: AppColors.onBlueMuted),
                           const SizedBox(width: 4),
-                          Text(hijriText(t, date), style: const TextStyle(color: Colors.white70)),
+                          Text(hijriText(t, date), style: const TextStyle(color: AppColors.onBlueMuted)),
                         ],
                       ),
                     ],
@@ -210,12 +210,12 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
                   stroke: 6,
                   child: Text(
                     score == null ? '–' : pct(score),
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15),
+                    style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700, fontSize: 15),
                   ),
                 ),
               ],
             ),
-            const Divider(color: Colors.white24, height: 22),
+            const Divider(color: AppColors.onBlueLine, height: 22),
             Row(
               children: [
                 _weekArrow(Icons.chevron_left, t.wPrevWeek, _back + 7 <= 89 ? () => setState(() => _back += 7) : null),
@@ -234,8 +234,8 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
     child: IconButton(
       padding: EdgeInsets.zero,
       tooltip: tip,
-      color: Colors.white,
-      disabledColor: Colors.white24,
+      color: AppColors.onBlue,
+      disabledColor: AppColors.onBlueLine,
       onPressed: onTap,
       icon: Icon(icon),
     ),
@@ -249,7 +249,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
     final log = s.worshipLog(key);
     final score = log.done.isEmpty ? null : s.worship.score(d, log);
     final fast = Worship.fastDay(d) != null;
-    final c = future ? Colors.white38 : (sel ? AppColors.goldLight : Colors.white);
+    final c = future ? AppColors.onBlueFaint : (sel ? AppColors.onBlue : AppColors.onBlueMuted);
     return InkResponse(
       onTap: future ? null : () => setState(() => _back = daysBetween(d, today)),
       child: Column(
@@ -269,20 +269,20 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
               alignment: Alignment.center,
               children: [
                 excused
-                    ? const Icon(Icons.nightlight_round, color: Colors.white54, size: 20)
+                    ? const Icon(Icons.nightlight_round, color: AppColors.onBlueFaint, size: 20)
                     : ScoreRing(
                         value: score ?? 0,
                         size: 24,
                         stroke: 3,
                         color: (score ?? 0) >= 1 ? AppColors.green : AppColors.gold,
-                        track: Colors.white24,
-                        child: (score ?? 0) >= 1 ? const Icon(Icons.check, size: 13, color: Colors.white) : null,
+                        track: AppColors.onBlueTrack,
+                        child: (score ?? 0) >= 1 ? const Icon(Icons.check, size: 13, color: AppColors.onBlue) : null,
                       ),
                 if (fast)
                   PositionedDirectional(
                     top: -4,
                     end: -2,
-                    child: Icon(Icons.brightness_3, size: 11, color: future ? Colors.white38 : AppColors.goldLight),
+                    child: Icon(Icons.brightness_3, size: 11, color: future ? AppColors.onBlueFaint : AppColors.onBlue),
                   ),
               ],
             ),
@@ -296,7 +296,7 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
           Container(
             height: 3,
             width: 18,
-            decoration: BoxDecoration(color: sel ? AppColors.goldLight : Colors.transparent, borderRadius: BorderRadius.circular(2)),
+            decoration: BoxDecoration(color: sel ? AppColors.onBlue : Colors.transparent, borderRadius: BorderRadius.circular(2)),
           ),
         ],
       ),
@@ -521,11 +521,11 @@ class _PrayerTile extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Material(
-        color: value ? AppColors.green : (dark ? const Color(0xFF131D2E) : Colors.white),
+        color: value ? AppColors.green : (dark ? const Color(0xFF161C31) : Colors.white),
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: value ? AppColors.green : (dark ? const Color(0xFF24334B) : const Color(0xFFDCE4EF))),
+          side: BorderSide(color: value ? AppColors.green : (dark ? const Color(0xFF2A3352) : const Color(0xFFDFE4F5))),
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),

@@ -134,7 +134,7 @@ class PrayerTimesRow extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final names = prayerNames(t);
     final next = times.next(now)?.key;
-    final fg = onDark ? Colors.white : Theme.of(context).colorScheme.onSurface;
+    final fg = onDark ? AppColors.onBlue : Theme.of(context).colorScheme.onSurface;
     return Row(children: [
       for (final e in times.prayers.entries)
         Expanded(
