@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart' show HapticFeedback;
+import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -7,6 +8,8 @@ import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/dictation_field.dart';
+import 'history_screen.dart';
 import 'home_shell.dart';
 
 enum _Filter { plan, all, review, fresh, yellow, red, none }
@@ -22,7 +25,7 @@ class _PagesScreenState extends State<PagesScreen> {
   bool _selecting = false;
   final _selected = <int>{};
   int? _anchor; // the last page tapped: holding another page selects everything between the two
-  final _undo = <Map<String, (PageColor, DateTime?)>>[]; // the colours before each change, latest last
+  final _undo = <Map<String, PageState>>[]; // the colours before each change, latest last
 
   void _color(Iterable<int> pages, PageColor c) {
     if (pages.isEmpty) return;
@@ -35,7 +38,7 @@ class _PagesScreenState extends State<PagesScreen> {
       if (_undo.length > 50) _undo.removeAt(0);
       _stopSelecting();
     });
-    _say('$what: ${_colorName(t, c)}', undo: true);
+    _say('$what: ${pageColorName(t, c)}', undo: true);
   }
 
   void _undoLast() {
@@ -176,6 +179,7 @@ class _PagesScreenState extends State<PagesScreen> {
                     label: Text(_selecting ? t.cancel : t.selectPages),
                   ),
                   TextButton.icon(onPressed: _undo.isEmpty ? null : _undoLast, icon: const Icon(Icons.undo), label: Text(t.undo)),
+                  TextButton.icon(onPressed: () => HistoryScreen.open(context), icon: const Icon(Icons.history), label: Text(t.reviewHistory)),
                 ]),
               ]),
             ),
@@ -267,7 +271,7 @@ class _PagesScreenState extends State<PagesScreen> {
                   child: FilledButton(
                     style: filledStyle(AppColors.of(c, theme.brightness), foreground: AppColors.onColor(c, theme.brightness)),
                     onPressed: none ? null : () => _color({..._selected}, c),
-                    child: Text(_colorName(t, c)),
+                    child: Text(pageColorName(t, c)),
                   ),
                 ),
               ),
@@ -277,13 +281,6 @@ class _PagesScreenState extends State<PagesScreen> {
     );
   }
 }
-
-String _colorName(AppLocalizations t, PageColor c) => switch (c) {
-      PageColor.green => t.green,
-      PageColor.yellow => t.yellow,
-      PageColor.red => t.red,
-      PageColor.none => t.noColor,
-    };
 
 /// One page. Swiped right it turns green and left red (the same sides in Arabic); held, yellow.
 class _Tile extends StatefulWidget {
@@ -451,7 +448,8 @@ class _PageSheetState extends State<_PageSheet> {
             ),
           ),
         );
-    return Padding(
+    final history = s.history(page: widget.page);
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(18, 0, 18, MediaQuery.viewInsetsOf(context).bottom + 18),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(t.pageN(widget.page), style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
@@ -474,25 +472,44 @@ class _PageSheetState extends State<_PageSheet> {
           subtitle: Text(t.markDoneSub),
           controlAffinity: ListTileControlAffinity.leading,
         ),
-        TextField(
-          controller: _note,
-          minLines: 2,
-          maxLines: 5,
-          decoration: InputDecoration(labelText: t.mistakes, hintText: t.mistakesHint),
-        ),
+        DictationField(controller: _note, label: t.mistakes, hint: t.mistakesHint),
+        if (history.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Row(children: [
+            Expanded(child: Text(t.reviewHistory, style: const TextStyle(fontWeight: FontWeight.w700))),
+            if (history.length > 3)
+              TextButton(onPressed: () => HistoryScreen.open(context, page: widget.page), child: Text('${t.filterAll} ›')),
+          ]),
+          for (final d in history.take(3))
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(
+                  width: 92,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(intl.DateFormat.MMMd(ar ? 'ar' : 'en').format(d.date), style: TextStyle(color: Theme.of(context).hintColor)),
+                  ),
+                ),
+                Expanded(child: HistoryLines(d, showPages: false)),
+              ]),
+            ),
+        ],
         const SizedBox(height: 14),
-        Row(children: [
-          TextButton(onPressed: () => setState(() => _c = PageColor.none), child: Text(t.clearColor)),
-          const Spacer(),
-          TextButton.icon(
-            onPressed: () {
-              Navigator.pop(context);
-              HomeShell.openMushaf(widget.parent, widget.page);
-            },
-            icon: const Icon(Icons.menu_book_outlined),
-            label: Text(t.openInMushaf),
-          ),
-        ]),
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(alignment: WrapAlignment.spaceBetween, children: [
+            TextButton(onPressed: () => setState(() => _c = PageColor.none), child: Text(t.clearColor)),
+            TextButton.icon(
+              onPressed: () {
+                Navigator.pop(context);
+                HomeShell.openMushaf(widget.parent, widget.page);
+              },
+              icon: const Icon(Icons.menu_book_outlined),
+              label: Text(t.openInMushaf),
+            ),
+          ]),
+        ),
         const SizedBox(height: 6),
         SizedBox(width: double.infinity, child: FilledButton(onPressed: _save, child: Text(t.save))),
       ]),

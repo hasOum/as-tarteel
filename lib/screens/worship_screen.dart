@@ -12,6 +12,7 @@ import '../widgets/common.dart';
 import '../widgets/gradients.dart';
 import '../widgets/more_cards.dart';
 import '../widgets/worship_common.dart';
+import 'dua_screen.dart';
 import 'worship_choose_screen.dart';
 import 'worship_stats_screen.dart';
 
@@ -142,6 +143,16 @@ class _WorshipTrackingState extends State<WorshipTracking> with AutomaticKeepAli
             ),
           ),
 
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            leading: const Icon(Icons.edit_note, color: AppColors.gold),
+            title: Text(t.duaJournal, style: const TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(t.duaJournalSub),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => DuaScreen.open(context),
+          ),
+        ),
         for (final g in WorshipGroup.values)
           if (g == WorshipGroup.custom || groups[g] != null) ...[
             _groupHeader(context, t, s, g, groups[g] ?? const [], log, date, excused),

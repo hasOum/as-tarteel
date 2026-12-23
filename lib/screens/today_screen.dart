@@ -11,6 +11,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/gradients.dart';
+import '../widgets/home_cards.dart';
 import '../logic/weekly.dart';
 import '../state/prefs.dart';
 import '../widgets/prayer_prefs.dart';
@@ -44,6 +45,131 @@ class _TodayScreenState extends State<TodayScreen> {
     final status = day.status(log, s.now);
     final before = day.index < 0;
     final prefs = context.watch<Prefs>();
+
+    final cards = <HomeCard, Widget>{
+      if (day.newPages.isNotEmpty)
+        HomeCard.newPages: Builder(builder: (_) {
+          final active = day.newPages.contains(_newActive) ? _newActive! : day.newPages.first;
+          return Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(
+                    [
+                      t.newToday,
+                      if (day.half > 0) day.half == 1 ? t.firstHalf : t.secondHalf,
+                      methodName(t, s.pageCount(s.todayKey, active).method),
+                    ].where((e) => e.isNotEmpty).join(' · '),
+                    style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                if (day.half == 2) Text(t.secondHalfHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
+                const SizedBox(height: 8),
+                Wrap(spacing: 8, runSpacing: 6, children: [
+                  for (final p in day.newPages)
+                    ChoiceChip(
+                      avatar: (log.items[p]?.complete ?? false) ? const Icon(Icons.check, size: 16) : null,
+                      label: Text(t.pageN(p)),
+                      selected: p == active,
+                      onSelected: (_) => setState(() => _newActive = p),
+                    ),
+                ]),
+                const SizedBox(height: 6),
+                InkWell(
+                  onTap: () => HomeShell.openMushaf(context, active),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Text(
+                      '${Quran.pageLabel(s.riwayah, active, arabic: ar)} · ${t.juzN(Quran.juzOfPage(s.riwayah, active))} ›',
+                      style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                PageCounter(dayKey: s.todayKey, page: active),
+              ]),
+            ),
+          );
+        }),
+      if (day.kind == DayKind.weekly || day.minor.isNotEmpty || day.major.isNotEmpty)
+        HomeCard.reviews: Card(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Column(children: [
+              if (day.kind == DayKind.weekly)
+                TaskTile(
+                  title: t.weeklyTask,
+                  subtitle: rangeText(t, day.weekPages),
+                  value: log.weekly,
+                  onChanged: (v) => s.setLog(s.todayKey, log.copyWith(weekly: v)),
+                ),
+              if (day.minor.isNotEmpty)
+                TaskTile(
+                  title: t.minorReview,
+                  subtitle: '${rangeText(t, day.minor)}\n${t.minorHint}',
+                  value: log.minor,
+                  onChanged: (v) => s.setLog(s.todayKey, log.copyWith(minor: v)),
+                ),
+              if (day.major.isNotEmpty)
+                TaskTile(
+                  title: t.majorReview,
+                  subtitle: '${rangeText(t, day.major)}\n${t.majorHint}',
+                  value: log.major,
+                  onChanged: (v) => s.setLog(s.todayKey, log.copyWith(major: v)),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.menu_book_outlined),
+                    onPressed: () => HomeShell.openMushaf(context, day.major.first),
+                  ),
+                ),
+            ]),
+          ),
+        ),
+      if (!before && prefs.suggestCount > 0) HomeCard.suggested: _suggestions(context, t, s, prefs.suggestCount, ar),
+      HomeCard.worship: _worship(context, t, s, prefs),
+      HomeCard.streak: _streak(context, t, s, ar),
+      HomeCard.week: _week(context, t, s),
+      if (showRamadanSoon(s)) HomeCard.ramadan: const RamadanCard(),
+      HomeCard.more: const MoreCard(),
+      HomeCard.myReview: _box(
+        context,
+        icon: Icons.autorenew,
+        title: t.myReview,
+        lines: [
+          s.plan!.reviewPages.isEmpty
+              ? t.noReviewYet
+              : describePortion(t, s.riwayah, s.plan!.reviewUnit, s.plan!.reviewPages, arabic: ar),
+          if (s.plan!.reviewPages.isNotEmpty)
+            t.reviewCycle(s.plan!.reviewPerDay, (s.plan!.reviewPages.length + s.plan!.reviewPerDay - 1) ~/ s.plan!.reviewPerDay),
+        ],
+        button: t.editReview,
+        mode: SetupMode.review,
+      ),
+      HomeCard.myHifz: _box(
+        context,
+        icon: Icons.add_task,
+        title: t.myHifz,
+        lines: [
+          s.plan!.newPages.isEmpty
+              ? t.noHifzYet
+              : describePortion(t, s.riwayah, s.plan!.newUnit, s.plan!.newPages, arabic: ar),
+          if (s.plan!.newPages.isNotEmpty) s.plan!.halfPage
+                ? t.hifzInfoHalf(s.plan!.newPages.length, s.plan!.weekdays.length)
+                : t.hifzInfo(s.plan!.newPages.length, s.plan!.newPerDay, s.plan!.weekdays.length),
+          if (s.plan!.newPages.isNotEmpty)
+            t.finishDate(intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(s.schedule!.lastNewDay)),
+        ],
+        button: t.editHifz,
+        mode: SetupMode.hifz,
+      ),
+      HomeCard.planWords: PlanWordsCard(
+        plan: s.plan!,
+        schedule: s.schedule!,
+        footer: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(foregroundColor: AppColors.onBlue, side: const BorderSide(color: AppColors.onBlueFaint)),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HelpScreen())),
+          icon: const Icon(Icons.help_outline),
+          label: Text(t.howItWorks),
+        ),
+      ),
+    };
 
     return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
       // ---------- header ----------
@@ -124,139 +250,8 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
         ),
 
-      // ---------- new pages ----------
-      if (day.newPages.isNotEmpty)
-        Builder(builder: (_) {
-          final active = day.newPages.contains(_newActive) ? _newActive! : day.newPages.first;
-          return Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(
-                    [
-                      t.newToday,
-                      if (day.half > 0) day.half == 1 ? t.firstHalf : t.secondHalf,
-                      methodName(t, s.pageCount(s.todayKey, active).method),
-                    ].where((e) => e.isNotEmpty).join(' · '),
-                    style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                if (day.half == 2) Text(t.secondHalfHint, style: TextStyle(color: theme.hintColor, fontSize: 13)),
-                const SizedBox(height: 8),
-                Wrap(spacing: 8, runSpacing: 6, children: [
-                  for (final p in day.newPages)
-                    ChoiceChip(
-                      avatar: (log.items[p]?.complete ?? false) ? const Icon(Icons.check, size: 16) : null,
-                      label: Text(t.pageN(p)),
-                      selected: p == active,
-                      onSelected: (_) => setState(() => _newActive = p),
-                    ),
-                ]),
-                const SizedBox(height: 6),
-                InkWell(
-                  onTap: () => HomeShell.openMushaf(context, active),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Text(
-                      '${Quran.pageLabel(s.riwayah, active, arabic: ar)} · ${t.juzN(Quran.juzOfPage(s.riwayah, active))} ›',
-                      style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                PageCounter(dayKey: s.todayKey, page: active),
-              ]),
-            ),
-          );
-        }),
-
-      // ---------- reviews ----------
-      if (day.kind == DayKind.weekly || day.minor.isNotEmpty || day.major.isNotEmpty)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Column(children: [
-              if (day.kind == DayKind.weekly)
-                TaskTile(
-                  title: t.weeklyTask,
-                  subtitle: rangeText(t, day.weekPages),
-                  value: log.weekly,
-                  onChanged: (v) => s.setLog(s.todayKey, log.copyWith(weekly: v)),
-                ),
-              if (day.minor.isNotEmpty)
-                TaskTile(
-                  title: t.minorReview,
-                  subtitle: '${rangeText(t, day.minor)}\n${t.minorHint}',
-                  value: log.minor,
-                  onChanged: (v) => s.setLog(s.todayKey, log.copyWith(minor: v)),
-                ),
-              if (day.major.isNotEmpty)
-                TaskTile(
-                  title: t.majorReview,
-                  subtitle: '${rangeText(t, day.major)}\n${t.majorHint}',
-                  value: log.major,
-                  onChanged: (v) => s.setLog(s.todayKey, log.copyWith(major: v)),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.menu_book_outlined),
-                    onPressed: () => HomeShell.openMushaf(context, day.major.first),
-                  ),
-                ),
-            ]),
-          ),
-        ),
-
-      // ---------- suggested review (chosen by strength) ----------
-      if (!before && prefs.suggestCount > 0) _suggestions(context, t, s, prefs.suggestCount, ar),
-
-      // ---------- worship and prayer times ----------
-      _worship(context, t, s, prefs),
-
-      // ---------- streak ----------
-      _streak(context, t, s, ar),
-      _week(context, t, s),
-      if (showRamadanSoon(s)) const RamadanCard(),
-      const MoreCard(),
-
-      // ---------- my muraja'ah and my hifz ----------
-      _box(
-        context,
-        icon: Icons.autorenew,
-        title: t.myReview,
-        lines: [
-          s.plan!.reviewPages.isEmpty
-              ? t.noReviewYet
-              : describePortion(t, s.riwayah, s.plan!.reviewUnit, s.plan!.reviewPages, arabic: ar),
-          if (s.plan!.reviewPages.isNotEmpty)
-            t.reviewCycle(s.plan!.reviewPerDay, (s.plan!.reviewPages.length + s.plan!.reviewPerDay - 1) ~/ s.plan!.reviewPerDay),
-        ],
-        button: t.editReview,
-        mode: SetupMode.review,
-      ),
-      _box(
-        context,
-        icon: Icons.add_task,
-        title: t.myHifz,
-        lines: [
-          s.plan!.newPages.isEmpty
-              ? t.noHifzYet
-              : describePortion(t, s.riwayah, s.plan!.newUnit, s.plan!.newPages, arabic: ar),
-          if (s.plan!.newPages.isNotEmpty) s.plan!.halfPage
-                ? t.hifzInfoHalf(s.plan!.newPages.length, s.plan!.weekdays.length)
-                : t.hifzInfo(s.plan!.newPages.length, s.plan!.newPerDay, s.plan!.weekdays.length),
-          if (s.plan!.newPages.isNotEmpty)
-            t.finishDate(intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(s.schedule!.lastNewDay)),
-        ],
-        button: t.editHifz,
-        mode: SetupMode.hifz,
-      ),
-      PlanWordsCard(
-        plan: s.plan!,
-        schedule: s.schedule!,
-        footer: OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(foregroundColor: AppColors.onBlue, side: const BorderSide(color: AppColors.onBlueFaint)),
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HelpScreen())),
-          icon: const Icon(Icons.help_outline),
-          label: Text(t.howItWorks),
-        ),
-      ),
+      // ---------- the other cards, pinned ones first ----------
+      for (final c in orderCards(prefs.pinnedCards)) ?cards[c],
     ]);
   }
 

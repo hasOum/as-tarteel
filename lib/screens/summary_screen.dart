@@ -11,6 +11,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/gradients.dart';
+import 'share_week_screen.dart';
 
 /// The weekly summary: pages memorized, pages reviewed and worship in the plan's current week (weeks count from
 /// the user's day one), compared with the same days of the week before, and the streaks.
@@ -49,7 +50,15 @@ class SummaryScreen extends StatelessWidget {
         );
 
     return Scaffold(
-      appBar: AppBar(flexibleSpace: const GradientBar(), title: Text(t.weeklySummary)),
+      appBar: AppBar(flexibleSpace: const GradientBar(), title: Text(t.weeklySummary), actions: [
+        IconButton(
+          tooltip: t.shareWeek,
+          icon: const Icon(Icons.ios_share),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => ChangeNotifierProvider.value(value: s, child: const ShareWeekScreen()),
+          )),
+        ),
+      ]),
       body: GradientBody(child: ListView(padding: const EdgeInsets.all(16), children: [
         GradientCard(
           child: Padding(

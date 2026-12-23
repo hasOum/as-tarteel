@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import '../data/quran.dart';
 import '../logic/schedule.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../models/journal.dart';
 import '../models/models.dart';
 import '../models/worship.dart';
 import '../screens/home_shell.dart';
@@ -74,6 +75,16 @@ class MemoryRepo implements DataRepo {
   Future<void> saveWorship(WorshipSettings w) async => _user = {...?_user, 'worship': w.toMap()};
   @override
   Future<void> saveWorshipDay(String key, WorshipLog d) async => _worship[key] = d;
+  final savedBookmarks = <String, Bookmark>{};
+  final savedDuas = <String, Dua>{};
+  @override
+  Stream<Map<String, Bookmark>> bookmarks() => Stream.value({...savedBookmarks});
+  @override
+  Future<void> saveBookmark(String id, Bookmark? b) async => b == null ? savedBookmarks.remove(id) : savedBookmarks[id] = b;
+  @override
+  Stream<Map<String, Dua>> duas() => Stream.value({...savedDuas});
+  @override
+  Future<void> saveDua(String id, Dua? d) async => d == null ? savedDuas.remove(id) : savedDuas[id] = d;
 
   final Map<String, Map<String, dynamic>> extraDocs = {};
   @override
@@ -157,12 +168,23 @@ void main() {
         }),
     dateKey(now): const WorshipLog({'fajr', 'dhuhr', 'adhkarMorning', 'sunnahFajr'}),
   };
-  final state = AppState(
-    uid: 'preview',
-    name: 'Yassmine',
-    email: 'preview@example.com',
-    repo: _PreviewRepo(plan: onboarding ? null : plan, pages: pages, days: notBegun ? {} : days, worship: worship),
-  );
+  final repo = _PreviewRepo(plan: onboarding ? null : plan, pages: pages, days: notBegun ? {} : days, worship: worship);
+  if (!notBegun) {
+    // Colours given on several days, bookmarks and duas.
+    for (final (p, ago, c) in [(590, 6, PageColor.red), (590, 2, PageColor.yellow), (591, 2, PageColor.yellow), (596, 4, PageColor.red)]) {
+      pages[p] = pages[p]!.colored(c, addDays(now, -ago));
+    }
+    for (final b in [
+      Bookmark(riwayah: riwayah, page: 582, at: now),
+      Bookmark(riwayah: riwayah, page: 577, surah: 75, ayah: 5, at: now),
+    ]) {
+      repo.savedBookmarks[b.id] = b;
+    }
+    for (final (i, text) in ['اللهم اجعل القرآن ربيع قلبي', 'O Allah, bless my parents and keep them in good health.'].indexed) {
+      repo.savedDuas['$i'] = Dua(id: '$i', text: text, at: addDays(now, -i * 5), answeredAt: i == 1 ? now : null);
+    }
+  }
+  final state = AppState(uid: 'preview', name: 'Yassmine', email: 'preview@example.com', repo: repo);
   if (query['ramadan'] == 'on') {
     final r = state.currentRamadan;
     final start = addDays(now, -9);

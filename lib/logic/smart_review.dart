@@ -1,4 +1,5 @@
 import '../models/models.dart';
+import 'history.dart';
 import 'schedule.dart';
 
 /// A page the app suggests reviewing today, and why.
@@ -31,11 +32,7 @@ Map<int, DateTime> lastReviewed(Schedule schedule, Map<String, DayLog> logs, Map
   for (final e in logs.entries) {
     final date = parseDateKey(e.key);
     final log = e.value;
-    final day = schedule.dayFor(date);
-    if (log.major) mark(day.major, date);
-    if (log.minor) mark(day.minor, date);
-    if (log.weekly) mark(day.weekPages, date);
-    if (log.test) mark(day.testPages, date);
+    reviewsOn(schedule, date, log).values.forEach((pages) => mark(pages, date));
     mark([for (final i in log.items.entries) if (i.value.ok || i.value.total > 0) i.key], date);
   }
   return seen;

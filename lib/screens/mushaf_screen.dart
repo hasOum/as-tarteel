@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/quran.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../models/journal.dart';
 import '../logic/similar.dart';
 import '../services/quran_text.dart';
 import '../state/app_state.dart';
@@ -15,6 +16,7 @@ import '../state/prefs.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/audio_report.dart';
+import '../widgets/bookmarks.dart';
 import '../widgets/more_cards.dart' show openWithState;
 import '../widgets/tajweed.dart';
 import 'record_screen.dart';
@@ -81,6 +83,11 @@ class MushafScreenState extends State<MushafScreen> {
   void jumpTo(int page) {
     if (_pager.hasClients) _pager.jumpToPage(page - 1);
     setState(() => _page = page);
+  }
+
+  Future<void> _openBookmarks() async {
+    final p = await showBookmarks(context);
+    if (p != null && mounted) jumpTo(p);
   }
 
   Reciter get _reciter {
@@ -170,6 +177,7 @@ class MushafScreenState extends State<MushafScreen> {
               tajweed: _tajweed && !bySurah,
               playingId: _playingId,
               onTapAyah: bySurah ? null : _playVerses,
+              onBookmarks: _openBookmarks,
             ),
           ),
         ),
@@ -307,21 +315,64 @@ class _PageView extends StatefulWidget {
     required this.tajweed,
     required this.playingId,
     required this.onTapAyah,
+    required this.onBookmarks,
   });
   final Riwayah riwayah;
   final int page;
   final bool tajweed;
   final int? playingId;
   final void Function(List<Ayah>, int)? onTapAyah;
+  final VoidCallback onBookmarks;
 
   @override
   State<_PageView> createState() => _PageViewState();
+}
+
+/// The touches on a verse: a tap plays it (Hafs), holding it adds or removes its bookmark.
+class _VerseTouch extends TapGestureRecognizer {
+  _VerseTouch({VoidCallback? onPlay, required VoidCallback onHold}) {
+    onTap = onPlay;
+    _hold.onLongPress = onHold;
+  }
+  final _hold = LongPressGestureRecognizer();
+
+  @override
+  void addPointer(PointerDownEvent event) {
+    super.addPointer(event);
+    _hold.addPointer(event);
+  }
+
+  @override
+  void dispose() {
+    _hold.dispose();
+    super.dispose();
+  }
 }
 
 class _PageViewState extends State<_PageView> {
   late final Future<List<Ayah>> _future = QuranText.page(widget.riwayah, widget.page);
   late final Future<List<TajweedAyah>>? _tajweedFuture = widget.tajweed ? QuranText.tajweedPage(widget.page) : null;
   final List<TapGestureRecognizer> _taps = [];
+
+  _VerseTouch _touch(List<Ayah> ayahs, int i) {
+    final a = ayahs[i];
+    final r = _VerseTouch(
+      onPlay: widget.onTapAyah == null ? null : () => widget.onTapAyah!(ayahs, i),
+      onHold: () => toggleBookmark(
+        context,
+        Bookmark(riwayah: widget.riwayah, page: widget.page, surah: a.surah, ayah: a.number, at: DateTime.now()),
+      ),
+    );
+    _taps.add(r);
+    return r;
+  }
+
+  /// Gold behind the verse being played, blue behind a bookmarked one.
+  Color? _behind(AppState s, int surah, int ayah, {required bool playing}) => playing
+      ? AppColors.gold.withValues(alpha: .25)
+      : s.isBookmarked(Bookmark.verseId(widget.riwayah, surah, ayah))
+          ? AppColors.blue.withValues(alpha: .28)
+          : null;
 
   @override
   void dispose() {
@@ -337,13 +388,28 @@ class _PageViewState extends State<_PageView> {
     final ink = theme.colorScheme.onSurface;
     final r = widget.riwayah;
     final font = QuranText.fontFamily(r);
+    final s = context.watch<AppState>();
+    final t = AppLocalizations.of(context);
+    final marked = s.isBookmarked(Bookmark.pageId(r, widget.page));
     final surahs = Quran.surahsOnPage(r, widget.page).map((s) => Quran.surahName(s, arabic: true)).join(' · ');
     return Column(children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(18, 10, 18, 4),
+        padding: const EdgeInsets.fromLTRB(6, 2, 18, 0),
         child: Row(children: [
           Expanded(child: Text(surahs, style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis)),
           Text('الجزء ${arNum(Quran.juzOfPage(r, widget.page))} · ${arNum(widget.page)}', style: TextStyle(color: theme.hintColor)),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: marked ? t.removeBookmark : t.bookmarkPage,
+            icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border, color: marked ? AppColors.gold : theme.hintColor),
+            onPressed: () => toggleBookmark(context, Bookmark(riwayah: r, page: widget.page, at: DateTime.now())),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: t.bookmarks,
+            icon: Icon(Icons.bookmarks_outlined, color: theme.hintColor),
+            onPressed: widget.onBookmarks,
+          ),
         ]),
       ),
       const Divider(height: 1),
@@ -353,7 +419,7 @@ class _PageViewState extends State<_PageView> {
           builder: (context, snap) {
             if (!snap.hasData) return const Center(child: CircularProgressIndicator());
             final ayahs = snap.data!;
-            if (_tajweedFuture != null) return _tajweedBody(ayahs, ink);
+            if (_tajweedFuture != null) return _tajweedBody(ayahs, ink, s);
             for (final x in _taps) {
               x.dispose();
             }
@@ -376,16 +442,11 @@ class _PageViewState extends State<_PageView> {
                 flush();
                 blocks.add(_SurahHeader(riwayah: r, surah: a.surah));
               }
-              TapGestureRecognizer? tap;
-              if (widget.onTapAyah != null) {
-                tap = TapGestureRecognizer()..onTap = () => widget.onTapAyah!(ayahs, i);
-                _taps.add(tap);
-              }
               final playing = widget.playingId == a.id || widget.playingId == -a.surah;
               spans.add(TextSpan(
                 text: '${a.text} ',
-                recognizer: tap,
-                style: playing ? TextStyle(backgroundColor: AppColors.gold.withValues(alpha: .25)) : null,
+                recognizer: _touch(ayahs, i),
+                style: TextStyle(backgroundColor: _behind(s, a.surah, a.number, playing: playing)),
               ));
             }
             flush();
@@ -398,7 +459,7 @@ class _PageViewState extends State<_PageView> {
 }
 
 extension on _PageViewState {
-  Widget _tajweedBody(List<Ayah> ayahs, Color ink) {
+  Widget _tajweedBody(List<Ayah> ayahs, Color ink, AppState s) {
     final b = Theme.of(context).brightness;
     return FutureBuilder<List<TajweedAyah>>(
       future: _tajweedFuture,
@@ -428,13 +489,8 @@ extension on _PageViewState {
             blocks.add(_SurahHeader(riwayah: Riwayah.hafs, surah: a.surah));
           }
           final idx = ayahs.indexWhere((x) => x.id == a.id);
-          TapGestureRecognizer? tap;
-          if (widget.onTapAyah != null && idx >= 0) {
-            tap = TapGestureRecognizer()..onTap = () => widget.onTapAyah!(ayahs, idx);
-            _taps.add(tap);
-          }
-          final playing = widget.playingId == a.id;
-          final bg = playing ? AppColors.gold.withValues(alpha: .25) : null;
+          final tap = idx < 0 ? null : _touch(ayahs, idx);
+          final bg = _behind(s, a.surah, a.number, playing: widget.playingId == a.id);
           for (final (rule, text) in a.runs) {
             spans.add(TextSpan(
               text: text,

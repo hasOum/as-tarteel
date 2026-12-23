@@ -14,6 +14,7 @@ import '../services/home_widget_sync.dart';
 import '../services/reminder_sync.dart';
 import '../theme.dart';
 import '../widgets/gradients.dart';
+import '../widgets/home_cards.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -85,6 +86,8 @@ class _HomeShellState extends State<HomeShell> {
               icon: const Icon(Icons.cloud_upload_outlined),
               onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.notSyncedYetLong))),
             ),
+          if (_tab == HomeShell.today)
+            IconButton(tooltip: t.pinCards, icon: const Icon(Icons.push_pin_outlined), onPressed: () => showPinCards(context)),
           IconButton(
             tooltip: t.howItWorks,
             icon: const Icon(Icons.help_outline),
