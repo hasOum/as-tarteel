@@ -936,6 +936,324 @@
       }
     }
   },
+  "rFastRamadan": "Ramadan fast",
+  "moreTitle": "Go further",
+  "simTitle": "Similar verses",
+  "simHint": "Verses that are easy to mix up, side by side",
+  "simIntro": "{n, plural, =1{1 group} other{{n} groups}} of verses with close wording. The words in gold are where they differ.",
+  "@simIntro": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "simNafiNote": "The books compare the verses in Hafs. The text here is your riwayah, so a highlighted word may be the same in both verses.",
+  "simTest": "Test yourself",
+  "simTestHint": "Up to 10 questions, starting with the ones whose turn has come",
+  "simAll": "All",
+  "simMine": "My pages",
+  "simDue": "To review",
+  "simDueN": "{n, plural, =1{1 to review today} other{{n} to review today}}",
+  "@simDueN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "simOnPage": "Similar verses ({n})",
+  "@simOnPage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "simPageTitle": "Similar verses · page {n}",
+  "@simPageTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "simPlaces": "{n, plural, =1{1 place} other{{n} places}}",
+  "@simPlaces": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "simNoneMine": "No similar verses in your pages yet.",
+  "simNoneDue": "Nothing to review now. Test yourself or mark a group, and it comes back here in time.",
+  "simNoneFound": "Nothing for this surah.",
+  "simAnySurah": "Every surah",
+  "simHow": "How well do you tell them apart?",
+  "simKnow": "Well",
+  "simSome": "Needs review",
+  "simMix": "I mix them up",
+  "simCited": "Compared in:",
+  "simVerse": "{surah} {n}",
+  "@simVerse": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "simSource": "Groups, highlighted words and books come from the open quran-mutashabihat collection. It isn't complete, and no scholar has reviewed it as a whole.",
+  "simQComplete": "Which words complete the verse?",
+  "simQSurah": "Which surah are these words in?",
+  "simQRecall": "Where do these words appear? Think, then look.",
+  "simShow": "Show me",
+  "simKnew": "I knew it",
+  "simNotYet": "Not yet",
+  "simRight": "That's it",
+  "simWrong": "Look at them together",
+  "simQn": "{n} of {total}",
+  "@simQn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "simDoneTitle": "Done, may Allah make it firm",
+  "simDoneBody": "{n, plural, =0{You told every verse apart.} =1{1 group comes back tomorrow, so it stays fresh.} other{{n} groups come back tomorrow, so they stay fresh.}}",
+  "@simDoneBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "simAgain": "Another round",
+  "simNothingToTest": "Nothing to test right now. Come back when a group's turn comes.",
+  "ramadan": "Ramadan",
+  "ramadanYear": "Ramadan {y}",
+  "@ramadanYear": {
+    "placeholders": {
+      "y": {
+        "type": "int"
+      }
+    }
+  },
+  "rCardHint": "Khatmah, taraweeh and fasting",
+  "rInDays": "{n, plural, =1{Tomorrow, in sha Allah} other{In {n} days, in sha Allah}}",
+  "@rInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rDayOf": "Day {n} of {total}",
+  "@rDayOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rOver": "Ramadan has ended. May Allah accept it from you.",
+  "rFrom": "From {a} to {b}",
+  "@rFrom": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "rAdjust": "First day",
+  "rAdjustHint": "Calculated. Move it if your country announces another day.",
+  "rEarlier": "One day earlier",
+  "rLater": "One day later",
+  "rLength": "{n} days",
+  "@rLength": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rKhatmah": "Khatmah",
+  "rKhatmahGoal": "How many times would you like to complete the Quran?",
+  "rPerDay": "{n} pages a day, about {k} after each prayer",
+  "@rPerDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "k": {
+        "type": "int"
+      }
+    }
+  },
+  "rToday": "Today: {n, plural, =1{1 page} other{{n} pages}}",
+  "@rToday": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rReadToday": "Read today",
+  "rFromPage": "Continue from page {p}",
+  "@rFromPage": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "rAllToday": "I read today's pages",
+  "rProgress": "{n} of {total} pages",
+  "@rProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rFollows": "The daily amount follows what you really read, so you can always go on from where you are.",
+  "rKhatmahDone": "You completed your khatmah. May Allah accept it.",
+  "rTaraweeh": "Taraweeh",
+  "rTaraweehHint": "Tap a night to write how many rak'ahs you prayed.",
+  "rNights": "{n, plural, =0{No night written yet} =1{1 night} other{{n} nights}}",
+  "@rNights": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rNight": "Night {n}",
+  "@rNight": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rRakaat": "{n, plural, =1{1 rak'ah} other{{n} rak'ahs}}",
+  "@rRakaat": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rClear": "Leave blank",
+  "rFasting": "Fasting",
+  "rFastingHint": "Tap a day: fasted, then to make up later, then blank.",
+  "rFasted": "Fasted",
+  "rMakeUp": "To make up",
+  "rBlank": "Not written",
+  "rFastedN": "{n, plural, =0{No day written yet} =1{1 day fasted} other{{n} days fasted}}",
+  "@rFastedN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rMakeUpLeft": "{n, plural, =0{All made up} =1{1 day to make up} other{{n} days to make up}}",
+  "@rMakeUpLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rMadeUpOne": "I made up a day",
+  "rMadeUpUndo": "Take one back",
+  "recTitle": "Record and compare",
+  "recHint": "Hear your recitation next to the reciter's",
+  "recShort": "Record",
+  "recFromVerse": "From verse",
+  "recToVerse": "To verse",
+  "recHide": "Hide the text, to recite from memory",
+  "recReciter": "The reciter",
+  "recMine": "My recitation",
+  "recStart": "Record my recitation",
+  "recStop": "Stop recording",
+  "recCompare": "Compare: the reciter, then me",
+  "recDenied": "The microphone isn't allowed. Allow it for As Tarteel in your phone or browser settings.",
+  "recFailed": "The recording didn't start. Please try again.",
+  "recPlayFailed": "This audio can't be played now. The reciters need internet.",
+  "recSaved": "My recordings",
+  "recOnPhone": "Kept on this device only. Nobody else can hear them.",
+  "recOnWeb": "Kept until you close or reload this site. In the Android app they stay on your phone.",
+  "recNone": "No recording on this page yet.",
+  "recSurahNote": "In this riwayah the reciter's audio is the whole surah: move the slider to your verses.",
+  "recPlay": "Play",
+  "recVerses": "Verses {a}–{b}",
+  "@recVerses": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "recVerse": "Verse {a}",
+  "@recVerse": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      }
+    }
+  },
+  "recDelete": "Delete this recording?",
+  "jTitle": "My year with the Quran",
+  "jHint": "Every day you recited, reviewed or memorized",
+  "jDays": "{n, plural, =1{day with the Quran} other{days with the Quran}}",
+  "@jDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jPages": "pages memorized",
+  "jReviews": "days of review",
+  "jLegend": "The more a day held (reading, review, memorizing), the stronger its blue.",
+  "jRest": "A light day is just a day. The next page is always open.",
+  "jPrev": "Year before",
+  "jNext": "Year after",
+  "jEmptyMonth": "Nothing written this month.",
+  "jMemorized": "Memorized: {pages}",
+  "@jMemorized": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "jReviewed": "Review",
+  "jRead": "Quran reading",
+  "jLoadFailed": "Couldn't load this year. Check your internet and try again.",
+  "help11Title": "11. Similar verses, recording, Ramadan and your year",
+  "help11Body": "On the home page, under Go further: compare similar verses and test yourself (a group you mix up comes back the next day), record your recitation and hear it next to the reciter's, and see your year with the Quran. Similar verses and Record are also under each Mushaf page. The Ramadan card in the Worship tab holds your khatmah plan, taraweeh and fasting. A day you leave blank is never counted against you.",
   "beta": "Beta",
   "betaAudioNote": "This audio is still being checked.",
   "reportAudio": "Report audio issue",

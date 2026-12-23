@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/quran.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/journal.dart';
+import '../logic/similar.dart';
 import '../services/quran_text.dart';
 import '../state/app_state.dart';
 import '../state/prefs.dart';
@@ -16,7 +17,10 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/audio_report.dart';
 import '../widgets/bookmarks.dart';
+import '../widgets/more_cards.dart' show openWithState;
 import '../widgets/tajweed.dart';
+import 'record_screen.dart';
+import 'similar_screen.dart';
 
 const _arDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 String arNum(int n) => n.toString().split('').map((c) => _arDigits[int.parse(c)]).join();
@@ -243,6 +247,7 @@ class MushafScreenState extends State<MushafScreen> {
                 ),
               ),
             ]),
+            _more(context, t, r),
             if (r == Riwayah.qalun)
               Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
                 Container(
@@ -270,6 +275,36 @@ class MushafScreenState extends State<MushafScreen> {
       ),
     ]);
   }
+}
+
+extension on MushafScreenState {
+  /// Recording and the similar verses of this page.
+  Widget _more(BuildContext context, AppLocalizations t, Riwayah r) => FutureBuilder(
+        future: SimilarLibrary.load(r),
+        builder: (context, snap) {
+          final n = snap.data?.onPage(_page).length ?? 0;
+          return Row(children: [
+            Expanded(
+              child: TextButton.icon(
+                onPressed: () {
+                  _stop();
+                  openWithState(context, RecordScreen(page: _page));
+                },
+                icon: const Icon(Icons.mic_none, size: 20),
+                label: Text(t.recShort),
+              ),
+            ),
+            if (n > 0)
+              Expanded(
+                child: TextButton.icon(
+                  onPressed: () => openWithState(context, SimilarScreen(page: _page)),
+                  icon: const Icon(Icons.compare_outlined, size: 20),
+                  label: FittedBox(child: Text(t.simOnPage(n))),
+                ),
+              ),
+          ]);
+        },
+      );
 }
 
 class _PageView extends StatefulWidget {

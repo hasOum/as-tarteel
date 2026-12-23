@@ -93,6 +93,7 @@ IconData worshipItemIcon(WorshipItem i) => switch (i.id) {
 };
 
 String fastDayName(AppLocalizations t, FastDay? d) => switch (d) {
+  FastDay.ramadan => t.rFastRamadan,
   FastDay.monday => t.wFastMonday,
   FastDay.thursday => t.wFastThursday,
   FastDay.whiteDay => t.wFastWhite,

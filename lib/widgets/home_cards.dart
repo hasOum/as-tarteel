@@ -6,7 +6,7 @@ import '../state/prefs.dart';
 import '../theme.dart';
 
 /// The home page's cards, in their usual order. The names are saved on the device: never rename one.
-enum HomeCard { newPages, reviews, suggested, worship, streak, week, myReview, myHifz, planWords }
+enum HomeCard { newPages, reviews, suggested, worship, streak, week, ramadan, more, myReview, myHifz, planWords }
 
 String homeCardName(AppLocalizations t, HomeCard c) => switch (c) {
       HomeCard.newPages => t.newToday,
@@ -15,6 +15,8 @@ String homeCardName(AppLocalizations t, HomeCard c) => switch (c) {
       HomeCard.worship => t.worshipToday,
       HomeCard.streak => t.streakTitle,
       HomeCard.week => t.weeklySummary,
+      HomeCard.ramadan => t.ramadan,
+      HomeCard.more => t.moreTitle,
       HomeCard.myReview => t.myReview,
       HomeCard.myHifz => t.myHifz,
       HomeCard.planWords => t.cardPlan,

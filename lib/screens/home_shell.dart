@@ -24,9 +24,14 @@ class HomeShell extends StatefulWidget {
   /// Lets any screen switch tab.
   static void goTo(BuildContext context, int tab) => context.findAncestorStateOfType<_HomeShellState>()?._go(tab);
 
-  /// Lets any screen open the mushaf at a page.
-  static void openMushaf(BuildContext context, int page) =>
-      context.findAncestorStateOfType<_HomeShellState>()?._openMushaf(page);
+  static _HomeShellState? _shown;
+
+  /// Lets any screen open the mushaf at a page, closing the screens above the tabs.
+  static void openMushaf(BuildContext context, int page) {
+    final here = context.findAncestorStateOfType<_HomeShellState>();
+    if (here == null) Navigator.of(context).popUntil((r) => r.isFirst);
+    (here ?? _shown)?._openMushaf(page);
+  }
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -44,8 +49,15 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   @override
+  void dispose() {
+    if (HomeShell._shown == this) HomeShell._shown = null;
+    super.dispose();
+  }
+
+  @override
   void initState() {
     super.initState();
+    HomeShell._shown = this;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) syncReminders(context, ask: true);
     });

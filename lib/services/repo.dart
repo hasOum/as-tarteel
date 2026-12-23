@@ -30,6 +30,15 @@ abstract class DataRepo {
 
   /// Saves the dua [id], or removes it when [d] is null.
   Future<void> saveDua(String id, Dua? d);
+
+  /// Small documents of their own: 'similar' (similar verses), 'ramadan-1448' (one Ramadan).
+  Stream<Map<String, Map<String, dynamic>>> extras();
+
+  /// Merges [part] into the document [id], so two devices never overwrite each other's days.
+  Future<void> saveExtra(String id, Map<String, dynamic> part);
+
+  /// Every daily log of the calendar year [year], for the yearly journey.
+  Future<(Map<String, DayLog>, Map<String, WorshipLog>)> loadYear(int year);
   Future<void> deleteAll();
 }
 
@@ -45,6 +54,7 @@ const loggedDays = 90;
 ///                             Firestore, Query builder, collection group "audioReports")
 /// users/{uid}/bookmarks/{id}  mushaf pages and verses bookmarked (id: riwayah-p+page or riwayah-surah-verse)
 /// users/{uid}/duas/{id}       the private dua journal
+/// users/{uid}/extras/{id}     similar verses known ("similar"), one document per Ramadan ("ramadan-1448")
 /// users/{uid}/worship/{yyyy-mm-dd} worship items ticked that day (what to track: users/{uid}.worship)
 class Repo implements DataRepo {
   Repo(this.uid);
@@ -56,6 +66,7 @@ class Repo implements DataRepo {
   CollectionReference<Map<String, dynamic>> get _days => _user.collection('days');
   CollectionReference<Map<String, dynamic>> get _reports => _user.collection('audioReports');
   CollectionReference<Map<String, dynamic>> get _worship => _user.collection('worship');
+  CollectionReference<Map<String, dynamic>> get _extras => _user.collection('extras');
 
   CollectionReference<Map<String, dynamic>> get _bookmarks => _user.collection('bookmarks');
   CollectionReference<Map<String, dynamic>> get _duas => _user.collection('duas');
@@ -137,10 +148,24 @@ class Repo implements DataRepo {
   @override
   Future<void> saveDua(String id, Dua? d) => d == null ? _duas.doc(id).delete() : _duas.doc(id).set(d.toMap());
 
+  @override
+  Stream<Map<String, Map<String, dynamic>>> extras() => _extras.snapshots().map((q) => {for (final d in q.docs) d.id: d.data()});
+  @override
+  Future<void> saveExtra(String id, Map<String, dynamic> part) => _extras.doc(id).set(part, SetOptions(merge: true));
+
+  @override
+  Future<(Map<String, DayLog>, Map<String, WorshipLog>)> loadYear(int year) async {
+    Future<QuerySnapshot<Map<String, dynamic>>> read(CollectionReference<Map<String, dynamic>> c) => c
+        .where(FieldPath.documentId, isGreaterThanOrEqualTo: '$year-01-01', isLessThanOrEqualTo: '$year-12-31')
+        .get();
+    final (d, w) = await (read(_days), read(_worship)).wait;
+    return ({for (final x in d.docs) x.id: DayLog.fromMap(x.data())}, {for (final x in w.docs) x.id: WorshipLog.fromMap(x.data())});
+  }
+
   /// Deletes every document of this user (used before deleting the account).
   @override
   Future<void> deleteAll() async {
-    for (final col in [_pages, _days, _worship, _reports, _bookmarks, _duas]) {
+    for (final col in [_pages, _days, _worship, _reports, _bookmarks, _duas, _extras]) {
       final q = await col.get();
       for (var i = 0; i < q.docs.length; i += 400) {
         final batch = _db.batch();

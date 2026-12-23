@@ -6,9 +6,11 @@ import '../data/quran.dart';
 import '../logic/history.dart';
 import '../logic/prayer_times.dart';
 import '../logic/schedule.dart';
+import '../logic/similar.dart';
 import '../logic/smart_review.dart';
 import '../models/journal.dart';
 import '../models/models.dart';
+import '../models/ramadan.dart';
 import '../models/worship.dart';
 import '../services/repo.dart';
 
@@ -39,6 +41,10 @@ class AppState extends ChangeNotifier {
         _duas = d;
         notifyListeners();
       }, onError: _onError),
+      this.repo.extras().listen((d) {
+        extras = {...extras, ...d};
+        notifyListeners();
+      }, onError: _onError),
     ];
     _save(() => this.repo.saveProfile(name, email));
   }
@@ -58,6 +64,7 @@ class AppState extends ChangeNotifier {
   Map<String, WorshipLog> worshipDays = {};
   Map<String, Bookmark> _bookmarks = {};
   Map<String, Dua> _duas = {};
+  Map<String, Map<String, dynamic>> extras = {}; // see DataRepo.extras
   Map<String, dynamic> _userData = {};
   bool _userLoaded = false;
   bool _pagesLoaded = false;
@@ -476,6 +483,52 @@ class AppState extends ChangeNotifier {
     _userData = {..._userData, 'worship': w.toMap()};
     notifyListeners();
     await _save(() => repo.saveWorship(w));
+  }
+
+  // ---------- similar verses, Ramadan ----------
+  Future<void> _saveExtra(String id, Map<String, dynamic> part) async {
+    extras = {...extras, id: mergeMaps(extras[id] ?? const {}, part)};
+    notifyListeners();
+    await _save(() => repo.saveExtra(id, part));
+  }
+
+  Map<String, SimilarState> get similarStates =>
+      {for (final e in (extras['similar'] ?? const <String, dynamic>{}).entries) e.key: SimilarState.fromMap(e.value)};
+  SimilarState similarState(String id) => SimilarState.fromMap(extras['similar']?[id]);
+  Future<void> setSimilar(String id, SimilarState v) => _saveExtra('similar', {id: v.toMap()});
+
+  /// The Ramadan of the Hijri year [year], as the user set it.
+  Ramadan ramadan(int year) => Ramadan.fromMap(year, extras['ramadan-$year']);
+
+  /// The Ramadan to show: this year's until the end of Shawwal, then the next one.
+  Ramadan get currentRamadan => ramadan(Ramadan.yearFor(now));
+
+  Future<void> setRamadan(Ramadan r, Map<String, dynamic> part) => _saveExtra('ramadan-${r.year}', part);
+
+  /// Pages of the khatmah read on [key]. The day's Quran reading is ticked with it in the Worship tab.
+  Future<void> setRamadanPages(Ramadan r, String key, int n) async {
+    await setRamadan(r, {'pages': {key: n}});
+    if (worshipLog(key).has('quranReading') != n > 0) await setWorshipTick(key, 'quranReading', n > 0);
+  }
+
+  /// Taraweeh prayed on the evening [key]: how many rak'ahs, 0 for none written. Ticks the night prayer too.
+  Future<void> setTaraweeh(Ramadan r, String key, int rakaat) async {
+    await setRamadan(r, {'taraweeh': {key: rakaat}});
+    if (worshipLog(key).has('qiyam') != rakaat > 0) await setWorshipTick(key, 'qiyam', rakaat > 0);
+  }
+
+  Future<void> setFast(Ramadan r, String key, RamadanFast f) async {
+    await setRamadan(r, {'fast': {key: f.code}});
+    final fasted = f == RamadanFast.fasted;
+    if (worshipLog(key).has('fast') != fasted) await setWorshipTick(key, 'fast', fasted);
+  }
+
+  /// What was written for the day [key]. A fast ticked in the Worship tab counts; a day of excuse is one to make up.
+  RamadanFast fastOn(Ramadan r, String key) {
+    final f = r.fast[key];
+    if (f != null && f != RamadanFast.none) return f;
+    if (worshipLog(key).has('fast')) return RamadanFast.fasted;
+    return worship.excused(key) && parseDateKey(key).isBefore(now) ? RamadanFast.later : RamadanFast.none;
   }
 
   /// The day's prayer times where the user prays, or null if no place is set.

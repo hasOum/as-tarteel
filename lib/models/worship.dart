@@ -36,7 +36,7 @@ class WorshipItem {
 }
 
 /// Why fasting is recommended on a day, if it is.
-enum FastDay { monday, thursday, whiteDay }
+enum FastDay { ramadan, monday, thursday, whiteDay }
 
 class Worship {
   static const prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
@@ -95,9 +95,12 @@ class Worship {
     WorshipCategory.fasting: 10,
   };
 
-  /// Monday, Thursday or the white days (13, 14, 15 of the Hijri month).
+  /// Ramadan, Monday, Thursday or the white days (13, 14, 15 of the Hijri month). The days of Eid and the
+  /// three days after Eid al-Adha are never suggested.
   static FastDay? fastDay(DateTime d) {
     final h = HijriCalendar.fromDate(d);
+    if (h.hMonth == 9) return FastDay.ramadan;
+    if ((h.hMonth == 10 && h.hDay == 1) || (h.hMonth == 12 && h.hDay >= 10 && h.hDay <= 13)) return null;
     if (h.hDay >= 13 && h.hDay <= 15) return FastDay.whiteDay;
     if (d.weekday == DateTime.monday) return FastDay.monday;
     if (d.weekday == DateTime.thursday) return FastDay.thursday;
