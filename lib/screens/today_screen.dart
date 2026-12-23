@@ -54,7 +54,7 @@ class _TodayScreenState extends State<TodayScreen> {
               Expanded(
                 child: Text(
                   before ? t.statusUpcoming : '${t.weekN(day.week)} · ${t.dayN(day.index + 1)}',
-                  style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700),
+                  style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700),
                 ),
               ),
               if (!before && tasks.isNotEmpty) StatusChip(status, onDark: true),
@@ -64,15 +64,15 @@ class _TodayScreenState extends State<TodayScreen> {
               before
                   ? t.beforeStart(intl.DateFormat.MMMMd(ar ? 'ar' : 'en').format(s.plan!.start))
                   : kindName(t, day.kind),
-              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700),
+              style: const TextStyle(color: AppColors.onBlue, fontSize: 22, fontWeight: FontWeight.w700),
             ),
-            Text(intl.DateFormat.yMMMMEEEEd(ar ? 'ar' : 'en').format(s.now), style: const TextStyle(color: Colors.white70)),
+            Text(intl.DateFormat.yMMMMEEEEd(ar ? 'ar' : 'en').format(s.now), style: const TextStyle(color: AppColors.onBlueMuted)),
             if (tasks.isNotEmpty) ...[
               const SizedBox(height: 12),
               GradientProgress(value: done / tasks.length),
               const SizedBox(height: 6),
               Text(done == tasks.length ? t.allDone : t.tasksDone(done, tasks.length),
-                  style: const TextStyle(color: Colors.white)),
+                  style: const TextStyle(color: AppColors.onBlue)),
             ],
           ]),
         ),
@@ -248,7 +248,7 @@ class _TodayScreenState extends State<TodayScreen> {
         plan: s.plan!,
         schedule: s.schedule!,
         footer: OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white54)),
+          style: OutlinedButton.styleFrom(foregroundColor: AppColors.onBlue, side: const BorderSide(color: AppColors.onBlueFaint)),
           onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HelpScreen())),
           icon: const Icon(Icons.help_outline),
           label: Text(t.howItWorks),

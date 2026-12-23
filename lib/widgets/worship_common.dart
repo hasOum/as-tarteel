@@ -165,7 +165,7 @@ class ScoreRing extends StatelessWidget {
               value: value,
               from: color ?? AppColors.gold,
               to: color == null || color == AppColors.gold ? AppColors.goldLight : Color.lerp(color, Colors.white, .35)!,
-              track: track ?? Colors.white24,
+              track: track ?? AppColors.onBlueTrack,
               stroke: stroke,
             ),
           ),

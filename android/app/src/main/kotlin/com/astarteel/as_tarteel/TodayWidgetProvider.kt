@@ -44,7 +44,7 @@ class TodayWidgetProvider : HomeWidgetProvider() {
           val label = widgetData.getString("label_$id", null) ?: id
           setTextViewText(viewId, if (done) "✓ $label" else label)
           setInt(viewId, "setBackgroundResource", if (done) R.drawable.widget_prayer_done else R.drawable.widget_prayer)
-          setTextColor(viewId, if (done) Color.parseColor("#1A1405") else Color.WHITE)
+          setTextColor(viewId, if (done) Color.parseColor("#1A1405") else Color.parseColor("#0F1B40"))
           setOnClickPendingIntent(
             viewId,
             HomeWidgetBackgroundIntent.getBroadcast(context, Uri.parse("astarteel://tick?id=$id")),

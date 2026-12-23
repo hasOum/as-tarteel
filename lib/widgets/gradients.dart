@@ -4,14 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
-/// The deep green card at the top of a page, with the app's green gradient.
+/// The blue card at the top of a page, with the app's blue gradient.
 class GradientCard extends StatelessWidget {
   const GradientCard({super.key, required this.child});
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Card(
-        color: AppColors.deep,
+        color: AppColors.blue,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         // Ink, not DecoratedBox: taps inside the card still show their ripple.
@@ -19,7 +19,7 @@ class GradientCard extends StatelessWidget {
       );
 }
 
-/// The green gradient behind an app bar: `AppBar(flexibleSpace: const GradientBar())`.
+/// The blue gradient behind an app bar: `AppBar(flexibleSpace: const GradientBar())`.
 class GradientBar extends StatelessWidget {
   const GradientBar({super.key});
 
@@ -42,7 +42,7 @@ class GradientBody extends StatelessWidget {
       );
 }
 
-/// A round green badge with a gold icon or number.
+/// A round blue badge with a dark icon or number.
 class GradientBadge extends StatelessWidget {
   const GradientBadge({super.key, required this.child, this.radius = 20});
   final Widget child;
@@ -54,7 +54,7 @@ class GradientBadge extends StatelessWidget {
         child: CircleAvatar(
           radius: radius,
           backgroundColor: Colors.transparent,
-          foregroundColor: AppColors.goldLight,
+          foregroundColor: AppColors.onBlue,
           child: child,
         ),
       );
@@ -62,7 +62,7 @@ class GradientBadge extends StatelessWidget {
 
 /// A progress bar filled with a gradient, gold unless [gradient] is given.
 class GradientProgress extends StatelessWidget {
-  const GradientProgress({super.key, required this.value, this.minHeight = 8, this.radius = 6, this.gradient = AppGradients.gold, this.track = Colors.white24});
+  const GradientProgress({super.key, required this.value, this.minHeight = 8, this.radius = 6, this.gradient = AppGradients.gold, this.track = AppColors.onBlueTrack});
   final double value;
   final double minHeight;
   final double radius;
