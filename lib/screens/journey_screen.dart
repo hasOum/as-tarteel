@@ -12,7 +12,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/gradients.dart';
 
-/// The yearly Quran journey: twelve small months, each day a stronger blue the more it held.
+/// The yearly Quran journey: twelve small months, each day a stronger shade the more it held.
 class JourneyScreen extends StatefulWidget {
   const JourneyScreen({super.key});
   @override
@@ -70,8 +70,8 @@ class _JourneyScreenState extends State<JourneyScreen> {
                     for (final (n, label) in [(j.days.length, t.jDays(j.days.length)), (j.memorized, t.jPages), (j.reviewDays, t.jReviews)])
                       Expanded(
                         child: Column(children: [
-                          Text('$n', style: const TextStyle(color: AppColors.onBlue, fontSize: 28, fontWeight: FontWeight.w700)),
-                          Text(label, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.onBlueMuted, fontSize: 13)),
+                          Text('$n', style: TextStyle(color: context.palette.onMain, fontSize: 28, fontWeight: FontWeight.w700)),
+                          Text(label, textAlign: TextAlign.center, style: TextStyle(color: context.palette.onMainMuted, fontSize: 13)),
                         ]),
                       ),
                   ]),

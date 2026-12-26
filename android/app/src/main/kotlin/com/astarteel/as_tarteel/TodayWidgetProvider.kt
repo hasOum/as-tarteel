@@ -32,10 +32,17 @@ class TodayWidgetProvider : HomeWidgetProvider() {
   ) {
     val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
     val fresh = widgetData.getString("date", null) == today
+    // The palette chosen in the app (blue until it has been opened).
+    val main = Color.parseColor(widgetData.getString("main", null) ?: "#7A94EB")
+    val onMain = Color.parseColor(widgetData.getString("onMain", null) ?: "#0F1B40")
     appWidgetIds.forEach { widgetId ->
       val views = RemoteViews(context.packageName, R.layout.today_widget).apply {
         setOnClickPendingIntent(R.id.widget_root, HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java))
-        setTextViewText(R.id.widget_title, widgetData.getString("title", null) ?: "As Tarteel")
+        setTextViewText(R.id.widget_title, widgetData.getString("title", null) ?: context.getString(R.string.app_name))
+        setInt(R.id.widget_color, "setColorFilter", main)
+        setTextColor(R.id.widget_title, onMain)
+        setTextColor(R.id.widget_tasks, onMain)
+        setTextColor(R.id.widget_worship, onMain)
         val tasks = if (fresh) widgetData.getString("tasks", null) else widgetData.getString("stale", null)
         setTextViewText(R.id.widget_tasks, tasks ?: "")
         setTextViewText(R.id.widget_worship, if (fresh) widgetData.getString("worship", null) ?: "" else "")
@@ -44,7 +51,7 @@ class TodayWidgetProvider : HomeWidgetProvider() {
           val label = widgetData.getString("label_$id", null) ?: id
           setTextViewText(viewId, if (done) "✓ $label" else label)
           setInt(viewId, "setBackgroundResource", if (done) R.drawable.widget_prayer_done else R.drawable.widget_prayer)
-          setTextColor(viewId, if (done) Color.parseColor("#1A1405") else Color.parseColor("#0F1B40"))
+          setTextColor(viewId, if (done) Color.parseColor("#1A1405") else onMain)
           setOnClickPendingIntent(
             viewId,
             HomeWidgetBackgroundIntent.getBroadcast(context, Uri.parse("astarteel://tick?id=$id")),

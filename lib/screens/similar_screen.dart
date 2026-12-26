@@ -74,7 +74,7 @@ class _SimilarScreenState extends State<SimilarScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(t.simIntro(lib.groups.length), style: const TextStyle(color: AppColors.onBlue, height: 1.5)),
+                      Text(t.simIntro(lib.groups.length), style: TextStyle(color: context.palette.onMain, height: 1.5)),
                       const SizedBox(height: 12),
                       FilledButton.icon(
                         onPressed: () => _test(s, lib.groups),
@@ -82,7 +82,7 @@ class _SimilarScreenState extends State<SimilarScreen> {
                         label: Text(t.simTest),
                       ),
                       const SizedBox(height: 4),
-                      Text(t.simTestHint, style: const TextStyle(color: AppColors.onBlueMuted, fontSize: 13)),
+                      Text(t.simTestHint, style: TextStyle(color: context.palette.onMainMuted, fontSize: 13)),
                     ]),
                   ),
                 ),

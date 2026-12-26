@@ -1,4 +1,4 @@
-# As Tarteel · الترتيل
+# Mihrāb · محراب
 
 A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and the web, in English and Arabic, for the **Hafs**, **Warsh** and **Qalun** riwayat.
 
@@ -24,8 +24,10 @@ A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and t
 - **Similar verses (mutashabihat):** 590 groups of verses that are easy to mix up, in your riwayah, with the differing words highlighted and the classical books that compare them. Mark how well you know each group, or take a short test (complete the verse, which surah, where does it appear); a group you mix up comes back the next day.
 - **Ramadan mode:** a khatmah plan whose daily pages follow what you really read, taraweeh night by night, a fasting log with the days to make up, and a first day you can move to match your country's announcement.
 - **Record and compare:** record your recitation of any verses and hear it next to the reciter's (Hafs: the same verses, one after the other; Warsh and Qalun: the reciter's whole surah). Recordings stay on the phone and are never uploaded; on the web they last until the site is closed.
-- **My year with the Quran:** twelve small months where each day's blue shows whether it held reading, review or memorizing. Empty days are never marked.
+- **My year with the Quran:** twelve small months where the strength of each day's colour shows whether it held reading, review or memorizing. Empty days are never marked.
 - **Offline:** ticks are saved on the device and synced later; the web version opens without internet.
+- **App colour:** eight palettes, or any colour of your own with two sliders. Every palette keeps the same light and dark tones, so text stays readable; gold and the page colours never change. The Android widget follows it. Saved on the device.
+- **Adhan:** the full adhan at the prayer times you choose, with its own recording for Fajr. On Android a notification plays it, app open or closed; on the web and iPhone it only plays while the app is open on the screen.
 - **Android home screen widget:** today's progress and the five prayers, ticked right on the widget.
 - **Reminders:** daily notifications at the times you choose (phone app only), scheduled every time the app opens, with a test button in Settings.
 
@@ -39,11 +41,11 @@ A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and t
 flutter pub get
 flutter test
 flutter run                                   # needs lib/firebase_options.dart filled in
-flutter run -t lib/dev/preview_main.dart      # preview with sample data, no Firebase (web: ?lang=en&theme=dark&screen=ramadan&ramadan=on)
+flutter run -t lib/dev/preview_main.dart      # preview with sample data, no Firebase (web: ?lang=en&theme=dark&color=rose&screen=ramadan&ramadan=on)
 ```
 Code: `lib/logic/schedule.dart` (the day-by-day plan), `lib/screens/` (UI), `lib/services/` (Firestore, Quran text and audio, notifications), `lib/l10n/` (English and Arabic text).
 
 Every push to `main` runs `.github/workflows/build.yml`: analyze, test, build the APK (published as a release) and the web version (published on GitHub Pages).
 
 ## Credits
-Quran text and fonts (Hafs v18, Warsh v10, Qaloon v10): King Fahd Glorious Quran Printing Complex (qurancomplex.gov.sa), via github.com/thetruetruth/quran-data-kfgqpc (converted by `tools/quran/build_text.py`). Tajweed colours (Hafs): github.com/cpfair/quran-tajweed (CC BY 4.0) on the Tanzil Uthmani text (tanzil.net), built by `.github/workflows/tajweed-data.yml`. Audio: cdn.islamic.network (Hafs), cdn.mp3quran.net (Warsh, Qalun). Similar verses: groups, word positions and book references from github.com/ahmadjz/quran-mutashabihat, version 10 (CC0 1.0), shown on the app's own King Fahd Complex text (converted by `tools/similar/build.py`). Surah names: quran-meta (MIT). Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).
+Quran text and fonts (Hafs v18, Warsh v10, Qaloon v10): King Fahd Glorious Quran Printing Complex (qurancomplex.gov.sa), via github.com/thetruetruth/quran-data-kfgqpc (converted by `tools/quran/build_text.py`). Tajweed colours (Hafs): github.com/cpfair/quran-tajweed (CC BY 4.0) on the Tanzil Uthmani text (tanzil.net), built by `.github/workflows/tajweed-data.yml`. Audio: cdn.islamic.network (Hafs), cdn.mp3quran.net (Warsh, Qalun). Adhan: the Prophet's Mosque recorded by ejaz215, and Fajr by Besim Azemi, Islamic Center Malmö (both CC BY 3.0, see `assets/adhan/LICENSES.txt`). Similar verses: groups, word positions and book references from github.com/ahmadjz/quran-mutashabihat, version 10 (CC0 1.0), shown on the app's own King Fahd Complex text (converted by `tools/similar/build.py`). Surah names: quran-meta (MIT). Fonts: Amiri Quran and IBM Plex Sans Arabic (SIL Open Font License).

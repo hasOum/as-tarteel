@@ -4,8 +4,9 @@ import 'package:provider/provider.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../state/prefs.dart';
 import '../theme.dart';
+import 'palette_picker.dart';
 
-/// Light or dark, text size, Quran text size and bold text (Settings and the welcome screen).
+/// Light or dark, the app's colour, text size, Quran text size and bold text (Settings and the welcome screen).
 class DisplayPrefs extends StatelessWidget {
   const DisplayPrefs({super.key, this.showQuran = true});
   final bool showQuran;
@@ -48,6 +49,7 @@ class DisplayPrefs extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 8),
+      const PalettePicker(),
       ListTile(
         leading: const Icon(Icons.format_size),
         title: Text(t.textSize, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -97,7 +99,7 @@ class DisplayPrefs extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: theme.brightness == Brightness.dark ? const Color(0xFF1D2440) : const Color(0xFFF1F4FE),
+              color: context.palette.box(theme.brightness),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.gold.withValues(alpha: .4)),
             ),

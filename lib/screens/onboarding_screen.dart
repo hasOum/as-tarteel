@@ -575,14 +575,14 @@ class PlanWordsCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(t.planInWords, style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700, fontSize: 16)),
+          Text(t.planInWords, style: TextStyle(color: context.palette.onMain, fontWeight: FontWeight.w700, fontSize: 16)),
           const SizedBox(height: 6),
           for (final line in planInWords(t, plan, schedule, arabic: isArabic(context)))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('•  ', style: TextStyle(color: AppColors.onBlue)),
-                Expanded(child: Text(line, style: const TextStyle(color: AppColors.onBlue, height: 1.5))),
+                Text('•  ', style: TextStyle(color: context.palette.onMain)),
+                Expanded(child: Text(line, style: TextStyle(color: context.palette.onMain, height: 1.5))),
               ]),
             ),
           if (footer != null) ...[const SizedBox(height: 6), footer!],

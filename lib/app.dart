@@ -21,10 +21,10 @@ class AsTarteelApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final prefs = context.watch<Prefs>();
     return MaterialApp(
-      title: 'As Tarteel',
+      title: 'Mihrāb',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
+      theme: buildTheme(Brightness.light, prefs.palette),
+      darkTheme: buildTheme(Brightness.dark, prefs.palette),
       themeMode: prefs.themeMode,
       builder: applyTextPrefs,
       locale: prefs.locale,
@@ -101,7 +101,7 @@ class NotConfiguredScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(28),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.cloud_off_outlined, size: 56, color: AppColors.deep),
+            Icon(Icons.cloud_off_outlined, size: 56, color: context.palette.deep),
             const SizedBox(height: 16),
             Text(t.notConfiguredTitle, style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 10),

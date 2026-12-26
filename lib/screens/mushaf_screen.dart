@@ -367,11 +367,11 @@ class _PageViewState extends State<_PageView> {
     return r;
   }
 
-  /// Gold behind the verse being played, blue behind a bookmarked one.
+  /// Gold behind the verse being played, the app's colour behind a bookmarked one.
   Color? _behind(AppState s, int surah, int ayah, {required bool playing}) => playing
       ? AppColors.gold.withValues(alpha: .25)
       : s.isBookmarked(Bookmark.verseId(widget.riwayah, surah, ayah))
-          ? AppColors.blue.withValues(alpha: .28)
+          ? context.palette.main.withValues(alpha: .28)
           : null;
 
   @override

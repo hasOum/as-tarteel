@@ -1,11 +1,11 @@
 {
-    "name": "As Tarteel",
-    "short_name": "As Tarteel",
+    "name": "Mihrāb",
+    "short_name": "Mihrāb",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#7A94EB",
     "theme_color": "#7A94EB",
-    "description": "As Tarteel - hifz and muraja'ah tracker",
+    "description": "Mihrāb - hifz and muraja'ah tracker",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

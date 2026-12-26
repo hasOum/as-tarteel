@@ -1,6 +1,6 @@
 // Preview of the signed-in app with sample data and no Firebase.
 // Run: flutter run -t lib/dev/preview_main.dart  (or build web with -t)
-// On the web, the address can choose what to show: ?lang=en&theme=dark&screen=ramadan (see [_screens]).
+// On the web, the address can choose what to show: ?lang=en&theme=dark&color=rose&screen=ramadan (see [_screens]).
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
@@ -18,6 +18,7 @@ import '../screens/home_shell.dart';
 import '../screens/journey_screen.dart';
 import '../screens/ramadan_screen.dart';
 import '../screens/record_screen.dart';
+import '../screens/settings_screen.dart';
 import '../screens/similar_screen.dart';
 import '../app.dart' show applyTextPrefs;
 import '../screens/onboarding_screen.dart';
@@ -106,6 +107,7 @@ final _screens = <String, Widget Function()>{
   'ramadan': () => const RamadanScreen(),
   'record': () => const RecordScreen(page: 604),
   'journey': () => const JourneyScreen(),
+  'settings': () => const SettingsScreen(),
 };
 
 /// Sample ticks for the older days of the year, and a Ramadan that began ten days ago with ?ramadan=on.
@@ -203,6 +205,8 @@ void main() {
         await p.setLanguage(lang);
         final theme = query['theme'] ?? const String.fromEnvironment('THEME');
         if (theme.isNotEmpty) await p.setThemeMode(ThemeMode.values.byName(theme));
+        final color = Palette.presets[query['color']];
+        if (color != null) await p.setPalette(Palette(color));
         const scale = String.fromEnvironment('TEXT_SCALE');
         if (scale.isNotEmpty) await p.setTextScale(double.parse(scale));
         if (!onboarding) await p.setWelcomed();
@@ -215,8 +219,8 @@ void main() {
       child: Builder(builder: (context) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(Brightness.light),
-          darkTheme: buildTheme(Brightness.dark),
+          theme: buildTheme(Brightness.light, context.watch<Prefs>().palette),
+          darkTheme: buildTheme(Brightness.dark, context.watch<Prefs>().palette),
           themeMode: context.watch<Prefs>().themeMode,
           builder: applyTextPrefs,
           locale: context.watch<Prefs>().locale ?? Locale(lang),

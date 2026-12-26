@@ -46,28 +46,28 @@ class RamadanScreen extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(ramadanLine(context, t, r, s.now, short: true), style: const TextStyle(color: AppColors.onBlue, fontSize: 20, fontWeight: FontWeight.w700)),
+          Text(ramadanLine(context, t, r, s.now, short: true), style: TextStyle(color: context.palette.onMain, fontSize: 20, fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
-          Text(t.rFrom(f.format(r.start), f.format(r.end)), style: const TextStyle(color: AppColors.onBlueMuted)),
+          Text(t.rFrom(f.format(r.start), f.format(r.end)), style: TextStyle(color: context.palette.onMainMuted)),
           if (r.isOn(s.now)) ...[const SizedBox(height: 12), GradientProgress(value: day / r.length)],
-          const Divider(color: AppColors.onBlueLine, height: 24),
+          Divider(color: context.palette.onMainLine, height: 24),
           Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('${t.rAdjust}: ${intl.DateFormat.MMMd(isArabic(context) ? 'ar' : 'en').format(r.start)}',
-                    style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700)),
-                Text(t.rAdjustHint, style: const TextStyle(color: AppColors.onBlueMuted, fontSize: 12)),
+                    style: TextStyle(color: context.palette.onMain, fontWeight: FontWeight.w700)),
+                Text(t.rAdjustHint, style: TextStyle(color: context.palette.onMainMuted, fontSize: 12)),
               ]),
             ),
             // The announced day is never more than two days from the calculated one.
             IconButton(
-              color: AppColors.onBlue,
+              color: context.palette.onMain,
               tooltip: t.rEarlier,
               onPressed: daysBetween(r.start, calculated) >= 2 ? null : () => move(-1),
               icon: const Icon(Icons.remove_circle_outline),
             ),
             IconButton(
-              color: AppColors.onBlue,
+              color: context.palette.onMain,
               tooltip: t.rLater,
               onPressed: daysBetween(calculated, r.start) >= 2 ? null : () => move(1),
               icon: const Icon(Icons.add_circle_outline),

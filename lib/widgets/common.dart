@@ -83,13 +83,13 @@ class StatusChip extends StatelessWidget {
   const StatusChip(this.status, {super.key, this.onDark = false});
   final DayStatus status;
 
-  /// Dark text, for the blue cards.
+  /// Dark text, for the coloured cards.
   final bool onDark;
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final base = statusColor(status, Theme.of(context).colorScheme);
-    final c = onDark ? AppColors.onBlue : base;
+    final c = onDark ? context.palette.onMain : base;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(color: c.withValues(alpha: .15), borderRadius: BorderRadius.circular(99)),
@@ -225,7 +225,7 @@ class _StepRow extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: value >= i ? AppColors.deep : null,
+                    color: value >= i ? context.palette.deep : null,
                     border: Border.all(color: primary, width: 2),
                   ),
                   child: Text('$i',

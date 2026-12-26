@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'الترتيل';
+  String get appTitle => 'محراب';
 
   @override
   String get tagline => 'احفظ، وراجع، وثبّت.';
@@ -535,7 +535,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remNight => 'قبل النوم: المراجعة الصغرى والوتر';
 
   @override
-  String get remBody => 'افتح الترتيل لتسجّلها.';
+  String get remBody => 'افتح محراب لتسجّلها.';
 
   @override
   String get notifPermission =>
@@ -671,7 +671,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get remindersBattery =>
-      'على سامسونج: الإعدادات ← التطبيقات ← الترتيل ← البطارية ← غير مقيّد، حتى لا تُحجب التذكيرات.';
+      'على سامسونج: الإعدادات ← التطبيقات ← محراب ← البطارية ← غير مقيّد، حتى لا تُحجب التذكيرات.';
 
   @override
   String get riwayahChangeHint =>
@@ -741,7 +741,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fourHizb => '4 أحزاب (40 صفحة)';
 
   @override
-  String get introTitle => 'مرحبًا بك في الترتيل';
+  String get introTitle => 'مرحبًا بك في محراب';
 
   @override
   String get introBody =>
@@ -871,7 +871,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helpIntro =>
-      'ينظّم لك الترتيل أمرين: المراجعة (تثبيت ما تحفظه) والحفظ (حفظ صفحات جديدة). تختارهما مرة واحدة، ثم يُريك التطبيق كل يوم ما تفعل، وتؤشّر عليه حين تتمّه.';
+      'ينظّم لك محراب أمرين: المراجعة (تثبيت ما تحفظه) والحفظ (حفظ صفحات جديدة). تختارهما مرة واحدة، ثم يُريك التطبيق كل يوم ما تفعل، وتؤشّر عليه حين تتمّه.';
 
   @override
   String get help1Title => '1. خطتك';
@@ -906,7 +906,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help5Body =>
-      'كل أيام خطتك بمهامها: الأزرق = تمّ، الأزرق الفاتح = تمّ جزئيًّا، الرمادي = لا شيء مسجّل. إن تركت يومًا فلا شيء عليك إصلاحه: يعود ما بقي إلى اليوم وتتقدّم الخطة من تلقاء نفسها. وإن أتممت شيئًا ونسيت أن تؤشّر عليه، فاضغط على ذلك اليوم وأشّر عليه. يومك الأول هو يوم أول مهمة تؤشّر عليها.';
+      'كل أيام خطتك بمهامها: لون التطبيق = تمّ، ودرجته الفاتحة = تمّ جزئيًّا، الرمادي = لا شيء مسجّل. إن تركت يومًا فلا شيء عليك إصلاحه: يعود ما بقي إلى اليوم وتتقدّم الخطة من تلقاء نفسها. وإن أتممت شيئًا ونسيت أن تؤشّر عليه، فاضغط على ذلك اليوم وأشّر عليه. يومك الأول هو يوم أول مهمة تؤشّر عليها.';
 
   @override
   String get help6Title => '6. ألوان الصفحات';
@@ -1302,7 +1302,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locationFailed =>
-      'موقعك غير متاح. اسمح للترتيل بالوصول إلى الموقع، أو اختر مدينتك من القائمة.';
+      'موقعك غير متاح. اسمح لمحراب بالوصول إلى الموقع، أو اختر مدينتك من القائمة.';
 
   @override
   String get prayerPlace => 'مكان الصلاة';
@@ -1366,10 +1366,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remWird => 'وِردك اليومي';
 
   @override
-  String get remBodyAdhkar => 'افتح الترتيل لتؤشّر عليها.';
+  String get remBodyAdhkar => 'افتح محراب لتؤشّر عليها.';
 
   @override
-  String get remBodyWird => 'اقرأ وِردك اليومي وأشّر عليه في الترتيل.';
+  String get remBodyWird => 'اقرأ وِردك اليومي وأشّر عليه في محراب.';
 
   @override
   String prayerAlertTitle(String name) {
@@ -1377,10 +1377,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get prayerAlertBody => 'أشّر عليها في الترتيل بعد أن تصلّي.';
+  String get prayerAlertBody => 'أشّر عليها في محراب بعد أن تصلّي.';
 
   @override
-  String get widgetTitle => 'الترتيل · اليوم';
+  String get widgetTitle => 'محراب · اليوم';
 
   @override
   String get widgetNoTasks => 'لا شيء مقرّر اليوم';
@@ -1516,7 +1516,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addWidgetManual =>
-      'اضغط مطولًا على الشاشة الرئيسية، واختر الأدوات (Widgets)، ثم الترتيل.';
+      'اضغط مطولًا على الشاشة الرئيسية، واختر الأدوات (Widgets)، ثم محراب.';
 
   @override
   String afterPrayer(int n) {
@@ -1567,7 +1567,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help10Body =>
-      'في الإعدادات: الوضع الفاتح أو الداكن، حجم الخط وحجم خط المصحف، مواقيت الصلاة لمدينتك (مع تنبيهات على أندرويد)، وعدد الصفحات الإضافية المقترحة كل يوم. تعرض الصفحة الرئيسية صلوات اليوم وعباداته والمراجعة المقترحة وملخص الأسبوع. كل شيء يعمل دون إنترنت ويُزامَن لاحقًا. على أندرويد، أضف أداة الشاشة الرئيسية لتؤشّر على صلواتك دون فتح التطبيق. ومن ملخص الأسبوع يمكنك مشاركة صورة لأسبوعك: أنت تختار ما يظهر فيها، ولا تظهر فيها ملاحظاتك ولا أدعيتك أبدًا.';
+      'في الإعدادات: الوضع الفاتح أو الداكن، لون التطبيق (أو لون من اختيارك)، حجم الخط وحجم خط المصحف، مواقيت الصلاة لمدينتك (مع التنبيهات والأذان)، وعدد الصفحات الإضافية المقترحة كل يوم. تعرض الصفحة الرئيسية صلوات اليوم وعباداته والمراجعة المقترحة وملخص الأسبوع. كل شيء يعمل دون إنترنت ويُزامَن لاحقًا. على أندرويد، أضف أداة الشاشة الرئيسية لتؤشّر على صلواتك دون فتح التطبيق. ومن ملخص الأسبوع يمكنك مشاركة صورة لأسبوعك: أنت تختار ما يظهر فيها، ولا تظهر فيها ملاحظاتك ولا أدعيتك أبدًا.';
 
   @override
   String ofN(int n) {
@@ -2224,7 +2224,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recDenied =>
-      'الميكروفون غير مسموح. اسمح به لتطبيق الترتيل في إعدادات الهاتف أو المتصفح.';
+      'الميكروفون غير مسموح. اسمح به لتطبيق محراب في إعدادات الهاتف أو المتصفح.';
 
   @override
   String get recFailed => 'لم يبدأ التسجيل. حاول مرة أخرى.';
@@ -2523,4 +2523,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cardPlan => 'خطتي بالكلمات';
+
+  @override
+  String get appColor => 'لون التطبيق';
+
+  @override
+  String get colorBlue => 'أزرق';
+
+  @override
+  String get colorTeal => 'فيروزي';
+
+  @override
+  String get colorGreen => 'أخضر';
+
+  @override
+  String get colorSand => 'رملي';
+
+  @override
+  String get colorTerracotta => 'قرميدي';
+
+  @override
+  String get colorRose => 'وردي';
+
+  @override
+  String get colorPurple => 'بنفسجي';
+
+  @override
+  String get colorGraphite => 'رمادي';
+
+  @override
+  String get colorCustom => 'لون من اختيارك';
+
+  @override
+  String get colorHue => 'اللون';
+
+  @override
+  String get colorStrength => 'قوة اللون';
+
+  @override
+  String get colorUse => 'استعمل هذا اللون';
+
+  @override
+  String get adhan => 'الأذان عند دخول الوقت';
+
+  @override
+  String get adhanHint =>
+      'يُرفع الأذان كاملًا. أزل الإشعار لإيقافه. ولا يُسمع إن كان الهاتف صامتًا.';
+
+  @override
+  String get adhanHintWeb =>
+      'يُرفع فقط والتطبيق مفتوح على الشاشة. ولسماعه والتطبيق مغلق، استعمل تطبيق أندرويد.';
+
+  @override
+  String get adhanListen => 'استمع للأذان';
+
+  @override
+  String get adhanListenFajr => 'استمع لأذان الفجر';
+
+  @override
+  String get adhanStop => 'إيقاف';
+
+  @override
+  String get adhanNote =>
+      'الأذان: المسجد النبوي، تسجيل ejaz215؛ أذان الفجر: Besim Azemi، المركز الإسلامي في مالمو (كلاهما برخصة CC BY 3.0، مع التحويل إلى صوت أحادي، وقصّ أذان الفجر).';
 }

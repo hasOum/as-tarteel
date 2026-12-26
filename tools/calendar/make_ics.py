@@ -37,7 +37,7 @@ for lang in ("en", "ar"):
             lines = [
                 "BEGIN:VCALENDAR",
                 "VERSION:2.0",
-                "PRODID:-//As Tarteel//Reminders//EN",
+                "PRODID:-//Mihrab//Reminders//EN",
                 "CALSCALE:GREGORIAN",
                 "METHOD:PUBLISH",
                 "BEGIN:VEVENT",

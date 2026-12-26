@@ -159,13 +159,13 @@ class _SimilarTestScreenState extends State<SimilarTestScreen> {
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(children: [
-              const Icon(Icons.auto_awesome, color: AppColors.onBlue, size: 40),
+              Icon(Icons.auto_awesome, color: context.palette.onMain, size: 40),
               const SizedBox(height: 10),
               Text(_questions.isEmpty ? t.simNothingToTest : t.simDoneTitle,
-                  textAlign: TextAlign.center, style: const TextStyle(color: AppColors.onBlue, fontSize: 20, fontWeight: FontWeight.w700)),
+                  textAlign: TextAlign.center, style: TextStyle(color: context.palette.onMain, fontSize: 20, fontWeight: FontWeight.w700)),
               if (_questions.isNotEmpty) ...[
                 const SizedBox(height: 6),
-                Text(t.simDoneBody(_toReview), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.onBlueMuted)),
+                Text(t.simDoneBody(_toReview), textAlign: TextAlign.center, style: TextStyle(color: context.palette.onMainMuted)),
               ],
             ]),
           ),

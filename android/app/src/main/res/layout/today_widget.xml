@@ -1,52 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_background"
-    android:orientation="vertical"
-    android:padding="12dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/widget_title"
+    <!-- Tinted with the palette chosen in the app (TodayWidgetProvider), with a soft light over it. -->
+    <ImageView
+        android:id="@+id/widget_color"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#0F1B40"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:maxLines="1"
-        android:ellipsize="end" />
-
-    <TextView
-        android:id="@+id/widget_tasks"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textColor="#0F1B40"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:maxLines="2"
-        android:ellipsize="end" />
-
-    <TextView
-        android:id="@+id/widget_worship"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#D90F1B40"
-        android:textSize="13sp"
-        android:maxLines="1"
-        android:ellipsize="end" />
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_background"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_light"
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <TextView android:id="@+id/prayer_fajr" style="@style/WidgetPrayer" />
-        <TextView android:id="@+id/prayer_dhuhr" style="@style/WidgetPrayer" />
-        <TextView android:id="@+id/prayer_asr" style="@style/WidgetPrayer" />
-        <TextView android:id="@+id/prayer_maghrib" style="@style/WidgetPrayer" />
-        <TextView android:id="@+id/prayer_isha" style="@style/WidgetPrayer" />
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#0F1B40"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/widget_tasks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#0F1B40"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/widget_worship"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#D90F1B40"
+            android:textSize="13sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/prayer_fajr" style="@style/WidgetPrayer" />
+            <TextView android:id="@+id/prayer_dhuhr" style="@style/WidgetPrayer" />
+            <TextView android:id="@+id/prayer_asr" style="@style/WidgetPrayer" />
+            <TextView android:id="@+id/prayer_maghrib" style="@style/WidgetPrayer" />
+            <TextView android:id="@+id/prayer_isha" style="@style/WidgetPrayer" />
+        </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

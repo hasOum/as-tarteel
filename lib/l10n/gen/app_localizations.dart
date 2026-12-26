@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'As Tarteel'**
+  /// **'Mihrāb'**
   String get appTitle;
 
   /// No description provided for @tagline.
@@ -1058,7 +1058,7 @@ abstract class AppLocalizations {
   /// No description provided for @remBody.
   ///
   /// In en, this message translates to:
-  /// **'Open As Tarteel to log it.'**
+  /// **'Open Mihrāb to log it.'**
   String get remBody;
 
   /// No description provided for @notifPermission.
@@ -1268,7 +1268,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersBattery.
   ///
   /// In en, this message translates to:
-  /// **'On Samsung: Settings → Apps → As Tarteel → Battery → Unrestricted, so reminders aren\'t blocked.'**
+  /// **'On Samsung: Settings → Apps → Mihrāb → Battery → Unrestricted, so reminders aren\'t blocked.'**
   String get remindersBattery;
 
   /// No description provided for @riwayahChangeHint.
@@ -1382,7 +1382,7 @@ abstract class AppLocalizations {
   /// No description provided for @introTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to As Tarteel'**
+  /// **'Welcome to Mihrāb'**
   String get introTitle;
 
   /// No description provided for @introBody.
@@ -1532,7 +1532,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpIntro.
   ///
   /// In en, this message translates to:
-  /// **'As Tarteel organizes two things for you: muraja\'ah (keeping what you already know) and hifz (memorizing new pages). You choose them once; every day the app shows what to do, and you tick it off.'**
+  /// **'Mihrāb organizes two things for you: muraja\'ah (keeping what you already know) and hifz (memorizing new pages). You choose them once; every day the app shows what to do, and you tick it off.'**
   String get helpIntro;
 
   /// No description provided for @help1Title.
@@ -1592,7 +1592,7 @@ abstract class AppLocalizations {
   /// No description provided for @help5Body.
   ///
   /// In en, this message translates to:
-  /// **'Every day of your plan with its tasks: blue = done, light blue = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.'**
+  /// **'Every day of your plan with its tasks: the app\'s colour = done, a paler shade = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.'**
   String get help5Body;
 
   /// No description provided for @help6Title.
@@ -2318,7 +2318,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationFailed.
   ///
   /// In en, this message translates to:
-  /// **'Your location isn\'t available. Allow location for As Tarteel, or choose your city below.'**
+  /// **'Your location isn\'t available. Allow location for Mihrāb, or choose your city below.'**
   String get locationFailed;
 
   /// No description provided for @prayerPlace.
@@ -2432,13 +2432,13 @@ abstract class AppLocalizations {
   /// No description provided for @remBodyAdhkar.
   ///
   /// In en, this message translates to:
-  /// **'Open As Tarteel to tick them.'**
+  /// **'Open Mihrāb to tick them.'**
   String get remBodyAdhkar;
 
   /// No description provided for @remBodyWird.
   ///
   /// In en, this message translates to:
-  /// **'Read your daily portion and tick it in As Tarteel.'**
+  /// **'Read your daily portion and tick it in Mihrāb.'**
   String get remBodyWird;
 
   /// No description provided for @prayerAlertTitle.
@@ -2450,13 +2450,13 @@ abstract class AppLocalizations {
   /// No description provided for @prayerAlertBody.
   ///
   /// In en, this message translates to:
-  /// **'Tick it in As Tarteel once you\'ve prayed.'**
+  /// **'Tick it in Mihrāb once you\'ve prayed.'**
   String get prayerAlertBody;
 
   /// No description provided for @widgetTitle.
   ///
   /// In en, this message translates to:
-  /// **'As Tarteel · Today'**
+  /// **'Mihrāb · Today'**
   String get widgetTitle;
 
   /// No description provided for @widgetNoTasks.
@@ -2660,7 +2660,7 @@ abstract class AppLocalizations {
   /// No description provided for @addWidgetManual.
   ///
   /// In en, this message translates to:
-  /// **'Touch and hold your home screen, choose Widgets, then As Tarteel.'**
+  /// **'Touch and hold your home screen, choose Widgets, then Mihrāb.'**
   String get addWidgetManual;
 
   /// No description provided for @afterPrayer.
@@ -2744,7 +2744,7 @@ abstract class AppLocalizations {
   /// No description provided for @help10Body.
   ///
   /// In en, this message translates to:
-  /// **'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app. From the weekly summary you can share an image of your week: you choose what it shows, and your notes and duas are never in it.'**
+  /// **'In Settings: light or dark, the app\'s colour (or one of your own), text size and Quran text size, prayer times for your city (with alerts and the adhan), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app. From the weekly summary you can share an image of your week: you choose what it shows, and your notes and duas are never in it.'**
   String get help10Body;
 
   /// No description provided for @ofN.
@@ -3584,7 +3584,7 @@ abstract class AppLocalizations {
   /// No description provided for @recDenied.
   ///
   /// In en, this message translates to:
-  /// **'The microphone isn\'t allowed. Allow it for As Tarteel in your phone or browser settings.'**
+  /// **'The microphone isn\'t allowed. Allow it for Mihrāb in your phone or browser settings.'**
   String get recDenied;
 
   /// No description provided for @recFailed.
@@ -4114,6 +4114,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My plan in words'**
   String get cardPlan;
+
+  /// No description provided for @appColor.
+  ///
+  /// In en, this message translates to:
+  /// **'App colour'**
+  String get appColor;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @colorTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get colorTeal;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorSand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sand'**
+  String get colorSand;
+
+  /// No description provided for @colorTerracotta.
+  ///
+  /// In en, this message translates to:
+  /// **'Terracotta'**
+  String get colorTerracotta;
+
+  /// No description provided for @colorRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get colorRose;
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In en, this message translates to:
+  /// **'Purple'**
+  String get colorPurple;
+
+  /// No description provided for @colorGraphite.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite'**
+  String get colorGraphite;
+
+  /// No description provided for @colorCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own colour'**
+  String get colorCustom;
+
+  /// No description provided for @colorHue.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get colorHue;
+
+  /// No description provided for @colorStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get colorStrength;
+
+  /// No description provided for @colorUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this colour'**
+  String get colorUse;
+
+  /// No description provided for @adhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan at prayer time'**
+  String get adhan;
+
+  /// No description provided for @adhanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays the full adhan. Swipe the notification away to stop it. It stays quiet when your phone is on silent.'**
+  String get adhanHint;
+
+  /// No description provided for @adhanHintWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays only while the app is open on your screen. For the adhan with the app closed, use the Android app.'**
+  String get adhanHintWeb;
+
+  /// No description provided for @adhanListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the adhan'**
+  String get adhanListen;
+
+  /// No description provided for @adhanListenFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the Fajr adhan'**
+  String get adhanListenFajr;
+
+  /// No description provided for @adhanStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get adhanStop;
+
+  /// No description provided for @adhanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan: the Prophet\'s Mosque, recorded by ejaz215; Fajr: Besim Azemi, Islamic Center Malmö (both CC BY 3.0, converted to mono; Fajr trimmed).'**
+  String get adhanNote;
 }
 
 class _AppLocalizationsDelegate

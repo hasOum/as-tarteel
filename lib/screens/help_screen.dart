@@ -30,7 +30,7 @@ class HelpScreen extends StatelessWidget {
         GradientCard(
           child: Padding(
             padding: const EdgeInsets.all(18),
-            child: Text(t.helpIntro, style: const TextStyle(color: AppColors.onBlue, fontSize: 16, height: 1.6)),
+            child: Text(t.helpIntro, style: TextStyle(color: context.palette.onMain, fontSize: 16, height: 1.6)),
           ),
         ),
         for (final (icon, title, body) in sections)

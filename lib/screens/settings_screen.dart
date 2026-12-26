@@ -278,7 +278,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(t.aboutTitle),
-            subtitle: Text('${t.sourceNote}\n${t.fontsNote}'),
+            subtitle: Text('${t.sourceNote}\n${t.adhanNote}\n${t.fontsNote}'),
             isThreeLine: true,
           ),
         ),
