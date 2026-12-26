@@ -33,7 +33,7 @@ A Quran memorization (hifz) and review (muraja'ah) app for Android, iPhone and t
 
 ## Get the app
 - **Android:** open the latest release on this repository's **Releases** page from your phone and install `as-tarteel.apk`.
-- **iPhone or any phone:** open the web version at `https://<owner>.github.io/as-tarteel/`, then *Share → Add to Home Screen*.
+- **iPhone or any phone:** open the web version at `https://<owner>.github.io/Mihrab_/`, then *Share → Add to Home Screen*.
 - **App Store / Google Play:** see SETUP.md (Apple $99/year, Google Play $25 once).
 
 ## For developers

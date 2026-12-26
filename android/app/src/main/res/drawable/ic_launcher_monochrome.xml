@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/icon/build.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.140625"
+        android:scaleY="0.140625"
+        android:translateX="18"
+        android:translateY="18">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M118 406V256A198 198 0 0 1 256 67.3A198 198 0 0 1 394 256V406Q394 422 378 422H134Q118 422 118 406ZM251 372C229 354 195 348 152 354V278C194 272 229 280 251 298ZM261 372C283 354 317 348 360 354V278C318 272 283 280 261 298ZM256 168L267.1 179.1H282.9V194.9L294 206L282.9 217.1V232.9H267.1L256 244L244.9 232.9H229.1V217.1L218 206L229.1 194.9V179.1H244.9Z" />
+    </group>
+</vector>
