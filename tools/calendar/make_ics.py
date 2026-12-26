@@ -2,7 +2,7 @@
 
 Each file is a daily repeating event with an alert, in the phone's local time. The web version links to these
 files so that iPhone users can add daily reminders to their Calendar (web pages can't send notifications there).
-Usage: python3 tools/calendar/make_ics.py build/web https://hasoum.github.io/as-tarteel/
+Usage: python3 tools/calendar/make_ics.py build/web https://hasoum.github.io/Mihrab_/
 """
 import json
 import os
