@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'As Tarteel';
+  String get appTitle => 'Mihrāb';
 
   @override
   String get tagline => 'Memorize, review, and keep it.';
@@ -537,7 +537,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remNight => 'Before sleep: minor review and Witr';
 
   @override
-  String get remBody => 'Open As Tarteel to log it.';
+  String get remBody => 'Open Mihrāb to log it.';
 
   @override
   String get notifPermission =>
@@ -669,7 +669,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersBattery =>
-      'On Samsung: Settings → Apps → As Tarteel → Battery → Unrestricted, so reminders aren\'t blocked.';
+      'On Samsung: Settings → Apps → Mihrāb → Battery → Unrestricted, so reminders aren\'t blocked.';
 
   @override
   String get riwayahChangeHint =>
@@ -737,7 +737,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fourHizb => '4 hizb (40 pages)';
 
   @override
-  String get introTitle => 'Welcome to As Tarteel';
+  String get introTitle => 'Welcome to Mihrāb';
 
   @override
   String get introBody =>
@@ -857,7 +857,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpIntro =>
-      'As Tarteel organizes two things for you: muraja\'ah (keeping what you already know) and hifz (memorizing new pages). You choose them once; every day the app shows what to do, and you tick it off.';
+      'Mihrāb organizes two things for you: muraja\'ah (keeping what you already know) and hifz (memorizing new pages). You choose them once; every day the app shows what to do, and you tick it off.';
 
   @override
   String get help1Title => '1. Your plan';
@@ -892,7 +892,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help5Body =>
-      'Every day of your plan with its tasks: blue = done, light blue = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.';
+      'Every day of your plan with its tasks: the app\'s colour = done, a paler shade = partly done, grey = nothing recorded. If you skip a day, there is nothing to fix: what was left comes back today and the plan moves forward by itself. If you did something and forgot to tick it, tap that day and tick it. Day one is the day of your first tick.';
 
   @override
   String get help6Title => '6. Page colours';
@@ -1285,7 +1285,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationFailed =>
-      'Your location isn\'t available. Allow location for As Tarteel, or choose your city below.';
+      'Your location isn\'t available. Allow location for Mihrāb, or choose your city below.';
 
   @override
   String get prayerPlace => 'Where you pray';
@@ -1349,11 +1349,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remWird => 'Your daily wird';
 
   @override
-  String get remBodyAdhkar => 'Open As Tarteel to tick them.';
+  String get remBodyAdhkar => 'Open Mihrāb to tick them.';
 
   @override
-  String get remBodyWird =>
-      'Read your daily portion and tick it in As Tarteel.';
+  String get remBodyWird => 'Read your daily portion and tick it in Mihrāb.';
 
   @override
   String prayerAlertTitle(String name) {
@@ -1361,10 +1360,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get prayerAlertBody => 'Tick it in As Tarteel once you\'ve prayed.';
+  String get prayerAlertBody => 'Tick it in Mihrāb once you\'ve prayed.';
 
   @override
-  String get widgetTitle => 'As Tarteel · Today';
+  String get widgetTitle => 'Mihrāb · Today';
 
   @override
   String get widgetNoTasks => 'Nothing due today';
@@ -1495,7 +1494,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addWidgetManual =>
-      'Touch and hold your home screen, choose Widgets, then As Tarteel.';
+      'Touch and hold your home screen, choose Widgets, then Mihrāb.';
 
   @override
   String afterPrayer(int n) {
@@ -1546,7 +1545,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help10Body =>
-      'In Settings: light or dark, text size and Quran text size, prayer times for your city (with alerts on Android), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app. From the weekly summary you can share an image of your week: you choose what it shows, and your notes and duas are never in it.';
+      'In Settings: light or dark, the app\'s colour (or one of your own), text size and Quran text size, prayer times for your city (with alerts and the adhan), and how many extra pages to suggest each day. The home page shows today\'s prayers and worship, suggested review and a weekly summary. Everything works offline and syncs later. On Android, add the home screen widget to tick your prayers without opening the app. From the weekly summary you can share an image of your week: you choose what it shows, and your notes and duas are never in it.';
 
   @override
   String ofN(int n) {
@@ -2168,7 +2167,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recDenied =>
-      'The microphone isn\'t allowed. Allow it for As Tarteel in your phone or browser settings.';
+      'The microphone isn\'t allowed. Allow it for Mihrāb in your phone or browser settings.';
 
   @override
   String get recFailed => 'The recording didn\'t start. Please try again.';
@@ -2468,4 +2467,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardPlan => 'My plan in words';
+
+  @override
+  String get appColor => 'App colour';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorSand => 'Sand';
+
+  @override
+  String get colorTerracotta => 'Terracotta';
+
+  @override
+  String get colorRose => 'Rose';
+
+  @override
+  String get colorPurple => 'Purple';
+
+  @override
+  String get colorGraphite => 'Graphite';
+
+  @override
+  String get colorCustom => 'Your own colour';
+
+  @override
+  String get colorHue => 'Colour';
+
+  @override
+  String get colorStrength => 'Strength';
+
+  @override
+  String get colorUse => 'Use this colour';
+
+  @override
+  String get adhan => 'Adhan at prayer time';
+
+  @override
+  String get adhanHint =>
+      'Plays the full adhan. Swipe the notification away to stop it. It stays quiet when your phone is on silent.';
+
+  @override
+  String get adhanHintWeb =>
+      'Plays only while the app is open on your screen. For the adhan with the app closed, use the Android app.';
+
+  @override
+  String get adhanListen => 'Hear the adhan';
+
+  @override
+  String get adhanListenFajr => 'Hear the Fajr adhan';
+
+  @override
+  String get adhanStop => 'Stop';
+
+  @override
+  String get adhanNote =>
+      'Adhan: the Prophet\'s Mosque, recorded by ejaz215; Fajr: Besim Azemi, Islamic Center Malmö (both CC BY 3.0, converted to mono; Fajr trimmed).';
 }

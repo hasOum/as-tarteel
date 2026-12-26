@@ -6,6 +6,7 @@ import '../logic/prayer_times.dart';
 import '../models/worship.dart';
 import '../services/prayer_times.dart';
 import '../state/app_state.dart';
+import '../services/adhan_player.dart';
 import '../services/notifications.dart';
 import '../services/reminder_sync.dart';
 import '../state/prefs.dart';
@@ -134,7 +135,7 @@ class PrayerTimesRow extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final names = prayerNames(t);
     final next = times.next(now)?.key;
-    final fg = onDark ? AppColors.onBlue : Theme.of(context).colorScheme.onSurface;
+    final fg = onDark ? context.palette.onMain : Theme.of(context).colorScheme.onSurface;
     return Row(children: [
       for (final e in times.prayers.entries)
         Expanded(
@@ -239,6 +240,7 @@ class PrayerPrefs extends StatelessWidget {
             title: Text(t.prayerAlerts),
             subtitle: Text(t.prayerAlertsHint),
           ),
+          const AdhanPrefs(),
           SwitchListTile(
             secondary: const Icon(Icons.schedule),
             value: p.followPrayers,
@@ -264,16 +266,94 @@ class PrayerPrefs extends StatelessWidget {
                   ),
               ]),
             ),
-        ] else
+        ] else ...[
+          const AdhanPrefs(),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: Text(t.prayerAlertsWeb, style: TextStyle(color: theme.hintColor, fontSize: 13)),
           ),
+        ],
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Text(t.prayerTimesNote, style: TextStyle(color: theme.hintColor, fontSize: 12)),
         ),
       ],
+    ]);
+  }
+}
+
+/// The adhan at prayer time: on or off, for which prayers, and buttons to hear it.
+class AdhanPrefs extends StatefulWidget {
+  const AdhanPrefs({super.key});
+  @override
+  State<AdhanPrefs> createState() => _AdhanPrefsState();
+}
+
+class _AdhanPrefsState extends State<AdhanPrefs> {
+  @override
+  void dispose() {
+    // Leaving the page stops the sample, after this frame because others may be listening.
+    if (_sampling) WidgetsBinding.instance.addPostFrameCallback((_) => AdhanPlayer.stop());
+    super.dispose();
+  }
+
+  bool _sampling = false;
+
+  Future<void> _listen(String sound) async {
+    _sampling = true;
+    final ok = await AdhanPlayer.play(sound);
+    _sampling = AdhanPlayer.playing.value != null;
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).errorGeneric)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final p = context.watch<Prefs>();
+    final names = prayerNames(t);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      SwitchListTile(
+        secondary: const Icon(Icons.volume_up_outlined),
+        value: p.adhan,
+        onChanged: (v) async {
+          await p.setAdhan(v);
+          if (v) await Notifications.requestExactTime();
+          if (context.mounted) await syncReminders(context, ask: true);
+        },
+        title: Text(t.adhan),
+        subtitle: Text(Notifications.supported ? t.adhanHint : t.adhanHintWeb),
+      ),
+      if (p.adhan)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final id in Prefs.allPrayers)
+              FilterChip(
+                label: Text(names[id]!),
+                selected: p.adhanPrayers.contains(id),
+                onSelected: (v) async {
+                  await p.setAdhanPrayers({...p.adhanPrayers.where((e) => e != id), if (v) id});
+                  if (context.mounted) await syncReminders(context);
+                },
+              ),
+          ]),
+        ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+        child: ValueListenableBuilder<String?>(
+          valueListenable: AdhanPlayer.playing,
+          builder: (context, playing, _) => Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final (sound, label) in [('adhan', t.adhanListen), ('adhan_fajr', t.adhanListenFajr)])
+              OutlinedButton.icon(
+                onPressed: () => playing == sound ? AdhanPlayer.stop() : _listen(sound),
+                icon: Icon(playing == sound ? Icons.stop : Icons.play_arrow),
+                label: Text(playing == sound ? t.adhanStop : label),
+              ),
+          ]),
+        ),
+      ),
     ]);
   }
 }

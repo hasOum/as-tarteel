@@ -122,7 +122,7 @@ Color scoreColor(double? v, ColorScheme cs) => v == null || v == 0
     ? cs.primary
     : cs.primary.withValues(alpha: .55);
 
-/// A round tick: filled blue with a check when done.
+/// A round tick: filled with the app's colour and a check when done.
 class TickCircle extends StatelessWidget {
   const TickCircle({super.key, required this.value, this.size = 34});
   final bool value;
@@ -167,7 +167,7 @@ class ScoreRing extends StatelessWidget {
               value: value,
               from: color ?? AppColors.gold,
               to: color == null || color == AppColors.gold ? AppColors.goldLight : Color.lerp(color, Colors.white, .35)!,
-              track: track ?? AppColors.onBlueTrack,
+              track: track ?? context.palette.onMainTrack,
               stroke: stroke,
             ),
           ),

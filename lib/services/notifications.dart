@@ -54,6 +54,29 @@ class Notifications {
     iOS: DarwinNotificationDetails(),
   );
 
+  /// The adhan plays to the end, or until the notification is opened or swiped away. As with any notification,
+  /// it stays quiet when the phone is on silent.
+  static NotificationDetails _adhan(String sound) => NotificationDetails(
+        android: AndroidNotificationDetails(
+          sound,
+          sound == 'adhan_fajr' ? 'Fajr adhan · أذان الفجر' : 'Adhan · الأذان',
+          channelDescription: 'The adhan at prayer time · الأذان عند دخول وقت الصلاة',
+          importance: Importance.high,
+          priority: Priority.high,
+          sound: RawResourceAndroidNotificationSound(sound),
+        ),
+        iOS: const DarwinNotificationDetails(),
+      );
+
+  /// Android 12 and later ask the user to allow alarms at an exact time; without it the adhan can come some
+  /// minutes late. Opens that phone setting if needed.
+  static Future<void> requestExactTime() async {
+    if (!supported) return;
+    await init();
+    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null && await android.canScheduleExactNotifications() == false) await android.requestExactAlarmsPermission();
+  }
+
   /// Shows a notification right away, to check that reminders reach the phone.
   static Future<void> showNow(String title, String body) async {
     if (!supported) return;
@@ -74,6 +97,10 @@ class Notifications {
     await init();
     await _plugin.cancelAll();
     final now = tz.TZDateTime.now(tz.local);
+    final exact = await _plugin
+            .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+            ?.canScheduleExactNotifications() ??
+        false;
     for (final n in notes) {
       final tz.TZDateTime at;
       if (n.at != null) {
@@ -87,8 +114,8 @@ class Notifications {
       await _plugin.zonedSchedule(
         id: n.id,
         scheduledDate: at,
-        notificationDetails: _details,
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        notificationDetails: n.adhan == null ? _details : _adhan(n.adhan!),
+        androidScheduleMode: exact && n.exact ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
         title: n.title,
         body: n.body,
         matchDateTimeComponents: n.at == null ? DateTimeComponents.time : null,
@@ -99,8 +126,11 @@ class Notifications {
 
 /// One notification: every day at [hour]:[minute], or once at [at].
 class PlannedNote {
-  const PlannedNote.daily(this.id, this.title, this.body, this.hour, this.minute) : at = null;
-  const PlannedNote.once(this.id, this.title, this.body, DateTime this.at)
+  const PlannedNote.daily(this.id, this.title, this.body, this.hour, this.minute)
+      : at = null,
+        exact = false,
+        adhan = null;
+  const PlannedNote.once(this.id, this.title, this.body, DateTime this.at, {this.exact = false, this.adhan})
       : hour = 0,
         minute = 0;
   final int id;
@@ -109,4 +139,10 @@ class PlannedNote {
   final int hour;
   final int minute;
   final DateTime? at;
+
+  /// At a prayer time, so it should not come late.
+  final bool exact;
+
+  /// The adhan to play, 'adhan' or 'adhan_fajr', or null for the phone's usual sound.
+  final String? adhan;
 }

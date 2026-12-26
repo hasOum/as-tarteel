@@ -1,18 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'models/models.dart';
+import 'palette.dart';
 
+export 'palette.dart';
+
+/// The colours that are the same in every [Palette]. The rest come from `context.palette`.
 class AppColors {
-  /// The app's blue: bars, cards and buttons. Text on it is [onBlue], because white is too faint there.
-  static const blue = Color(0xFF7A94EB);
-  static const onBlue = Color(0xFF0F1B40);
-  static const onBlueMuted = Color(0xD90F1B40);
-  static const onBlueFaint = Color(0x800F1B40);
-  static const onBlueLine = Color(0x330F1B40);
-  /// The empty part of gold bars and rings on [blue], dark so the gold stands out.
-  static const onBlueTrack = Color(0xFF22306B);
-  /// The primary blue: buttons (with white text), ticks, and text and icons on light pages.
-  static const deep = Color(0xFF4D68BE);
   static const gold = Color(0xFFC9A227);
   /// The bright end of gold gradients.
   static const goldLight = Color(0xFFF2D27A);
@@ -37,7 +31,7 @@ class AppColors {
         (PageColor.green, Brightness.dark) => const Color(0xFFC4EBCE),
         (PageColor.yellow, Brightness.dark) => const Color(0xFFFFE9A8),
         (PageColor.red, Brightness.dark) => const Color(0xFFF8CFCF),
-        (PageColor.none, Brightness.light) => onBlue,
+        (PageColor.none, Brightness.light) => const Color(0xFF0F1B40),
         (PageColor.none, Brightness.dark) => Colors.white,
       };
 
@@ -50,36 +44,13 @@ class AppColors {
       };
 }
 
-/// The app's gradients. Directional, so they mirror in Arabic.
+/// The gradients that are the same in every [Palette]. Directional, so they mirror in Arabic.
 class AppGradients {
-  static const deep = LinearGradient(
-    begin: AlignmentDirectional.topStart,
-    end: AlignmentDirectional.bottomEnd,
-    colors: [Color(0xFF8FA5F1), AppColors.blue, Color(0xFF6F8AE6)],
-  );
-  static const bar = LinearGradient(
-    begin: AlignmentDirectional.centerStart,
-    end: AlignmentDirectional.centerEnd,
-    colors: [Color(0xFF8FA5F1), AppColors.blue, Color(0xFF6F8AE6)],
-  );
   static const gold = LinearGradient(
     begin: AlignmentDirectional.centerStart,
     end: AlignmentDirectional.centerEnd,
     colors: [AppColors.gold, AppColors.goldLight],
   );
-
-  static LinearGradient page(Brightness b) => LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: b == Brightness.dark ? const [Color(0xFF141A30), Color(0xFF090C17)] : const [Color(0xFFF8F9FF), Color(0xFFE8EDFF)],
-      );
-
-  /// Behind the bottom navigation bar.
-  static LinearGradient nav(Brightness b) => LinearGradient(
-        begin: AlignmentDirectional.centerStart,
-        end: AlignmentDirectional.centerEnd,
-        colors: b == Brightness.dark ? const [Color(0xFF1D2747), Color(0xFF0F1428)] : const [Color(0xFFF8F9FF), Color(0xFFF1F4FF)],
-      );
 
   /// [c] running to a darker shade of itself, so white or black text on it stays readable.
   static LinearGradient shade(Color c) => LinearGradient(
@@ -92,57 +63,41 @@ class AppGradients {
 
 const _buttonRadius = BorderRadius.all(Radius.circular(14));
 
-/// A filled button in [color] instead of the theme's blue.
+/// A filled button in [color] instead of the theme's.
 ButtonStyle filledStyle(Color color, {Color foreground = Colors.white}) => FilledButton.styleFrom(
       backgroundColor: color,
       foregroundColor: foreground,
     );
 
-ThemeData buildTheme(Brightness b) {
-  final dark = b == Brightness.dark;
-  final scheme = ColorScheme.fromSeed(
-    seedColor: AppColors.deep,
-    brightness: b,
-    primary: dark ? AppColors.blue : AppColors.deep,
-    onPrimary: dark ? AppColors.onBlue : Colors.white,
-    secondary: AppColors.gold,
-    secondaryContainer: dark ? const Color(0xFF333F6E) : const Color(0xFFDCE4FF),
-    onSecondaryContainer: dark ? const Color(0xFFDFE6FD) : const Color(0xFF2A3A75),
-    surface: dark ? const Color(0xFF0D1120) : const Color(0xFFF5F7FD),
-    surfaceContainerLow: dark ? const Color(0xFF161C31) : const Color(0xFFF7F9FF), // sheets
-    surfaceContainerHigh: dark ? const Color(0xFF1B2340) : const Color(0xFFF1F4FE), // dialogs
-    surfaceContainerHighest: dark ? const Color(0xFF28325A) : const Color(0xFFDFE5FA), // empty bars, switches
-    outline: dark ? const Color(0xFF8490B8) : const Color(0xFF6B76A0),
-    outlineVariant: dark ? const Color(0xFF37426B) : const Color(0xFFC5CEEE),
-    inverseSurface: dark ? const Color(0xFFDFE6FD) : const Color(0xFF22306B), // snack bars
-    onInverseSurface: dark ? AppColors.onBlue : Colors.white,
-    inversePrimary: dark ? AppColors.deep : const Color(0xFFB4C4FF),
-  );
-  final base = ThemeData(colorScheme: scheme, useMaterial3: true, fontFamily: 'Plex', brightness: b);
+ThemeData buildTheme(Brightness b, [Palette? palette]) {
+  final p = palette ?? Palette.blue;
+  final scheme = p.scheme(b).copyWith(secondary: AppColors.gold);
+  final base = ThemeData(colorScheme: scheme, useMaterial3: true, fontFamily: 'Plex', fontFamilyFallback: const ['MihrabLatin'], brightness: b);
   return base.copyWith(
+    extensions: [p],
     scaffoldBackgroundColor: scheme.surface,
     cardTheme: CardThemeData(
-      color: dark ? const Color(0xFF161C31) : Colors.white,
+      color: p.card(b),
       elevation: 0,
       margin: const EdgeInsets.symmetric(vertical: 7),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: dark ? const Color(0xFF2A3352) : const Color(0xFFDFE4F5)),
+        side: BorderSide(color: p.cardLine(b)),
       ),
     ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.blue,
-      foregroundColor: AppColors.onBlue,
+    appBarTheme: AppBarTheme(
+      backgroundColor: p.main,
+      foregroundColor: p.onMain,
       centerTitle: false,
       elevation: 0,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.deep,
+        backgroundColor: p.deep,
         foregroundColor: Colors.white,
         minimumSize: const Size(48, 50),
         shape: const RoundedRectangleBorder(borderRadius: _buttonRadius),
-        textStyle: const TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w700, fontSize: 16),
+        textStyle: const TextStyle(fontFamily: 'Plex', fontFamilyFallback: ['MihrabLatin'], fontWeight: FontWeight.w700, fontSize: 16),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -154,7 +109,7 @@ ThemeData buildTheme(Brightness b) {
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
       filled: true,
-      fillColor: dark ? const Color(0xFF161C31) : Colors.white,
+      fillColor: p.card(b),
     ),
   );
 }

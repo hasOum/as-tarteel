@@ -40,8 +40,8 @@ class _ShareWeekScreenState extends State<ShareWeekScreen> {
       image.dispose();
       // Where a browser can't share files, the image is downloaded instead.
       await SharePlus.instance.share(ShareParams(
-        files: [XFile.fromData(bytes, mimeType: 'image/png', name: 'as-tarteel-week.png')],
-        fileNameOverrides: const ['as-tarteel-week.png'],
+        files: [XFile.fromData(bytes, mimeType: 'image/png', name: 'mihrab-week.png')],
+        fileNameOverrides: const ['mihrab-week.png'],
         sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size, // iPad
       ));
     } catch (_) {
@@ -161,14 +161,14 @@ class WeekImage extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        decoration: const BoxDecoration(gradient: AppGradients.deep),
+        decoration: BoxDecoration(gradient: context.palette.gradient),
         padding: const EdgeInsets.fromLTRB(26, 26, 26, 18),
         child: DefaultTextStyle(
-          style: const TextStyle(fontFamily: 'Plex', color: AppColors.onBlue, height: 1.35),
+          style: TextStyle(fontFamily: 'Plex', fontFamilyFallback: const ['MihrabLatin'], color: context.palette.onMain, height: 1.35),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(name ?? t.shareTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
             if (name != null) Text(t.shareTitle, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
-            Text('${date.format(start)} – ${date.format(addDays(start, 6))}', style: const TextStyle(fontSize: 14, color: AppColors.onBlueMuted)),
+            Text('${date.format(start)} – ${date.format(addDays(start, 6))}', style: TextStyle(fontSize: 14, color: context.palette.onMainMuted)),
             const SizedBox(height: 8),
             Container(width: 48, height: 4, decoration: BoxDecoration(gradient: AppGradients.gold, borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 12),
@@ -180,9 +180,9 @@ class WeekImage extends StatelessWidget {
                     child: Container(
                       height: compact ? 38 : 50,
                       padding: const EdgeInsets.symmetric(horizontal: 14),
-                      decoration: BoxDecoration(color: const Color(0xFFE8EDFF), borderRadius: BorderRadius.circular(14)),
+                      decoration: BoxDecoration(color: context.palette.pale, borderRadius: BorderRadius.circular(14)),
                       child: Row(children: [
-                        Icon(_lineIcon(e.key), color: AppColors.deep, size: 22),
+                        Icon(_lineIcon(e.key), color: context.palette.deep, size: 22),
                         const SizedBox(width: 12),
                         Expanded(child: Text(shareLineName(t, e.key), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500))),
                         Text('${e.value}', style: TextStyle(fontSize: compact ? 22 : 26, fontWeight: FontWeight.w700)),
@@ -191,7 +191,7 @@ class WeekImage extends StatelessWidget {
                   ),
               ]),
             ),
-            Center(child: Text(t.appTitle, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.onBlueMuted))),
+            Center(child: Text(t.appTitle, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: context.palette.onMainMuted))),
           ]),
         ),
       ),

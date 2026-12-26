@@ -113,15 +113,15 @@ class _AuthScreenState extends State<AuthScreen> {
         padding: EdgeInsets.zero,
         children: [
           Container(
-            decoration: const BoxDecoration(gradient: AppGradients.deep),
+            decoration: BoxDecoration(gradient: context.palette.gradient),
             padding: EdgeInsets.fromLTRB(24, MediaQuery.paddingOf(context).top + 18, 24, 34),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Align(alignment: AlignmentDirectional.centerEnd, child: LanguageSwitch(onDark: true)),
               const SizedBox(height: 18),
-              const Text('الترتيل', style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 44, color: AppColors.onBlue, height: 1.3)),
-              const Text('As Tarteel', style: TextStyle(color: AppColors.onBlue, fontSize: 18, fontWeight: FontWeight.w700)),
+              Text('محراب', style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 44, color: context.palette.onMain, height: 1.3)),
+              Text('Mihrāb', style: TextStyle(color: context.palette.onMain, fontSize: 18, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
-              Text(t.tagline, style: const TextStyle(color: AppColors.onBlueMuted, fontSize: 16)),
+              Text(t.tagline, style: TextStyle(color: context.palette.onMainMuted, fontSize: 16)),
             ]),
           ),
           Center(

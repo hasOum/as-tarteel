@@ -3,11 +3,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
-import 'package:material_ui/material_ui.dart' show WidgetsFlutterBinding;
+import 'package:material_ui/material_ui.dart' show Color, WidgetsFlutterBinding;
 
 import '../firebase_options.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/models.dart';
+import '../palette.dart';
 import '../state/app_state.dart';
 import 'reminder_sync.dart';
 
@@ -21,6 +22,8 @@ class HomeWidgetSync {
 
   static String _last = '';
 
+  static String _hex(Color c) => '#${c.toARGB32().toRadixString(16).padLeft(8, '0')}';
+
   /// Registers the background handler for ticks on the widget (once, when the app opens).
   static Future<void> init() async {
     if (!supported) return;
@@ -30,7 +33,7 @@ class HomeWidgetSync {
   }
 
   /// Writes today's progress for the widget. Cheap to call often: it does nothing when nothing changed.
-  static Future<void> update(AppState s, AppLocalizations t) async {
+  static Future<void> update(AppState s, AppLocalizations t, Palette p) async {
     if (!supported || s.plan == null) return;
     final day = s.today;
     final tasks = day?.tasks(s.todayLog) ?? const [];
@@ -45,9 +48,11 @@ class HomeWidgetSync {
       'tasks': tasks.isEmpty ? t.widgetNoTasks : (done == tasks.length ? t.allDone : t.tasksDone(done, tasks.length)),
       'worship': t.widgetWorship(worship.count(tracked), tracked.length),
       'stale': t.widgetOpenApp,
-      for (final p in prayers) ...{
-        'label_$p': names[p]!,
-        'done_$p': worship.has(p),
+      'main': _hex(p.main),
+      'onMain': _hex(p.onMain),
+      for (final id in prayers) ...{
+        'label_$id': names[id]!,
+        'done_$id': worship.has(id),
       },
     };
     final sig = data.toString();

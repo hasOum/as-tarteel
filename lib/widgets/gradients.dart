@@ -4,29 +4,29 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 
-/// The blue card at the top of a page, with the app's blue gradient.
+/// The coloured card at the top of a page, with the palette's gradient.
 class GradientCard extends StatelessWidget {
   const GradientCard({super.key, required this.child});
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Card(
-        color: AppColors.blue,
+        color: context.palette.main,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         // Ink, not DecoratedBox: taps inside the card still show their ripple.
-        child: Ink(decoration: const BoxDecoration(gradient: AppGradients.deep), child: child),
+        child: Ink(decoration: BoxDecoration(gradient: context.palette.gradient), child: child),
       );
 }
 
-/// The blue gradient behind an app bar: `AppBar(flexibleSpace: const GradientBar())`.
+/// The palette's gradient behind an app bar: `AppBar(flexibleSpace: const GradientBar())`.
 class GradientBar extends StatelessWidget {
   const GradientBar({super.key});
 
   @override
-  Widget build(BuildContext context) => const DecoratedBox(
-        decoration: BoxDecoration(gradient: AppGradients.bar),
-        child: SizedBox.expand(),
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: BoxDecoration(gradient: context.palette.bar),
+        child: const SizedBox.expand(),
       );
 }
 
@@ -37,12 +37,12 @@ class GradientBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(gradient: AppGradients.page(Theme.of(context).brightness)),
+        decoration: BoxDecoration(gradient: context.palette.page(Theme.of(context).brightness)),
         child: Material(type: MaterialType.transparency, child: child),
       );
 }
 
-/// A round blue badge with a dark icon or number.
+/// A round badge in the app's colour, with a dark icon or number.
 class GradientBadge extends StatelessWidget {
   const GradientBadge({super.key, required this.child, this.radius = 20});
   final Widget child;
@@ -50,11 +50,11 @@ class GradientBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: const BoxDecoration(shape: BoxShape.circle, gradient: AppGradients.deep),
+        decoration: BoxDecoration(shape: BoxShape.circle, gradient: context.palette.gradient),
         child: CircleAvatar(
           radius: radius,
           backgroundColor: Colors.transparent,
-          foregroundColor: AppColors.onBlue,
+          foregroundColor: context.palette.onMain,
           child: child,
         ),
       );
@@ -62,12 +62,12 @@ class GradientBadge extends StatelessWidget {
 
 /// A progress bar filled with a gradient, gold unless [gradient] is given.
 class GradientProgress extends StatelessWidget {
-  const GradientProgress({super.key, required this.value, this.minHeight = 8, this.radius = 6, this.gradient = AppGradients.gold, this.track = AppColors.onBlueTrack});
+  const GradientProgress({super.key, required this.value, this.minHeight = 8, this.radius = 6, this.gradient = AppGradients.gold, this.track});
   final double value;
   final double minHeight;
   final double radius;
   final Gradient gradient;
-  final Color track;
+  final Color? track;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +78,7 @@ class GradientProgress extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius),
         child: Container(
           height: minHeight,
-          color: track,
+          color: track ?? context.palette.onMainTrack,
           alignment: AlignmentDirectional.centerStart,
           child: FractionallySizedBox(
             widthFactor: v,

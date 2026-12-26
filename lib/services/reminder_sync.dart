@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../models/worship.dart';
 import '../state/app_state.dart';
 import '../state/prefs.dart';
+import 'adhan_player.dart';
 import 'notifications.dart';
 
 Map<String, String> reminderTitles(AppLocalizations t) => {
@@ -27,7 +28,7 @@ Map<String, String> prayerNames(AppLocalizations t) =>
 const prayerDaysAhead = 6;
 
 /// Every notification to schedule: the reminders (at their own time, or after the prayer when they
-/// follow the prayer times) and, if turned on, an alert at each prayer time.
+/// follow the prayer times) and, if turned on, an alert or the adhan at each prayer time.
 List<PlannedNote> plannedNotes(AppLocalizations t, List<Reminder> reminders, Prefs prefs, PrayerPlace? place, DateTime now) {
   final titles = reminderTitles(t);
   final names = prayerNames(t);
@@ -56,11 +57,15 @@ List<PlannedNote> plannedNotes(AppLocalizations t, List<Reminder> reminders, Pre
       notes.add(PlannedNote.daily(100 + i, title, body(r.id), r.hour, r.minute));
     }
   }
-  if (prefs.prayerAlerts) {
+  if (prefs.prayerAlerts || prefs.adhan) {
     for (var d = 0; d < days.length; d++) {
       var k = 0;
       for (final e in days[d].prayers.entries) {
-        notes.add(PlannedNote.once(2000 + d * 20 + k++, t.prayerAlertTitle(names[e.key]!), t.prayerAlertBody, e.value));
+        final id = 2000 + d * 20 + k++;
+        final adhan = prefs.adhan && prefs.adhanPrayers.contains(e.key);
+        if (!adhan && !prefs.prayerAlerts) continue;
+        notes.add(PlannedNote.once(id, t.prayerAlertTitle(names[e.key]!), t.prayerAlertBody, e.value,
+            exact: true, adhan: adhan ? adhanFor(e.key) : null));
       }
     }
   }
@@ -76,7 +81,7 @@ Future<bool> syncReminders(BuildContext context, {bool ask = false, List<Reminde
   final s = context.read<AppState>();
   final r = reminders ?? s.reminders;
   var ok = true;
-  if (ask && (r.any((e) => e.enabled) || prefs.prayerAlerts)) ok = await Notifications.requestPermission();
+  if (ask && (r.any((e) => e.enabled) || prefs.prayerAlerts || prefs.adhan)) ok = await Notifications.requestPermission();
   await Notifications.schedule(plannedNotes(t, r, prefs, s.worship.place, DateTime.now()));
   return ok;
 }

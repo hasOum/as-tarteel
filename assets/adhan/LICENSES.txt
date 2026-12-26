@@ -1,0 +1,12 @@
+adhan.mp3
+  Call to prayer from the Prophet's Mosque, Madinah. Recorded by ejaz215.
+  https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg
+  CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Converted to mono MP3, not cut.
+
+adhan_fajr.mp3
+  Fajr adhan by Besim Azemi, Malmö Mosque, 19 August 2012. Islamic Center Malmö.
+  https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_Fajr_azan_at_Malm%C3%B6_Mosque_-_19_August_2012.webm
+  CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Sound taken from the video, trimmed, faded and converted to mono MP3.
+
+Both conversions: https://huggingface.co/datasets/tabteel/tabteel-adhans
+The same two files are in android/app/src/main/res/raw, where Android notifications can play them.

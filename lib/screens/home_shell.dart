@@ -13,6 +13,7 @@ import 'help_screen.dart';
 import '../services/home_widget_sync.dart';
 import '../services/reminder_sync.dart';
 import '../theme.dart';
+import '../widgets/adhan_watcher.dart';
 import '../widgets/gradients.dart';
 import '../widgets/home_cards.dart';
 
@@ -68,7 +69,7 @@ class _HomeShellState extends State<HomeShell> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Keep the home screen widget up to date with every change.
-    HomeWidgetSync.update(context.watch<AppState>(), AppLocalizations.of(context));
+    HomeWidgetSync.update(context.watch<AppState>(), AppLocalizations.of(context), context.palette);
   }
 
   @override
@@ -102,15 +103,15 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-      body: GradientBody(child: IndexedStack(index: _tab, children: [
+      body: AdhanWatcher(child: GradientBody(child: IndexedStack(index: _tab, children: [
         const TodayScreen(),
         const ScheduleScreen(),
         const PagesScreen(),
         MushafScreen(key: _mushafKey),
         const WorshipScreen(),
-      ])),
+      ]))),
       bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(gradient: AppGradients.nav(Theme.of(context).brightness)),
+        decoration: BoxDecoration(gradient: context.palette.nav(Theme.of(context).brightness)),
         child: NavigationBar(
           backgroundColor: Colors.transparent,
           selectedIndex: _tab,

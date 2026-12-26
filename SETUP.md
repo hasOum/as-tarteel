@@ -1,7 +1,7 @@
 # Setup
 
 ## 1. Firebase (accounts and data), once
-1. In the Firebase console, open the **As Tarteel** project.
+1. In the Firebase console, open the **As Tarteel** project (the app's first name; Firebase keeps it).
 2. **Authentication → Sign-in method:** turn on **Email/Password** and **Google**.
 3. **Authentication → Settings → Authorized domains:** add `<github-username>.github.io` (for the web version).
 4. **Firestore Database → Rules:** paste the content of `firestore.rules` and click **Publish**.

@@ -69,18 +69,18 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(riwayahName(t, plan.riwayah), style: const TextStyle(color: AppColors.onBlue, fontWeight: FontWeight.w700)),
+                Text(riwayahName(t, plan.riwayah), style: TextStyle(color: context.palette.onMain, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text(s.begun ? t.progressDays(doneCount) : t.notBegun,
-                    style: const TextStyle(color: AppColors.onBlue, fontSize: 20, fontWeight: FontWeight.w700)),
+                    style: TextStyle(color: context.palette.onMain, fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
                 GradientProgress(value: counted == 0 ? 0 : doneCount / counted),
                 const SizedBox(height: 8),
                 Text('${t.startDate}: ${intl.DateFormat.yMMMd(ar ? 'ar' : 'en').format(plan.start)}',
-                    style: const TextStyle(color: AppColors.onBlueMuted)),
+                    style: TextStyle(color: context.palette.onMainMuted)),
                 if (moved) ...[
                   const SizedBox(height: 10),
-                  Text(t.planMoved, style: const TextStyle(color: AppColors.onBlue)),
+                  Text(t.planMoved, style: TextStyle(color: context.palette.onMain)),
                 ],
               ]),
             ),

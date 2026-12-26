@@ -226,7 +226,7 @@ class WorshipStatsView extends StatelessWidget {
     final theme = Theme.of(context);
     final days = st.lastDays(14);
     Color colorOf(int n) => switch (n) {
-      // One blue, stronger with each prayer.
+      // One colour, stronger with each prayer.
       0 => theme.colorScheme.primary.withValues(alpha: .1),
       1 || 2 => theme.colorScheme.primary.withValues(alpha: .25),
       3 || 4 => theme.colorScheme.primary.withValues(alpha: .5),
@@ -459,7 +459,7 @@ class _LinePainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: s,
-        style: TextStyle(color: text, fontSize: 11, fontFamily: 'Plex'),
+        style: TextStyle(color: text, fontSize: 11, fontFamily: 'Plex', fontFamilyFallback: const ['MihrabLatin']),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

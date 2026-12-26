@@ -73,9 +73,9 @@ class _DuaScreenState extends State<DuaScreen> {
               padding: const EdgeInsets.all(18),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Icon(Icons.lock_outline, color: AppColors.onBlue, size: 20),
+                  Icon(Icons.lock_outline, color: context.palette.onMain, size: 20),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(t.duaPrivate, style: const TextStyle(color: AppColors.onBlue, height: 1.5))),
+                  Expanded(child: Text(t.duaPrivate, style: TextStyle(color: context.palette.onMain, height: 1.5))),
                 ]),
                 const SizedBox(height: 12),
                 FilledButton.icon(onPressed: _write, icon: const Icon(Icons.edit_outlined), label: Text(t.duaWrite)),

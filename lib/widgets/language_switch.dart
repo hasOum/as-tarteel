@@ -12,7 +12,7 @@ class LanguageSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
-    final fg = onDark ? AppColors.onBlue : Theme.of(context).colorScheme.primary;
+    final fg = onDark ? context.palette.onMain : Theme.of(context).colorScheme.primary;
     return SegmentedButton<String>(
       segments: const [
         ButtonSegment(value: 'en', label: Text('EN')),
@@ -23,7 +23,7 @@ class LanguageSwitch extends StatelessWidget {
       style: SegmentedButton.styleFrom(
         foregroundColor: fg,
         selectedForegroundColor: onDark ? Colors.white : Theme.of(context).colorScheme.onPrimary,
-        selectedBackgroundColor: onDark ? AppColors.onBlue : Theme.of(context).colorScheme.primary,
+        selectedBackgroundColor: onDark ? context.palette.onMain : Theme.of(context).colorScheme.primary,
         side: BorderSide(color: fg.withValues(alpha: .6)),
         visualDensity: VisualDensity.compact,
       ),
